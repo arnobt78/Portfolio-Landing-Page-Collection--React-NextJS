@@ -43,3 +43,10 @@ button.btn.ac_btn:hover {
         transform: translateX(100%);
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .loading-bar {
+        animation: none;
+        transform: none;
+    }
+}

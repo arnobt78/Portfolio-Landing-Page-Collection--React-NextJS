@@ -1,8 +1,8 @@
 # Portfolio Landing Page 16 - React, Vite, JavaScript, Bootstrap CSS Frontend Project
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![React](https://img.shields.io/badge/React-18.2-blue)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-5.4-646CFF)](https://vitejs.dev/)
+[![React](https://img.shields.io/badge/React-19-blue)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8.4-646CFF)](https://vitejs.dev/)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.2-7952B3)](https://getbootstrap.com/)
 [![React Router](https://img.shields.io/badge/React_Router-6.6-CA4245)](https://reactrouter.com/)
 
@@ -53,13 +53,13 @@ A single-page portfolio template built with **React** and **Vite**. It showcases
 
 | Category     | Technology                                |
 | ------------ | ----------------------------------------- |
-| Framework    | React 18.2                                |
-| Build tool   | Vite 5.4                                  |
+| Framework    | React 19                                  |
+| Build tool   | Vite 8.4                                  |
 | Routing      | React Router DOM 6.6                      |
 | UI / layout  | Bootstrap 5.2, React Bootstrap 2.7        |
 | Icons        | React Icons 4.1                           |
 | Animations   | React Transition Group, Typewriter Effect |
-| Contact form | EmailJS (emailjs-com)                     |
+| Contact form | EmailJS (@emailjs/browser)                     |
 | Head / SEO   | react-helmet-async                        |
 | Linting      | ESLint + React & React Hooks plugins      |
 
@@ -110,7 +110,7 @@ portfolio-ui-16/
 
 ### Prerequisites
 
-- **Node.js** 18+ (or 20+ recommended)
+- **Node.js** 26.x
 - **npm** (or yarn / pnpm)
 
 ### Install and run
@@ -158,7 +158,7 @@ To get these values:
 1. Sign up at [EmailJS](https://www.emailjs.com/).
 2. Create an email service, template, and copy the IDs into `content_option.js`.
 
-No backend or server-side API is required.
+No backend or server-side API is required. The EmailJS public key is visible in the browser; keep private keys out of frontend code and configure provider-side origin and usage restrictions. If the contact form is not configured, it offers the email link instead.
 
 ---
 
@@ -266,7 +266,7 @@ socialprofils: {
 - **In this repo:** Import from the existing paths (e.g. `import Headermain from "../header"`, `import { Socialicons } from "../components/socialicons"`). Ensure `content_option.js` (or your own config) exports the data they need.
 - **In another React project:** Copy the component folder (e.g. `themetoggle/` or `socialicons/`) and its `style.css`. Install any dependencies (e.g. `react-icons`). Replace imports from `../../content_option` with your own config or props.
 - **Theme toggle:** Depends on CSS that uses `[data-theme="dark"]` (or similar). Reuse the same `data-theme` + `localStorage` pattern and adapt your global CSS to that attribute.
-- **Contact form:** Copy the Contact page (or extract the form), install `emailjs-com`, and plug in your EmailJS IDs and template params. No backend required.
+- **Contact form:** Copy the Contact page (or extract the form), install `@emailjs/browser`, and plug in your EmailJS IDs and template params. No backend required.
 
 ---
 
@@ -274,6 +274,7 @@ socialprofils: {
 
 | Command             | Description                                                |
 | ------------------- | ---------------------------------------------------------- |
+| `npm test`          | Run focused contact and navigation regression tests      |
 | `npm run dev`       | Start Vite dev server                                      |
 | `npm start`         | Same as `dev`                                              |
 | `npm run build`     | Production build → `dist/`                                 |

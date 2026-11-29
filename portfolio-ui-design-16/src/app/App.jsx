@@ -4,21 +4,19 @@ import {
   BrowserRouter as Router,
   useLocation,
 } from "react-router-dom";
-import withRouter from "../hooks/withRouter";
 import AppRoutes from "./routes";
 import Headermain from "../header";
 import AnimatedCursor  from "../hooks/AnimatedCursor";
 import "./App.css";
 
-/** Scrolls window to top on every route change (needs router location via withRouter). */
-function _ScrollToTop(props) {
+/** Scrolls window to top on every route change. */
+function ScrollToTop(props) {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
   return props.children;
 }
-const ScrollToTop = withRouter(_ScrollToTop);
 
 /** Root app: router, animated cursor, scroll-to-top behavior, header, and page routes. */
 export default function App() {
