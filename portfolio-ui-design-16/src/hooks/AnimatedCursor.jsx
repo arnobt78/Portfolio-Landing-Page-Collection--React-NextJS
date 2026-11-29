@@ -1,330 +1,117 @@
-import React, {useEffect,useRef,useState,useCallback} from "react"
+import { useEffect, useRef, useState } from "react";
 
-/** Detects touch/mobile via userAgent; used to disable custom cursor on small or touch devices. */
-const IsDevice = (() => {
-    if (typeof navigator == 'undefined') return
-  
-    let ua = navigator.userAgent
-  
-    return {
-      info: ua,
+const DEFAULT_CLICKABLES = 'a, button, input, textarea, select, label, [role="button"], .link';
 
-      Android() {
-        return ua.match(/Android/i)
-      },
-      BlackBerry() {
-        return ua.match(/BlackBerry/i)
-      },
-      IEMobile() {
-        return ua.match(/IEMobile/i)
-      },
-      iOS() {
-        return ua.match(/iPhone|iPad|iPod/i)
-      },
-      iPad() {
-        return (
-          ua.match(/Mac/) &&
-          navigator.maxTouchPoints &&
-          navigator.maxTouchPoints > 2
-        )
-      },
-      OperaMini() {
-        return ua.match(/Opera Mini/i)
-      },
+/** Decorative cursor for a fine pointer. Native cursors remain available for touch and reduced motion. */
+export default function AnimatedCursor({
+  outerStyle,
+  innerStyle,
+  color = "220, 90, 90",
+  outerAlpha = 0.3,
+  innerSize = 8,
+  innerScale = 0.6,
+  outerSize = 8,
+  outerScale = 6,
+  trailingSpeed = 8,
+  clickables,
+}) {
+  const inner = useRef(null);
+  const outer = useRef(null);
+  const [enabled, setEnabled] = useState(() =>
+    typeof window !== "undefined" &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+  const selector = clickables?.join(",") || DEFAULT_CLICKABLES;
 
-      /**
-       * Any Device
-       */
-      any() {
-        return (
-          IsDevice.Android() ||
-          IsDevice.BlackBerry() ||
-          IsDevice.iOS() ||
-          IsDevice.iPad() ||
-          IsDevice.OperaMini() ||
-          IsDevice.IEMobile()
-        )
-      }
-    }
-  })()
+  useEffect(() => {
+    const pointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setEnabled(pointer.matches && !motion.matches);
+    pointer.addEventListener("change", update);
+    motion.addEventListener("change", update);
+    return () => {
+      pointer.removeEventListener("change", update);
+      motion.removeEventListener("change", update);
+    };
+  }, []);
 
-/** Subscribes to a DOM event with a stable handler ref so handler identity doesn't re-attach listeners. */
-function useEventListener(eventName, handler, element = document) {
-    const savedHandler = useRef()
-  
-    useEffect(() => {
-      savedHandler.current = handler
-    }, [handler])
-  
-    useEffect(() => {
-      const isSupported = element && element.addEventListener
-      if (!isSupported) return
-  
-      const eventListener = (event) => savedHandler.current(event)
-  
-      element.addEventListener(eventName, eventListener)
-  
-      return () => {
-        element.removeEventListener(eventName, eventListener)
-      }
-    }, [eventName, element])
-  }
-  
-  /**
- * Cursor Core
- * Replaces the native cursor with a custom animated cursor, consisting
- * of an inner and outer dot that scale inversely based on hover or click.
- *
- * @author Stephen Scaff (github.com/stephenscaff)
- *
- * @param {string} color - rgb color value
- * @param {number} outerAlpha - level of alpha transparency for color
- * @param {number} innerSize - inner cursor size in px
- * @param {number} innerScale - inner cursor scale amount
- * @param {number} outerSize - outer cursor size in px
- * @param {number} outerScale - outer cursor scale amount
- * @param {object} outerStyle - style object for outer cursor
- * @param {object} innerStyle - style object for inner cursor
- * @param {array}  clickables - array of clickable selectors
- *
- */
-function CursorCore({
-    outerStyle,
-    innerStyle,
-    color = '220, 90, 90',
-    outerAlpha = 0.3,
-    innerSize = 8,
-    outerSize = 8,
-    outerScale = 6,
-    innerScale = 0.6,
-    trailingSpeed = 8,
-    clickables = [
-      'a',
-      'input[type="text"]',
-      'input[type="email"]',
-      'input[type="number"]',
-      'input[type="submit"]',
-      'input[type="image"]',
-      'label[for]',
-      'select',
-      'textarea',
-      'button',
-      '.link'
-    ]
-  }) {
-    const cursorOuterRef = useRef()
-    const cursorInnerRef = useRef()
-    const requestRef = useRef()
-    const previousTimeRef = useRef()
-    const [coords, setCoords] = useState({ x: 0, y: 0 })
-    const [isVisible, setIsVisible] = useState(false)
-    const [isActive, setIsActive] = useState(false)
-    const [isActiveClickable, setIsActiveClickable] = useState(false)
-    let endX = useRef(0)
-    let endY = useRef(0)
-  
-    /**
-     * Primary Mouse move event
-     * @param {number} clientX - MouseEvent.clientx
-     * @param {number} clientY - MouseEvent.clienty
-     */
-    const onMouseMove = useCallback(({ clientX, clientY }) => {
-      setCoords({ x: clientX, y: clientY })
-      cursorInnerRef.current.style.top = `${clientY}px`
-      cursorInnerRef.current.style.left = `${clientX}px`
-      endX.current = clientX
-      endY.current = clientY
-    }, [])
-  
-    // Outer Cursor Animation Delay
-    const animateOuterCursor = useCallback(
-      (time) => {
-        if (previousTimeRef.current !== undefined) {
-          coords.x += (endX.current - coords.x) / trailingSpeed
-          coords.y += (endY.current - coords.y) / trailingSpeed
-          cursorOuterRef.current.style.top = `${coords.y}px`
-          cursorOuterRef.current.style.left = `${coords.x}px`
-        }
-        previousTimeRef.current = time
-        requestRef.current = requestAnimationFrame(animateOuterCursor)
-      },
-      [requestRef] // eslint-disable-line
-    )
-  
-    // RAF for animateOuterCursor
-    useEffect(() => {
-      requestRef.current = requestAnimationFrame(animateOuterCursor)
-      return () => cancelAnimationFrame(requestRef.current)
-    }, [animateOuterCursor])
-  
-    // Mouse Events State updates
-    const onMouseDown = useCallback(() => setIsActive(true), [])
-    const onMouseUp = useCallback(() => setIsActive(false), [])
-    const onMouseEnterViewport = useCallback(() => setIsVisible(true), [])
-    const onMouseLeaveViewport = useCallback(() => setIsVisible(false), [])
-  
-    useEventListener('mousemove', onMouseMove)
-    useEventListener('mousedown', onMouseDown)
-    useEventListener('mouseup', onMouseUp)
-    useEventListener('mouseover', onMouseEnterViewport)
-    useEventListener('mouseout', onMouseLeaveViewport)
-  
-    // Cursors Hover/Active State
-    useEffect(() => {
-      if (isActive) {
-        cursorInnerRef.current.style.transform = `translate(-50%, -50%) scale(${innerScale})`
-        cursorOuterRef.current.style.transform = `translate(-50%, -50%) scale(${outerScale})`
+  useEffect(() => {
+    if (!enabled) return;
+    const innerNode = inner.current;
+    const outerNode = outer.current;
+    let frame = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let initialized = false;
+
+    const animate = () => {
+      currentX += (targetX - currentX) / Math.max(1, trailingSpeed);
+      currentY += (targetY - currentY) / Math.max(1, trailingSpeed);
+      outerNode.style.left = `${currentX}px`;
+      outerNode.style.top = `${currentY}px`;
+      if (Math.abs(targetX - currentX) > 0.1 || Math.abs(targetY - currentY) > 0.1) {
+        frame = requestAnimationFrame(animate);
       } else {
-        cursorInnerRef.current.style.transform = 'translate(-50%, -50%) scale(1)'
-        cursorOuterRef.current.style.transform = 'translate(-50%, -50%) scale(1)'
+        frame = 0;
       }
-    }, [innerScale, outerScale, isActive])
-  
-    // Cursors Click States
-    useEffect(() => {
-      if (isActiveClickable) {
-        cursorInnerRef.current.style.transform = `translate(-50%, -50%) scale(${
-          innerScale * 1.2
-        })`
-        cursorOuterRef.current.style.transform = `translate(-50%, -50%) scale(${
-          outerScale * 1.4
-        })`
+    };
+    const move = (event) => {
+      if (event.pointerType && event.pointerType !== "mouse") return;
+      targetX = event.clientX;
+      targetY = event.clientY;
+      if (!initialized) {
+        currentX = targetX;
+        currentY = targetY;
+        initialized = true;
       }
-    }, [innerScale, outerScale, isActiveClickable])
-  
-    // Cursor Visibility State
-    useEffect(() => {
-      if (isVisible) {
-        cursorInnerRef.current.style.opacity = 1
-        cursorOuterRef.current.style.opacity = 1
-      } else {
-        cursorInnerRef.current.style.opacity = 0
-        cursorOuterRef.current.style.opacity = 0
-      }
-    }, [isVisible])
-  
-    useEffect(() => {
-      const clickableEls = document.querySelectorAll(clickables.join(','))
-  
-      clickableEls.forEach((el) => {
-        el.style.cursor = 'none'
-  
-        el.addEventListener('mouseover', () => {
-          setIsActive(true)
-        })
-        el.addEventListener('click', () => {
-          setIsActive(true)
-          setIsActiveClickable(false)
-        })
-        el.addEventListener('mousedown', () => {
-          setIsActiveClickable(true)
-        })
-        el.addEventListener('mouseup', () => {
-          setIsActive(true)
-        })
-        el.addEventListener('mouseout', () => {
-          setIsActive(false)
-          setIsActiveClickable(false)
-        })
-      })
-  
-      return () => {
-        clickableEls.forEach((el) => {
-          el.removeEventListener('mouseover', () => {
-            setIsActive(true)
-          })
-          el.removeEventListener('click', () => {
-            setIsActive(true)
-            setIsActiveClickable(false)
-          })
-          el.removeEventListener('mousedown', () => {
-            setIsActiveClickable(true)
-          })
-          el.removeEventListener('mouseup', () => {
-            setIsActive(true)
-          })
-          el.removeEventListener('mouseout', () => {
-            setIsActive(false)
-            setIsActiveClickable(false)
-          })
-        })
-      }
-    }, [isActive, clickables])
-  
-    // Cursor Styles
-    const styles = {
-      cursorInner: {
-        zIndex: 999,
-        display: 'block',
-        position: 'fixed',
-        borderRadius: '50%',
-        width: innerSize,
-        height: innerSize,
-        pointerEvents: 'none',
-        backgroundColor: `rgba(${color}, 1)`,
-        ...(innerStyle && innerStyle),
-        transition: 'opacity 0.15s ease-in-out, transform 0.25s ease-in-out'
-      },
-      cursorOuter: {
-        zIndex: 999,
-        display: 'block',
-        position: 'fixed',
-        borderRadius: '50%',
-        pointerEvents: 'none',
-        width: outerSize,
-        height: outerSize,
-        backgroundColor: `rgba(${color}, ${outerAlpha})`,
-        transition: 'opacity 0.15s ease-in-out, transform 0.15s ease-in-out',
-        willChange: 'transform',
-        ...(outerStyle && outerStyle)
-      }
-    }
-  
-    // Hide / Show global cursor
-    document.body.style.cursor = 'none'
-  
-    return (
-      <React.Fragment>
-        <div ref={cursorOuterRef} style={styles.cursorOuter} />
-        <div ref={cursorInnerRef} style={styles.cursorInner} />
-      </React.Fragment>
-    )
-  }
-  
-  /**
-   * AnimatedCursor (default export)
-   * Renders CursorCore on desktop; returns empty fragment on touch/mobile so the native cursor is used.
-   */
-  function AnimatedCursor({
-    outerStyle,
-    innerStyle,
-    color,
-    outerAlpha,
-    innerSize,
-    innerScale,
-    outerSize,
-    outerScale,
-    trailingSpeed,
-    clickables
-  }) {
-    if (typeof navigator !== 'undefined' && IsDevice.any()) {
-      return <React.Fragment></React.Fragment>
-    }
-    return (
-      <CursorCore
-        outerStyle={outerStyle}
-        innerStyle={innerStyle}
-        color={color}
-        outerAlpha={outerAlpha}
-        innerSize={innerSize}
-        innerScale={innerScale}
-        outerSize={outerSize}
-        outerScale={outerScale}
-        trailingSpeed={trailingSpeed}
-        clickables={clickables}
-      />
-    )
-  }
-  
- 
-export default AnimatedCursor
+      innerNode.style.left = `${targetX}px`;
+      innerNode.style.top = `${targetY}px`;
+      innerNode.style.opacity = "1";
+      outerNode.style.opacity = "1";
+      document.body.classList.add("custom-cursor-active");
+      if (!frame) frame = requestAnimationFrame(animate);
+    };
+    const setInteractive = (event) => {
+      const isInteractive = event.target instanceof Element && Boolean(event.target.closest(selector));
+      innerNode.style.transform = `translate(-50%, -50%) scale(${isInteractive ? innerScale : 1})`;
+      outerNode.style.transform = `translate(-50%, -50%) scale(${isInteractive ? outerScale : 1})`;
+    };
+    const hide = () => {
+      innerNode.style.opacity = "0";
+      outerNode.style.opacity = "0";
+      document.body.classList.remove("custom-cursor-active");
+    };
+    const leave = (event) => { if (!event.relatedTarget) hide(); };
+    document.addEventListener("pointermove", move, { passive: true });
+    document.addEventListener("pointerover", setInteractive);
+    document.addEventListener("pointerout", leave);
+    window.addEventListener("blur", hide);
+    return () => {
+      document.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerover", setInteractive);
+      document.removeEventListener("pointerout", leave);
+      window.removeEventListener("blur", hide);
+      if (frame) cancelAnimationFrame(frame);
+      document.body.classList.remove("custom-cursor-active");
+    };
+  }, [enabled, innerScale, outerScale, selector, trailingSpeed]);
+
+  if (!enabled) return null;
+  const common = {
+    position: "fixed",
+    borderRadius: "50%",
+    pointerEvents: "none",
+    opacity: 0,
+    transform: "translate(-50%, -50%)",
+    transition: "opacity 0.15s ease-in-out, transform 0.2s ease-in-out",
+  };
+  return (
+    <>
+      <div ref={outer} aria-hidden="true" style={{ ...common, width: outerSize, height: outerSize, backgroundColor: `rgba(${color}, ${outerAlpha})`, ...outerStyle }} />
+      <div ref={inner} aria-hidden="true" style={{ ...common, width: innerSize, height: innerSize, backgroundColor: `rgba(${color}, 1)`, ...innerStyle }} />
+    </>
+  );
+}

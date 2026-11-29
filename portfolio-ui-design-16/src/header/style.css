@@ -205,3 +205,8 @@
     margin-right: 10px;
     text-decoration: none;
 }
+/* Hide the native cursor only while the fine-pointer decoration is active. */
+body.custom-cursor-active,
+body.custom-cursor-active :is(a, button, input, textarea, select, label, [role="button"]) {
+    cursor: none;
+}

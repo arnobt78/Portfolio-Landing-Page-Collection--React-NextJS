@@ -3,9 +3,11 @@ import { Helmet, HelmetProvider } from "react-helmet-async";
 import Typewriter from "typewriter-effect";
 import { introdata, meta } from "../../content_option";
 import { Link } from "react-router-dom";
+import useReducedMotion from "../../hooks/useReducedMotion";
 
 /** Home page: hero with typewriter, intro text, and CTA buttons. Helmet sets page title and SEO meta from content_option. */
 export const Home = () => {
+  const reducedMotion = useReducedMotion();
   return (
     <HelmetProvider>
       <section id="home" className="home">
@@ -28,7 +30,7 @@ export const Home = () => {
                 <h2 className="mb-1x">{introdata.title}</h2>
                 {/* Rotating phrases from content_option.introdata.animated */}
                 <h1 className="fluidz-48 mb-1x">
-                  <Typewriter
+                  {reducedMotion ? introdata.animated.first : <Typewriter
                     options={{
                       strings: [
                         introdata.animated.first,
@@ -39,7 +41,7 @@ export const Home = () => {
                       loop: true,
                       deleteSpeed: 10,
                     }}
-                  />
+                  />}
                 </h1>
                 <p className="mb-1x">{introdata.description}</p>
                 <div className="intro_btn-action pb-5">

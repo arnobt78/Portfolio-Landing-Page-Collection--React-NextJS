@@ -1,5 +1,5 @@
-import { useState } from "react";
-import * as emailjs from "emailjs-com";
+import { useEffect, useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
 import "./style.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { meta } from "../../content_option";
@@ -8,64 +8,59 @@ import { contactConfig } from "../../content_option";
 
 /** Contact page: form (name, email, message) sent via EmailJS; contact info and optional phone from contactConfig. */
 export const ContactUs = () => {
-  /** Form state: fields, loading flag, and alert (message + variant for success/error). */
-  const [formData, setFormdata] = useState({
-    email: "",
-    name: "",
-    message: "",
-    loading: false,
-    show: false,
-    alertmessage: "",
-    variant: "",
-  });
+  const [formData, setFormData] = useState({ email: "", name: "", message: "" });
+  const [loading, setLoading] = useState(false);
+  const [notice, setNotice] = useState(null);
+  const pending = useRef(false);
+  const mounted = useRef(false);
 
-  /** Submit: send email via EmailJS with contactConfig IDs; update alert and loading state on success/error. */
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setFormdata({ loading: true });
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
 
-    const templateParams = {
-      from_name: formData.email,
-      user_name: formData.name,
-      to_name: contactConfig.YOUR_EMAIL,
-      message: formData.message,
-    };
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (pending.current) return;
 
-    emailjs
-      .send(
-        contactConfig.YOUR_SERVICE_ID,
-        contactConfig.YOUR_TEMPLATE_ID,
-        templateParams,
-        contactConfig.YOUR_USER_ID
-      )
-      .then(
-        (result) => {
-          console.log(result.text);
-          setFormdata({
-            loading: false,
-            alertmessage: "SUCCESS! Thank you for your message.",
-            variant: "success",
-            show: true,
-          });
-        },
-        (error) => {
-          console.log(error.text);
-          setFormdata({
-            alertmessage: `Failed to send: ${error.text}`,
-            variant: "danger",
-            show: true,
-          });
-          document.getElementsByClassName("co_alert")[0].scrollIntoView();
-        }
-      );
+    const { YOUR_SERVICE_ID, YOUR_TEMPLATE_ID, YOUR_USER_ID } = contactConfig;
+    const configured = [YOUR_SERVICE_ID, YOUR_TEMPLATE_ID, YOUR_USER_ID].every(
+      (value, index) => typeof value === "string" && value.trim() !== "" &&
+        value.trim().toLowerCase() !== ["service_id", "template_id", "user_id"][index],
+    );
+    if (!configured) {
+      setNotice({ variant: "warning", message: "Contact form is not configured yet. Please use the email link instead." });
+      return;
+    }
+
+    // A synchronous guard prevents repeat sends before React renders the disabled button.
+    pending.current = true;
+    setLoading(true);
+    setNotice(null);
+    try {
+      await emailjs.send(YOUR_SERVICE_ID, YOUR_TEMPLATE_ID, {
+        from_name: formData.email,
+        user_name: formData.name,
+        to_name: contactConfig.YOUR_EMAIL,
+        message: formData.message,
+      }, { publicKey: YOUR_USER_ID });
+      if (mounted.current) {
+        setFormData({ email: "", name: "", message: "" });
+        setNotice({ variant: "success", message: "Thank you for your message." });
+      }
+    } catch {
+      if (mounted.current) {
+        setNotice({ variant: "danger", message: "Unable to send your message. Please try again or use the email link." });
+      }
+    } finally {
+      pending.current = false;
+      if (mounted.current) setLoading(false);
+    }
   };
 
-  /** Controlled inputs: update formData by field name. */
-  const handleChange = (e) => {
-    setFormdata({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setFormData((current) => ({ ...current, [name]: value }));
   };
 
   return (
@@ -87,17 +82,11 @@ export const ContactUs = () => {
         </Row>
         <Row className="sec_sp">
           <Col lg="12">
-            <Alert
-              //show={formData.show}
-              variant={formData.variant}
-              className={`rounded-0 co_alert ${
-                formData.show ? "d-block" : "d-none"
-              }`}
-              onClose={() => setFormdata({ show: false })}
-              dismissible
-            >
-              <p className="my-0">{formData.alertmessage}</p>
-            </Alert>
+            {notice && (
+              <Alert variant={notice.variant} className="rounded-0 co_alert" onClose={() => setNotice(null)} dismissible role="alert">
+                <p className="my-0">{notice.message}</p>
+              </Alert>
+            )}
           </Col>
           <Col lg="5" className="mb-5">
             <h3 className="color_sec py-4">Get in touch</h3>
@@ -119,9 +108,11 @@ export const ContactUs = () => {
             <p>{contactConfig.description}</p>
           </Col>
           <Col lg="7" className="d-flex align-items-center">
-            <form onSubmit={handleSubmit} className="contact__form w-100">
+            <form onSubmit={handleSubmit} className="contact__form w-100" aria-busy={loading}>
+              <fieldset disabled={loading}>
               <Row>
                 <Col lg="6" className="form-group">
+                  <label className="visually-hidden" htmlFor="name">Name</label>
                   <input
                     className="form-control"
                     id="name"
@@ -134,6 +125,7 @@ export const ContactUs = () => {
                   />
                 </Col>
                 <Col lg="6" className="form-group">
+                  <label className="visually-hidden" htmlFor="email">Email</label>
                   <input
                     className="form-control rounded-0"
                     id="email"
@@ -146,6 +138,7 @@ export const ContactUs = () => {
                   />
                 </Col>
               </Row>
+              <label className="visually-hidden" htmlFor="message">Message</label>
               <textarea
                 className="form-control rounded-0"
                 id="message"
@@ -160,15 +153,16 @@ export const ContactUs = () => {
               <Row>
                 <Col lg="12" className="form-group">
                   <button className="btn ac_btn" type="submit">
-                    {formData.loading ? "Sending..." : "Send"}
+                    {loading ? "Sending..." : "Send"}
                   </button>
                 </Col>
               </Row>
+              </fieldset>
             </form>
           </Col>
         </Row>
       </Container>
-      <div className={formData.loading ? "loading-bar" : "d-none"}></div>
+      <div className={loading ? "loading-bar" : "d-none"} aria-hidden="true"></div>
     </HelmetProvider>
   );
 };
