@@ -1,8 +1,8 @@
 "use client";
 import { BentoCard } from "./BentoCard";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 
-const lineVariants = {
+const lineVariants: Variants = {
   initial: {
     opacity: 0.5,
   },
@@ -16,7 +16,7 @@ const lineVariants = {
   },
 };
 
-const card1Variants = {
+const card1Variants: Variants = {
   initial: {
     rotate: -8,
     y: -15,
@@ -35,7 +35,7 @@ const card1Variants = {
   },
 };
 
-const card2Variants = {
+const card2Variants: Variants = {
   initial: {
     rotate: 8,
     y: -5,

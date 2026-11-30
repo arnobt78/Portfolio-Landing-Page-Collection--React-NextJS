@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { type CookieOptions, createServerClient } from "@supabase/ssr";
+import { createServerClient } from "@supabase/ssr";
+import { safeRedirectPath } from "./safe-redirect";
 
 /**
  * OAuth callback: exchanges code for Supabase session and redirects.
@@ -9,8 +10,8 @@ import { type CookieOptions, createServerClient } from "@supabase/ssr";
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  // if "next" is in param, use it as the redirect URL
-  const next = searchParams.get("next") ?? "/community-wall?show=true";
+  const next = safeRedirectPath(searchParams.get("next"), origin);
+  const authHeaders: Record<string, string> = {};
 
   if (code && process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON) {
     const cookieStore = await cookies();
@@ -19,26 +20,21 @@ export async function GET(request: Request) {
       process.env.NEXT_PUBLIC_SUPABASE_ANON,
       {
         cookies: {
-          get(name: string) {
-            return cookieStore.get(name)?.value ?? "";
+          getAll() {
+            return cookieStore.getAll();
           },
-          set(name: string, value: string, options: CookieOptions) {
-            cookieStore.set({ name, value, ...options });
-          },
-          remove(name: string, options: CookieOptions) {
-            cookieStore.delete({ name, ...options });
+          setAll(cookiesToSet, headers) {
+            cookiesToSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options));
+            Object.assign(authHeaders, headers);
           },
         },
       },
     );
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
-      return NextResponse.redirect(`${origin}${next}`);
+      return NextResponse.redirect(new URL(next, origin), { headers: authHeaders });
     }
   }
 
-  // return the user to an error page with instructions
-  return NextResponse.redirect(
-    `${origin}/login?message=Could not login with provider`,
-  );
+  return NextResponse.redirect(new URL("/community-wall?auth=error", origin), { headers: authHeaders });
 }

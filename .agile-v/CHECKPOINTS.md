@@ -22,5 +22,6 @@
 | Project 14 modernization plan | APPROVED | C1-P14-20261125 | See APPROVALS.md for user approval. |
 | Project 15 modernization plan | APPROVED | C1-P15-20261128 | User approved the scoped implementation plan. |
 | Project 16 modernization plan | APPROVED | C1-P16-20261129 | User approved the scoped implementation plan. |
+| Project 17 modernization plan | APPROVED | C1-P17-20261129 | See APPROVALS.md for the approval record. |
 
 This checkpoint approves the specified metadata cleanup and the project 04 and 01 implementation plan, including dependency installation. Deployment and release acceptance have not been approved.

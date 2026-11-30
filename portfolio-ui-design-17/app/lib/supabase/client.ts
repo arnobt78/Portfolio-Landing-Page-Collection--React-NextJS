@@ -13,7 +13,7 @@ export function getSupabaseBrowserClient() {
 }
 
 function useSupabaseClient() {
-  return useMemo(getSupabaseBrowserClient, []);
+  return useMemo(() => getSupabaseBrowserClient(), []);
 }
 
 export default useSupabaseClient;

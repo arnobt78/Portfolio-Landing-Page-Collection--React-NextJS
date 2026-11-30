@@ -5,7 +5,7 @@
  * Cached; used on /stats for total views, reaction breakdown, top viewed/reacted articles, community wall count.
  */
 import { unstable_cache } from "next/cache";
-import { createSupabaseAdminClient } from "../supabase/server";
+import { createSupabaseAdminClient, hasSupabaseAdminConfig } from "../supabase/server";
 import { posts } from "#site/content";
 import type { ServerStats, ReactionType, ArticleMetric } from "./types";
 
@@ -19,6 +19,16 @@ const VALID_REACTIONS: ReactionType[] = [
 /** Cached. Requires Supabase env and article_views / article_reactions tables. */
 export const getServerStats = unstable_cache(
   async (): Promise<ServerStats> => {
+    if (!hasSupabaseAdminConfig()) {
+      return {
+        totalViews: 0,
+        totalReactions: 0,
+        reactionsByType: { like: 0, heart: 0, celebrate: 0, insightful: 0 },
+        topViewedArticles: [],
+        topReactedArticles: [],
+        communityWallMessages: 0,
+      };
+    }
     const supabase = await createSupabaseAdminClient();
 
     // Total views across all articles

@@ -9,6 +9,24 @@ if (!process.env.VELITE_STARTED && (isDev || isBuild)) {
 /** @type {import('next').NextConfig} */
 const config = {
   trailingSlash: false,
+  // Only the local assets used by Next's optimizer may consume image transforms.
+  images: {
+    qualities: [75],
+    localPatterns: [
+      { pathname: "/blog/*.{jpg,jpeg,png,webp}", search: "" },
+      ...[
+        "/braydon_headshot_3.jpg",
+        "/braydon_speaking_photo.jpeg",
+        "/braydon_commit_your_code.jpeg",
+        "/braydon_stir_trek.jpeg",
+        "/braydon_headshot_1.jpeg",
+        "/c3_speaker_head.png",
+        "/braydon_headshot_4.jpg",
+        "/web_dev_challenge.jpeg",
+        "/commit_your_code_ep_9.jpeg",
+      ].map((pathname) => ({ pathname, search: "" })),
+    ],
+  },
   async redirects() {
     return [
       // Handle trailing slashes on blog posts (Google Search Console 404s)

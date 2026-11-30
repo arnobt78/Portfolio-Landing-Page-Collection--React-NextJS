@@ -4,7 +4,7 @@
  * Newsletter signup form: calls createContact (Loops.so) server action. Includes
  * honeypot (website) to reduce bot signups. Optional title, description, buttonText.
  */
-import { useState, FormEvent } from "react";
+import { useState, useRef, FormEvent } from "react";
 import { motion } from "framer-motion";
 import { GridWrapper } from "./GridWrapper";
 import { createContact } from "@/app/db/actions";
@@ -28,6 +28,7 @@ export function NewsletterSignUp({
   description = "A periodic update about my life, recent blog posts, how-tos, and discoveries.",
   buttonText = "Subscribe",
 }: NewsletterSignUpProps) {
+  const pending = useRef(false);
   const [formState, setFormState] = useState<FormState>({
     email: "",
     message: "",
@@ -38,6 +39,8 @@ export function NewsletterSignUp({
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (pending.current) return;
+    pending.current = true;
     setFormState((prev) => ({
       ...prev,
       message: "",
@@ -51,6 +54,7 @@ export function NewsletterSignUp({
         message: "Please provide an email address.",
         isLoading: false,
       }));
+      pending.current = false;
       return;
     }
 
@@ -67,18 +71,18 @@ export function NewsletterSignUp({
       } else {
         setFormState((prev) => ({
           ...prev,
-          message: "Something went wrong. :(",
+          message: result.error || "Something went wrong. :(",
           isSuccess: false,
         }));
       }
-    } catch (error) {
+    } catch {
       setFormState((prev) => ({
         ...prev,
         message: "Something went wrong. :(",
         isSuccess: false,
       }));
-      console.error(error);
     } finally {
+      pending.current = false;
       setFormState((prev) => ({ ...prev, isLoading: false }));
     }
   };
@@ -172,6 +176,8 @@ export function NewsletterSignUp({
               <div className="min-h-[15px] md:min-h-[30px]">
                 {formState.message && (
                   <p
+                    role="status"
+                    aria-live="polite"
                     className={`text-sm ${
                       formState.isSuccess ? "text-indigo-300" : "text-rose-400"
                     }`}

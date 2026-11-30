@@ -8,7 +8,7 @@ import Link from "next/link";
 import { SocialPill } from "./SocialPill";
 import { usePathname } from "next/navigation";
 import { CloseButton, Dialog, DialogPanel } from "@headlessui/react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type JSX } from "react";
 
 type NavigationLink = {
   name: string;

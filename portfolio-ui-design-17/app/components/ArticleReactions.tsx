@@ -1,7 +1,7 @@
 // components/article-reactions.tsx
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { toggleReaction } from "../db/actions";
 import { motion, AnimatePresence } from "framer-motion";
@@ -360,12 +360,25 @@ export default function ArticleReactions({
   const [userReactions, setUserReactions] =
     useState<string[]>(initialUserReactions);
   const [isSubmitting, setIsSubmitting] = useState<ReactionType | null>(null);
+  const [errorMessage, setErrorMessage] = useState("");
+  const pending = useRef(false);
+
+  // Reconcile the optimistic state when a refreshed server render supplies new counts.
+  useEffect(() => {
+    if (pending.current) return;
+    setReactions(initialReactions);
+    setUserReactions(initialUserReactions);
+  }, [initialReactions, initialUserReactions]);
 
   const handleReaction = async (type: ReactionType) => {
     // Prevent multiple clicks
-    if (isSubmitting) return;
+    if (pending.current) return;
 
+    pending.current = true;
     setIsSubmitting(type);
+    setErrorMessage("");
+    const previousReactions = reactions;
+    const previousUserReactions = userReactions;
 
     try {
       // Optimistic UI update
@@ -388,28 +401,22 @@ export default function ArticleReactions({
 
       // If server action successful, update with server data
       if (result.success && result.userReactions) {
-        // Update with actual server values
         setUserReactions(result.userReactions);
-        router.refresh(); // Refresh to get updated counts from server
-      } else {
-        // If there was an error, revert optimistic update
-        console.error("Error toggling reaction");
-
-        // Revert optimistic update
-        if (hasReacted) {
-          setUserReactions((prev) => [...prev, type]);
-          setReactions((prev) => ({ ...prev, [type]: (prev[type] || 0) + 1 }));
-        } else {
-          setUserReactions((prev) => prev.filter((r) => r !== type));
-          setReactions((prev) => ({
-            ...prev,
-            [type]: Math.max(0, (prev[type] || 0) - 1),
-          }));
+        if (typeof result.count === "number") {
+          setReactions((prev) => ({ ...prev, [type]: result.count }));
         }
+        router.refresh();
+      } else {
+        setUserReactions(previousUserReactions);
+        setReactions(previousReactions);
+        setErrorMessage("Unable to update your reaction. Please try again.");
       }
-    } catch (error) {
-      console.error("Error handling reaction:", error);
+    } catch {
+      setUserReactions(previousUserReactions);
+      setReactions(previousReactions);
+      setErrorMessage("Unable to update your reaction. Please try again.");
     } finally {
+      pending.current = false;
       setIsSubmitting(null);
     }
   };
@@ -438,6 +445,7 @@ export default function ArticleReactions({
           </motion.button>
         );
       })}
+      {errorMessage && <p role="alert">{errorMessage}</p>}
     </div>
   );
 }
