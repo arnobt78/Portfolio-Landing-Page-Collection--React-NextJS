@@ -10,6 +10,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { portfolioData } from "@/data/portfolio";
 import { StructuredData } from "@/components/seo/StructuredData";
+import { MotionProvider } from "@/components/ui/MotionProvider";
 
 /** Viewport config for mobile scaling and width; used by Next.js for meta viewport tag. */
 export const viewport: Viewport = {
@@ -134,14 +135,18 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <StructuredData />
+        {/* Reveal the initial motion styles when scripts cannot run. */}
+        <noscript><style>{'[style*="opacity:0"] { opacity: 1 !important; transform: none !important; } .js-navigation-toggle { display: none !important; }'}</style></noscript>
       </head>
       <body
         suppressHydrationWarning
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-950 text-slate-50 selection:bg-primary/30 selection:text-primary`}
       >
-        <Navbar />
-        <main className="min-h-screen pt-20">{children}</main>
-        <Footer />
+        <MotionProvider>
+          <Navbar />
+          <main className="min-h-screen pt-20">{children}</main>
+          <Footer />
+        </MotionProvider>
         {process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS && (
           <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS} />
         )}

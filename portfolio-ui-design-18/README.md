@@ -1,9 +1,9 @@
 # Portfolio Landing Page 18 - Next.js, TypeScript, TailwindCSS, Framer Motion Frontend Project
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Next.js](https://img.shields.io/badge/Next.js-16.1.6-black)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19.2.0-blue)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16.4.6-black)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.3.1-blue)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-blue)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38bdf8)](https://tailwindcss.com/)
 
 A modern, single-page portfolio template built with **Next.js 16**, **React 19**, **TypeScript**, and **Tailwind CSS**. It showcases a developer profile with hero, experience timeline, tech stack, featured projects, and a contact form—ideal for learning App Router, client components, SEO metadata, and reusable UI patterns. Use it as a starter for your own portfolio or as reference material for teaching & instruction.
@@ -59,7 +59,7 @@ Portfolio UI 18 is a **static-first** Next.js App Router application. It has one
 ## Technology Stack
 
 - **Framework:** Next.js 16 (App Router, Turbopack)
-- **UI:** React 19, TypeScript 5
+- **UI:** React 19, TypeScript 6
 - **Styling:** Tailwind CSS 4, CSS variables (primary/secondary/accent)
 - **Fonts:** Geist Sans & Geist Mono (next/font/google)
 - **Animation:** Framer Motion
@@ -116,7 +116,7 @@ portfolio-ui-18/
 
 ### Prerequisites
 
-- **Node.js** 18+ (recommended: LTS)
+- **Node.js** 26.x
 - **npm** (or yarn/pnpm)
 
 ### Install & Run
@@ -141,6 +141,7 @@ npm start
 
 - **Dev:** [http://localhost:3000](http://localhost:3000)
 - **Lint:** `npm run lint`
+- **Tests:** `npm test`
 
 ### Optional: Webpack dev server
 
@@ -167,7 +168,7 @@ The app works **without** any env vars (suitable for a static demo). For full fu
 NEXT_PUBLIC_WEB3FORMS_KEY=your_access_key_here
 ```
 
-Without this key, the form still renders but submissions will fail (the code falls back to `"ACCESS_KEY_HERE"`, which is invalid).
+Without this key, the form displays an explanation and sends no request. The key is included in the browser bundle, so it must not be a secret. Public variables are embedded at build time; rebuild after changing them.
 
 ### Optional: Google Analytics
 
@@ -226,7 +227,7 @@ const response = await fetch("https://api.web3forms.com/submit", {
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({
-    access_key: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "ACCESS_KEY_HERE",
+    access_key: process.env.NEXT_PUBLIC_WEB3FORMS_KEY,
     name: formData.name,
     email: formData.email,
     message: formData.message,
@@ -234,7 +235,7 @@ const response = await fetch("https://api.web3forms.com/submit", {
   }),
 });
 const data = await response.json();
-// data.success === true means delivery succeeded
+// A successful HTTP response and data.success indicate provider acceptance.
 ```
 
 ---

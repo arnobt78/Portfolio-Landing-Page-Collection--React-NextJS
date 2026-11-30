@@ -4,12 +4,13 @@
  * Navbar: fixed header with in-page links (#about, #experience, #projects, #contact),
  * scroll-based background, active-section highlight via IntersectionObserver, and mobile hamburger menu.
  */
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { TbMenu2, TbX } from "react-icons/tb";
 import { portfolioData } from "@/data/portfolio";
+import { scrollToSection } from "@/lib/scroll-to-section";
 
 /** Section ids must match the href hash (e.g. #about) and element id="about" on the page. */
 const navLinks = [
@@ -23,6 +24,7 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   /* Toggle navbar background when user scrolls past 50px. */
   useEffect(() => {
@@ -36,11 +38,11 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  /* IntersectionObserver: which section is in view (rootMargin -50% centers the "active" zone). */
+  /* Observe a central band of the viewport to highlight the current section. */
   useEffect(() => {
     const observerOptions = {
       root: null,
-      rootMargin: "-50% 0px -50% 0px",
+      rootMargin: "-40% 0px -40% 0px",
       threshold: 0,
     };
 
@@ -68,20 +70,32 @@ export function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  /** Smooth scroll to section and prevent hash in URL; closes mobile menu if open. */
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    const handleResize = () => {
+      if (window.matchMedia("(min-width: 768px)").matches) setIsMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [isMobileMenuOpen]);
+
+  /** Close the menu after an ordinary in-page navigation. */
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
   ) => {
-    e.preventDefault();
-    const targetId = href.replace("#", "");
-    const element = document.getElementById(targetId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      // Prevent hash from appearing in URL
-      window.history.replaceState(null, "", window.location.pathname);
-    }
-    if (isMobileMenuOpen) {
+    scrollToSection(e, href);
+    if (isMobileMenuOpen && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
       setIsMobileMenuOpen(false);
     }
   };
@@ -145,16 +159,31 @@ export function Navbar() {
 
         {/* Mobile Menu Toggle */}
         <button
-          className="md:hidden text-slate-300 hover:text-white"
+          ref={menuButtonRef}
+          type="button"
+          aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-navigation"
+          className="js-navigation-toggle md:hidden text-slate-300 hover:text-white"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
           {isMobileMenuOpen ? <TbX size={24} /> : <TbMenu2 size={24} />}
         </button>
+        <noscript>
+          <details className="md:hidden text-slate-300">
+            <summary className="cursor-pointer">Menu</summary>
+            <nav aria-label="Mobile navigation" className="absolute top-full left-0 w-full flex flex-col gap-4 bg-slate-950 p-6">
+              {navLinks.map((link) => <a key={link.name} href={link.href}>{link.name}</a>)}
+              {portfolioData.blogUrl && <a href={portfolioData.blogUrl} target="_blank" rel="noopener noreferrer">Blog</a>}
+            </nav>
+          </details>
+        </noscript>
       </div>
 
       {/* Mobile Nav */}
       {isMobileMenuOpen && (
         <motion.div
+          id="mobile-navigation"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}

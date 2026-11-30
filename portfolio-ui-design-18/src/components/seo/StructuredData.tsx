@@ -1,5 +1,3 @@
-"use client";
-
 /**
  * JSON-LD structured data for SEO: Person, WebSite, and ProfilePage schemas.
  * Rendered in layout <head>; helps search engines understand the page content.

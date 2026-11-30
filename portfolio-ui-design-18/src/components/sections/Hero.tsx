@@ -11,16 +11,12 @@ import { TbArrowRight, TbDownload } from "react-icons/tb";
 import Link from "next/link";
 import Image from "next/image";
 import { SocialIcons } from "@/components/ui/SocialIcons";
+import { scrollToSection } from "@/lib/scroll-to-section";
 
 export const HeroSection = React.memo(function HeroSection() {
   /** Smooth scroll to #projects and keep URL without hash. */
   const handleScrollToProjects = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    const element = document.getElementById("projects");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      window.history.replaceState(null, "", window.location.pathname);
-    }
+    scrollToSection(e, "#projects");
   };
 
   return (
