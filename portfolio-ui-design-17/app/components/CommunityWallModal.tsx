@@ -1,10 +1,10 @@
 import { revalidatePath } from "next/cache";
-import Link from "next/link";
 import createSupabaseServerClient, { hasSupabaseAuthConfig } from "../lib/supabase/server";
 import { patterns } from "../lib/communityWall/types";
 import { validateCommunityNote } from "../lib/action-validation";
 import { CreateCommunityNoteBuilder } from "./CreateCommunityNoteBuilder";
 import { SignInWithGitHub } from "./SignInWithGitHub";
+import { UnconfiguredCommunityDialog } from "./UnconfiguredCommunityDialog";
 
 // Move the server action outside the component and mark it with 'use server'
 async function handleCreateCommunityNote(formData: FormData) {
@@ -44,7 +44,7 @@ async function handleCreateCommunityNote(formData: FormData) {
 
 export async function CommunityWallModal() {
   if (!hasSupabaseAuthConfig()) {
-    return <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70"><div role="dialog" aria-label="Community sign-in" className="rounded-lg bg-bg-primary p-8 text-text-primary"><p>Community sign-in is not configured.</p><Link href="/community-wall">Close</Link></div></div>;
+    return <UnconfiguredCommunityDialog />;
   }
   const supabase = await createSupabaseServerClient();
   const {

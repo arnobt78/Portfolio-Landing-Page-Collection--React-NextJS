@@ -65,7 +65,7 @@ The app is **demo-friendly**: it runs and builds without any environment variabl
 | ---------------- | -------------------------------------------------------------------------- |
 | **Framework**    | Next.js 16 (App Router)                                                    |
 | **Language**     | TypeScript 5.9                                                             |
-| **UI**           | React 18.3, Tailwind CSS 3.4, Framer Motion, Headless UI                   |
+| **UI**           | React 19.3, Tailwind CSS 3.4, Framer Motion, Headless UI                   |
 | **Content**      | Velite (MDX), rehype-raw                                                   |
 | **Backend / DB** | Supabase (optional): Auth, tables for views, reactions, community messages |
 | **APIs**         | Next.js Route Handlers (`/api/og`), OAuth callback (`/auth/callback`)      |
