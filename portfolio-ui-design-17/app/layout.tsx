@@ -75,6 +75,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const vemetricToken = process.env.NEXT_PUBLIC_VEMETRIC_TOKEN;
   return (
     <html
       lang="en"
@@ -103,18 +104,18 @@ export default function RootLayout({
         </main>
       </body>
 
-      <Script id="vemetric-loader" strategy="afterInteractive">
+      {vemetricToken && <Script id="vemetric-loader" strategy="afterInteractive">
         {`
           window.vmtrcq = window.vmtrcq || [];
           window.vmtrc = window.vmtrc || ((...args) => window.vmtrcq.push(args));
         `}
-      </Script>
+      </Script>}
 
-      <Script
+      {vemetricToken && <Script
         src="https://cdn.vemetric.com/main.js"
-        data-token="HUO9AbX53v2wkzRu"
+        data-token={vemetricToken}
         strategy="afterInteractive"
-      />
+      />}
     </html>
   );
 }

@@ -1,10 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { Photo } from "./Photo";
 import { useEffect, useState } from "react";
 
 type Direction = "left" | "right";
+type PhotoPosition = { x: string; y: string; order: number };
 
 export const PhotoGallery = ({
   animationDelay = 0.5,
@@ -35,7 +36,7 @@ export const PhotoGallery = ({
   }, [animationDelay]);
 
   // Animation variants for the container
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 1 },
     visible: {
       opacity: 1,
@@ -47,15 +48,15 @@ export const PhotoGallery = ({
   };
 
   // Animation variants for each photo
-  const photoVariants = {
-    hidden: (custom) => ({
+  const photoVariants: Variants = {
+    hidden: () => ({
       x: 0,
       y: 0,
       rotate: 0,
       scale: 1,
       // Keep the same z-index throughout animation
     }),
-    visible: (custom) => ({
+    visible: (custom: PhotoPosition) => ({
       x: custom.x,
       y: custom.y,
       rotate: 0, // No rotation

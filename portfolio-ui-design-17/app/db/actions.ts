@@ -1,277 +1,151 @@
 "use server";
 
-/**
- * Server actions: run on the server when called from client components.
- * Used for article view count, reactions (Supabase), newsletter (Loops), and Spotify "Now Playing".
- */
-import { createSupabaseAdminClient } from "../lib/supabase/server";
+/** Server actions for article counters, reactions, the newsletter and Spotify. */
+import { posts } from "#site/content";
+import { createSupabaseAdminClient, hasSupabaseAdminConfig } from "../lib/supabase/server";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { v4 as uuidv4 } from "uuid";
 import { type CurrentlyPlaying, getCurrentlyPlaying as getSpotifyCurrentlyPlaying } from "./spotify";
+import { isKnownArticleSlug, isReactionType, normalizeNewsletterEmail, readReactionCookie, VALID_REACTIONS, type ReactionType } from "../lib/action-validation";
 
-type ReactionType = "like" | "heart" | "celebrate" | "insightful";
-const VALID_REACTIONS: ReactionType[] = [
-  "like",
-  "heart",
-  "celebrate",
-  "insightful",
-];
+type CreateContactResponse = { success: boolean; error?: string };
 
-type CreateContactResponse = {
-  success: boolean;
-  error?: string;
-};
+// Restrict public actions to real posts before using a slug in cookies, queries or paths.
+function validSlug(slug: unknown): slug is string {
+  return isKnownArticleSlug(slug, posts);
+}
 
-/** Increment view count for a blog post in Supabase article_views (upsert by slug). Returns new count or 0 on error. */
+/** Increment a known article's view counter; missing or failed storage returns zero. */
 export async function incrementViewCount(slug: string) {
-  const supabase = await createSupabaseAdminClient();
-
+  if (!validSlug(slug) || !hasSupabaseAdminConfig()) return 0;
   try {
-    const { data: existingArticle } = await supabase
-      .from("article_views")
-      .select("*")
-      .eq("slug", slug)
-      .single();
-
-    if (existingArticle) {
-      // If it exists, increment the count
-      const { error } = await supabase
-        .from("article_views")
-        .update({
-          view_count: existingArticle.view_count + 1,
-          last_viewed_at: new Date().toISOString(),
-        })
-        .eq("slug", slug);
-
-      if (error) throw error;
-
-      return existingArticle.view_count + 1;
-    } else {
-      // If it doesn't exist, create a new record
-      const { error } = await supabase
-        .from("article_views")
-        .insert({ slug, view_count: 1 });
-
-      if (error) throw error;
-
-      return 1;
-    }
-  } catch (error) {
-    console.error("Error incrementing view count:", error);
+    const supabase = await createSupabaseAdminClient();
+    const { data: article, error: readError } = await supabase
+      .from("article_views").select("view_count").eq("slug", slug).maybeSingle();
+    if (readError) throw readError;
+    const nextCount = (article?.view_count ?? 0) + 1;
+    const { error } = article
+      ? await supabase.from("article_views").update({ view_count: nextCount, last_viewed_at: new Date().toISOString() }).eq("slug", slug)
+      : await supabase.from("article_views").insert({ slug, view_count: nextCount });
+    if (error) throw error;
+    return nextCount;
+  } catch {
     return 0;
   }
 }
 
-/** Fetch reaction counts per type for an article from article_reactions table. */
-// Get all reaction counts for an article
+/** Fetch counts for the supported reaction types on a known article. */
 export async function getArticleReactions(slug: string) {
-  const supabase = await createSupabaseAdminClient();
-  
+  if (!validSlug(slug) || !hasSupabaseAdminConfig()) return {};
   try {
-    const { data } = await supabase
-      .from('article_reactions')
-      .select('reaction_type, count')
-      .eq('article_slug', slug);
-    
-    // Transform into a more usable format
-    const reactionCounts: Record<string, number> = {};
-    
-    // Initialize with all reaction types at 0
-    VALID_REACTIONS.forEach(type => {
-      reactionCounts[type] = 0;
+    const supabase = await createSupabaseAdminClient();
+    const { data, error } = await supabase.from("article_reactions")
+      .select("reaction_type, count").eq("article_slug", slug);
+    if (error) throw error;
+    const reactionCounts: Record<string, number> = Object.fromEntries(VALID_REACTIONS.map((type) => [type, 0]));
+    data?.forEach((row) => {
+      if (isReactionType(row.reaction_type)) reactionCounts[row.reaction_type] = row.count;
     });
-    
-    // Update with actual counts
-    data?.forEach(row => {
-      reactionCounts[row.reaction_type] = row.count;
-    });
-    
     return reactionCounts;
-  } catch (error) {
-    console.error('Error fetching article reactions:', error);
+  } catch {
     return {};
   }
 }
 
-/** Read which reaction types the user has already given for this article (stored in cookie). */
-// Get user's reactions for an article from cookie
+/** Read the validated reaction types stored in this visitor's article cookie. */
 export async function getUserReactions(slug: string) {
+  if (!validSlug(slug)) return [];
   const cookieStore = await cookies();
-  const reactionsJson = cookieStore.get(`article_reactions_${slug}`)?.value;
-  
-  if (!reactionsJson) return [];
-  
-  try {
-    return JSON.parse(reactionsJson) as string[];
-  } catch {
-    return [];
-  }
+  return readReactionCookie(cookieStore.get(`article_reactions_${slug}`)?.value);
 }
 
-/** Add or remove a reaction for an article. Uses visitor_id cookie and article_reactions_${slug} cookie; updates Supabase and revalidates the blog page. */
-// Toggle reaction (add or remove)
+/** Persist a reaction before updating the visitor cookie and refreshing the article. */
 export async function toggleReaction(slug: string, reactionType: ReactionType) {
-  const supabase = await createSupabaseAdminClient();
-  const cookieStore = await cookies();
-  
+  if (!validSlug(slug) || !isReactionType(reactionType)) {
+    return { success: false, message: "Invalid reaction" };
+  }
+  if (!hasSupabaseAdminConfig()) return { success: false, message: "Reactions are not configured." };
+
   try {
-    let visitorId = cookieStore.get('visitor_id')?.value;
-    if (!visitorId) {
-      visitorId = uuidv4();
-      cookieStore.set('visitor_id', visitorId, { 
-        expires: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000), // 1 year
-        path: '/',
-        httpOnly: true,
-        sameSite: 'strict'
+    const supabase = await createSupabaseAdminClient();
+    const cookieStore = await cookies();
+    const cookieKey = `article_reactions_${slug}`;
+    const currentReactions = readReactionCookie(cookieStore.get(cookieKey)?.value);
+    const hasReacted = currentReactions.includes(reactionType);
+    const userReactions = hasReacted
+      ? currentReactions.filter((type) => type !== reactionType)
+      : [...currentReactions, reactionType];
+
+    const { data: reaction, error: readError } = await supabase.from("article_reactions")
+      .select("count").eq("article_slug", slug).eq("reaction_type", reactionType).maybeSingle();
+    if (readError) throw readError;
+
+    if (hasReacted && reaction) {
+      const { error } = reaction.count > 1
+        ? await supabase.from("article_reactions").update({ count: reaction.count - 1, updated_at: new Date().toISOString() }).eq("article_slug", slug).eq("reaction_type", reactionType)
+        : await supabase.from("article_reactions").delete().eq("article_slug", slug).eq("reaction_type", reactionType);
+      if (error) throw error;
+    } else if (!hasReacted) {
+      const { error } = reaction
+        ? await supabase.from("article_reactions").update({ count: reaction.count + 1, updated_at: new Date().toISOString() }).eq("article_slug", slug).eq("reaction_type", reactionType)
+        : await supabase.from("article_reactions").insert({ article_slug: slug, reaction_type: reactionType, count: 1 });
+      if (error) throw error;
+    }
+
+    // Do not mark a failed database write as successful in the browser cookie.
+    if (!cookieStore.get("visitor_id")?.value) {
+      cookieStore.set("visitor_id", uuidv4(), {
+        expires: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
+        path: "/", httpOnly: true, sameSite: "strict", secure: process.env.NODE_ENV === "production",
       });
     }
-    
-    // Get user's current reactions for this article
-    const cookieKey = `article_reactions_${slug}`;
-    const existingReactionsJson = cookieStore.get(cookieKey)?.value;
-    let userReactions: string[] = [];
-    
-    if (existingReactionsJson) {
-      try {
-        userReactions = JSON.parse(existingReactionsJson);
-      } catch {
-        userReactions = [];
-      }
-    }
-    
-    // Check if user has already reacted with this type
-    const hasReacted = userReactions.includes(reactionType);
-    
-    if (hasReacted) {
-      // Remove reaction
-      userReactions = userReactions.filter(r => r !== reactionType);
-      
-      // Decrement count in database
-      const { data: reaction } = await supabase
-        .from('article_reactions')
-        .select('count')
-        .eq('article_slug', slug)
-        .eq('reaction_type', reactionType)
-        .single();
-      
-      if (reaction && reaction.count > 1) {
-        await supabase
-          .from('article_reactions')
-          .update({ 
-            count: reaction.count - 1,
-            updated_at: new Date().toISOString()
-          })
-          .eq('article_slug', slug)
-          .eq('reaction_type', reactionType);
-      } else {
-        // If count would be 0, remove the record
-        await supabase
-          .from('article_reactions')
-          .delete()
-          .eq('article_slug', slug)
-          .eq('reaction_type', reactionType);
-      }
-    } else {
-      // Add reaction
-      userReactions.push(reactionType);
-      
-      // Check if article reaction exists
-      const { data: existingReaction } = await supabase
-        .from('article_reactions')
-        .select('count')
-        .eq('article_slug', slug)
-        .eq('reaction_type', reactionType)
-        .single();
-      
-      if (existingReaction) {
-        // Increment existing count
-        await supabase
-          .from('article_reactions')
-          .update({ 
-            count: existingReaction.count + 1,
-            updated_at: new Date().toISOString()
-          })
-          .eq('article_slug', slug)
-          .eq('reaction_type', reactionType);
-      } else {
-        // Create new reaction record
-        await supabase
-          .from('article_reactions')
-          .insert({
-            article_slug: slug,
-            reaction_type: reactionType,
-            count: 1
-          });
-      }
-    }
-    
-    // Update cookie with new reactions
-    cookieStore.set(cookieKey, JSON.stringify(userReactions), { 
-      expires: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days
-      path: '/',
-      httpOnly: true,
-      sameSite: 'lax'
+    cookieStore.set(cookieKey, JSON.stringify(userReactions), {
+      expires: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+      path: "/", httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production",
     });
-    
     revalidatePath(`/blog/${slug}`);
-    
-    return { 
-      success: true, 
-      added: !hasReacted, 
+    return {
+      success: true,
+      added: !hasReacted,
       removed: hasReacted,
-      userReactions
+      userReactions,
+      count: hasReacted ? Math.max((reaction?.count ?? 0) - 1, 0) : (reaction?.count ?? 0) + 1,
     };
-  } catch (error) {
-    console.error('Error toggling reaction:', error);
-    return { 
-      success: false, 
-      message: 'Error processing reaction' 
-    };
+  } catch {
+    return { success: false, message: "Error processing reaction" };
   }
 }
 
-/** Add email to Loops.so (newsletter). Honeypot: if set, assume bot and return success without calling API. */
-export async function createContact(
-  email: string,
-  honeypot?: string
-): Promise<CreateContactResponse> {
-  // If honeypot field is filled, it's likely a bot - silently reject
-  // Return success to fool the bot, but don't actually create the contact
-  if (honeypot) {
+/** Add a validated email to the optional newsletter provider. */
+export async function createContact(email: string, honeypot?: string): Promise<CreateContactResponse> {
+  if (typeof honeypot !== "undefined" && (typeof honeypot !== "string" || honeypot.length > 0)) {
     return { success: true };
   }
-
+  const normalizedEmail = normalizeNewsletterEmail(email);
+  if (!normalizedEmail) {
+    return { success: false, error: "Please enter a valid email address." };
+  }
+  if (!process.env.LOOPS_API_KEY) return { success: false, error: "Newsletter signup is not configured." };
   try {
-    const response = await fetch(
-      "https://app.loops.so/api/v1/contacts/create",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${process.env.LOOPS_API_KEY}`,
-        },
-        body: JSON.stringify({ email, userGroup: "Blogfolio" }),
-      },
-    );
-
-    if (!response.ok) {
-      throw new Error("Failed to create contact");
-    }
-
+    const response = await fetch("https://app.loops.so/api/v1/contacts/create", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.LOOPS_API_KEY}` },
+      body: JSON.stringify({ email: normalizedEmail, userGroup: "Blogfolio" }),
+    });
+    if (!response.ok) throw new Error("Newsletter request failed");
     return { success: true };
-  } catch (error) {
+  } catch {
     return { success: false, error: "Failed to create contact" };
   }
 }
 
-/** Fetches "Now Playing" from Spotify (via db/spotify). Used by CurrentlyPlayingBento. */
+/** Fetch currently playing music; optional integration failures do not break the page. */
 export async function getCurrentlyPlaying(): Promise<CurrentlyPlaying | null> {
+  if (!process.env.SPOTIFY_CLIENT_ID || !process.env.SPOTIFY_CLIENT_SECRET || !process.env.SPOTIFY_REFRESH_TOKEN) return null;
   try {
-    const result = await getSpotifyCurrentlyPlaying();
-    return result || null;
-  } catch (error) {
-    console.error("Error fetching Spotify data:", error);
+    return (await getSpotifyCurrentlyPlaying()) || null;
+  } catch {
     return null;
   }
-} 
+}

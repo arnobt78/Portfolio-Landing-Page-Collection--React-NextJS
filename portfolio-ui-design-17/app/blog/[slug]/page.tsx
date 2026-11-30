@@ -16,6 +16,7 @@ import { Suspense } from "react";
 import { Metadata, ResolvingMetadata } from "next";
 import { AudioPlayer } from "@/app/components/AudioPlayer";
 import { TableOfContents } from "@/app/components/TableOfContents";
+import { getBlogCover } from "@/app/lib/blog-cover";
 
 /** Single blog post page: MDX body, TOC, view counter, reactions, related posts. generateMetadata sets OG image via /api/og. */
 interface BlogPageProps {
@@ -71,6 +72,7 @@ async function getPostFromParams(params: BlogPageProps["params"]) {
 
 export default async function BlogPage({ params }: BlogPageProps) {
   const post = await getPostFromParams(params);
+  const cover = getBlogCover(post.imageName);
   const similarPosts = getRelatedBlogPosts(post);
 
   const readingTime = readingDuration(post.code, {
@@ -111,7 +113,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
         <div
           className="drama-shadow flex h-[350px] w-full flex-col justify-end rounded-2xl bg-cover bg-center bg-no-repeat p-8 md:mb-16 md:h-[600px] md:p-16"
           style={{
-            backgroundImage: `linear-gradient(to top, rgba(99, 102, 241, 1) 0%, rgba(99, 102, 241, 0.1) 30%, transparent 35%), url('/blog/${post.imageName}')`,
+            backgroundImage: cover ? `linear-gradient(to top, rgba(99, 102, 241, 1) 0%, rgba(99, 102, 241, 0.1) 30%, transparent 35%), url('${cover}')` : "linear-gradient(to top, #6366f1, #1e293b)",
           }}
         >
           <div className="mt-auto">

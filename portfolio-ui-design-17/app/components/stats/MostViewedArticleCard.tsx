@@ -9,7 +9,7 @@ import { usePerformanceMode } from "@/app/hooks/usePerformanceMode";
 interface MostViewedArticleCardProps {
   title: string;
   slug: string;
-  imageName: string;
+  imageSrc: string | null;
   viewCount: number;
   delay?: number;
 }
@@ -17,7 +17,7 @@ interface MostViewedArticleCardProps {
 export function MostViewedArticleCard({
   title,
   slug,
-  imageName,
+  imageSrc,
   viewCount,
   delay = 0,
 }: MostViewedArticleCardProps) {
@@ -94,13 +94,13 @@ export function MostViewedArticleCard({
               </div>
 
               {/* Banner image with title overlay - like actual article page */}
-              <div className="relative h-[100px] w-full flex-shrink-0 overflow-hidden">
-                <Image
-                  src={`/blog/${imageName}`}
+              <div className="relative h-[100px] w-full flex-shrink-0 overflow-hidden bg-slate-800">
+                {imageSrc && <Image
+                  src={imageSrc}
                   alt={title}
                   fill
                   className="object-cover object-top"
-                />
+                />}
                 {/* Gradient overlay for title readability */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                 {/* Article title on banner */}
@@ -230,13 +230,13 @@ export function MostViewedArticleCard({
             </div>
 
             {/* Banner image with title overlay - like actual article page */}
-            <div className="relative h-[100px] w-full flex-shrink-0 overflow-hidden">
-              <Image
-                src={`/blog/${imageName}`}
+            <div className="relative h-[100px] w-full flex-shrink-0 overflow-hidden bg-slate-800">
+              {imageSrc && <Image
+                src={imageSrc}
                 alt={title}
                 fill
                 className="object-cover object-top"
-              />
+              />}
               {/* Gradient overlay for title readability */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
               {/* Article title on banner */}

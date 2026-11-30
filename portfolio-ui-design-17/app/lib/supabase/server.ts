@@ -1,15 +1,24 @@
-"use server";
+import "server-only";
 
 /**
  * Supabase clients for server context. When env is missing, placeholders are used
  * so the app still runs (e.g. demo deploy); actual auth/DB calls will fail gracefully.
  */
-import { createServerClient, type CookieOptions, createBrowserClient } from "@supabase/ssr";
+import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 
 const PLACEHOLDER_URL = "https://placeholder.supabase.co";
 const PLACEHOLDER_ANON = "placeholder-anon-key";
+
+/** Skip backend requests when optional demo integrations are not configured. */
+export function hasSupabaseAuthConfig() {
+  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON);
+}
+
+export function hasSupabaseAdminConfig() {
+  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+}
 
 /** Cookie-based client for Server Components / Route Handlers; respects user session. */
 export default async function createSupabaseServerClient() {
@@ -22,14 +31,15 @@ export default async function createSupabaseServerClient() {
     anon,
     {
       cookies: {
-        get(name: string) {
-          return cookieStore.get(name)?.value;
+        getAll() {
+          return cookieStore.getAll();
         },
-        set(name: string, value: string, options: CookieOptions) {
-          cookieStore.set({ name, value, ...options });
-        },
-        remove(name: string, options: CookieOptions) {
-          cookieStore.set({ name, value: "", ...options });
+        setAll(cookiesToSet) {
+          try {
+            cookiesToSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options));
+          } catch {
+            // Server Components cannot write cookies; middleware refreshes the session.
+          }
         },
       },
     },

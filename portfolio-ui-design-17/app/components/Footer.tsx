@@ -3,6 +3,7 @@
  * Link list is static; update footerSections to change.
  */
 import Link from "next/link";
+import type { JSX } from "react";
 import { SocialPill } from "./SocialPill";
 import { GridWrapper } from "./GridWrapper";
 

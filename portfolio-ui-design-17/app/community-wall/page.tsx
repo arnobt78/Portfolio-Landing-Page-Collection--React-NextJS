@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CommunityWallModal } from "@/app/components/CommunityWallModal";
-import createSupabaseServerClient from "@/app/lib/supabase/server";
+import createSupabaseServerClient, { hasSupabaseAuthConfig } from "@/app/lib/supabase/server";
 import { InfiniteCanvas } from "@/app/components/InfiniteCanvas";
 import { CommunityWallCard } from "@/app/components/CommunityWallCard";
 import { GridWrapper } from "../components/GridWrapper";
@@ -15,20 +15,16 @@ export const metadata: Metadata = {
 };
 
 type SearchParamProps = {
-  searchParams: Promise<{ show: string }>;
+  searchParams: Promise<{ show?: string; auth?: string }>;
 };
 
 export default async function Page({ searchParams }: SearchParamProps) {
-  const supabase = await createSupabaseServerClient();
+  const messages = hasSupabaseAuthConfig()
+    ? (await (await createSupabaseServerClient()).from("messages").select("*").order("created_at", { ascending: false })).data
+    : [];
 
-  const { data: messages } = await supabase
-    .from("messages")
-    .select("*")
-    .order("created_at", { ascending: false });
-
-  console.log(messages);
-
-  const show = (await searchParams).show === "true";
+  const params = await searchParams;
+  const show = params.show === "true";
 
   return (
     <>
@@ -39,6 +35,7 @@ export default async function Page({ searchParams }: SearchParamProps) {
         <GridWrapper>
           <div className="space-y-6">
             <div className="space-y-3">
+              {params.auth === "error" && <p role="alert" className="text-center text-text-secondary">Sign-in could not be completed. Please try again.</p>}
               <h1 className="mx-auto max-w-2xl text-center text-4xl font-medium leading-tight tracking-tighter text-text-primary md:text-6xl md:leading-[64px]">
                 Community Wall
               </h1>

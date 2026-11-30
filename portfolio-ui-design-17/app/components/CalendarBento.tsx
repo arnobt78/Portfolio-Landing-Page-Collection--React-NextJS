@@ -3,12 +3,13 @@ import { BentoCard } from "./BentoCard";
 
 const dayNames = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
-const CalendarDay: React.FC<{ day: number | string; isHeader?: boolean }> = ({
+const CalendarDay: React.FC<{ day: number | string; isHeader?: boolean; highlighted?: boolean }> = ({
   day,
   isHeader,
+  highlighted,
 }) => {
-  const randomBgWhite =
-    !isHeader && Math.random() < 0.3
+  const dayStyle =
+    !isHeader && highlighted
       ? "bg-white/75 text-text-secondary hover:bg-white"
       : "text-text-tertiary";
 
@@ -16,7 +17,7 @@ const CalendarDay: React.FC<{ day: number | string; isHeader?: boolean }> = ({
     <div
       className={`col-span-1 row-span-1 flex h-8 w-8 items-center justify-center ${
         isHeader ? "" : "rounded"
-      } ${randomBgWhite}`}
+      } ${dayStyle}`}
     >
       <span className={`font-medium ${isHeader ? "text-xs" : "text-sm"}`}>
         {day}
@@ -44,11 +45,11 @@ export function CalendarBento() {
     .padStart(2, "0")}`;
 
   const renderCalendarDays = () => {
-    let days: React.ReactNode[] = [
-      ...dayNames.map((day, i) => (
+    const days: React.ReactNode[] = [
+      ...dayNames.map((day) => (
         <CalendarDay key={`header-${day}`} day={day} isHeader />
       )),
-      ...Array(firstDayOfWeek).map((_, i) => (
+      ...Array.from({ length: firstDayOfWeek }, (_, i) => (
         <div
           key={`empty-start-${i}`}
           className="col-span-1 row-span-1 h-8 w-8"
@@ -56,7 +57,8 @@ export function CalendarBento() {
       )),
       ...Array(daysInMonth)
         .fill(null)
-        .map((_, i) => <CalendarDay key={`date-${i + 1}`} day={i + 1} />),
+        // Keep the decorative highlights stable across renders and hydration.
+        .map((_, i) => <CalendarDay key={`date-${i + 1}`} day={i + 1} highlighted={((i + 1) * 13 + currentDate.getMonth() * 7 + currentYear) % 10 < 3} />),
     ];
 
     return days;

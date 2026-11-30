@@ -2,8 +2,11 @@ import { ImageResponse } from "next/og";
 import { NextRequest } from "next/server";
 import fs from "fs";
 import path from "path";
+import { posts } from "#site/content";
+import { validateOgInput } from "./validate-input";
 
 export const runtime = "nodejs";
+const allowedImages = new Set(posts.map((post) => post.imageName));
 
 /**
  * Dynamic OG image for blog posts. Query: title, summary (optional), image (filename in public/blog/).
@@ -13,9 +16,9 @@ export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
 
-    // Get the query parameters
-    const title = searchParams.get("title") || "Blog Post";
-    const imageName = searchParams.get("image") || "";
+    const input = validateOgInput(searchParams, allowedImages);
+    if (!input) return new Response("Invalid image request", { status: 400 });
+    const { title, imageName } = input;
 
     // Read images directly from the filesystem
     const publicDir = path.join(process.cwd(), "public");
@@ -24,7 +27,8 @@ export async function GET(request: NextRequest) {
     let blogImageSrc = "";
     if (imageName) {
       const blogImagePath = path.join(publicDir, "blog", imageName);
-      if (fs.existsSync(blogImagePath)) {
+      // Never follow a symlink, even when a matching content entry is misconfigured.
+      if (fs.existsSync(blogImagePath) && fs.lstatSync(blogImagePath).isFile()) {
         const blogImageBuffer = fs.readFileSync(blogImagePath);
         const ext = path.extname(imageName).toLowerCase().slice(1);
         const mimeType = ext === "jpg" ? "jpeg" : ext;

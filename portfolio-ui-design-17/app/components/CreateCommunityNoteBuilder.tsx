@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { patterns } from "../lib/communityWall/types";
 import { CommunityWallCard } from "./CommunityWallCard";
 
@@ -10,15 +11,35 @@ export function CreateCommunityNoteBuilder({
   creator_name,
   creator_avatar_url,
 }: {
-  onSubmit: (formData: FormData) => Promise<void>;
+  onSubmit: (formData: FormData) => Promise<{ success: boolean; error?: string }>;
   creator_name: string;
   creator_avatar_url: string;
 }) {
   const [message, setMessage] = useState("");
-  const [patternIndex, setPatternIndex] = useState(() =>
-    Math.floor(Math.random() * patterns.length),
-  );
+  const router = useRouter();
+  const [patternIndex, setPatternIndex] = useState(0);
   const [rotation, setRotation] = useState(0);
+  const [isPending, setIsPending] = useState(false);
+  const [error, setError] = useState("");
+  const pending = useRef(false);
+
+  // Keep the draft visible if validation or the authenticated write fails.
+  const submitNote = async (formData: FormData) => {
+    if (pending.current) return;
+    pending.current = true;
+    setIsPending(true);
+    setError("");
+    try {
+      const result = await onSubmit(formData);
+      if (result.success) router.push("/community-wall");
+      else setError(result.error || "Unable to post your note. Please try again.");
+    } catch {
+      setError("Unable to post your note. Please try again.");
+    } finally {
+      pending.current = false;
+      setIsPending(false);
+    }
+  };
 
   const handlePrevPattern = () => {
     setPatternIndex((prev) => (prev - 1 + patterns.length) % patterns.length);
@@ -37,7 +58,7 @@ export function CreateCommunityNoteBuilder({
 
   return (
     <form
-      action={onSubmit}
+      action={submitNote}
       className="flex h-full flex-col items-center justify-center gap-6"
     >
       <div className="flex items-center gap-6">
@@ -71,11 +92,13 @@ export function CreateCommunityNoteBuilder({
             />
             <textarea
               name="message"
+              aria-label="Your message"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               className="absolute left-1/2 top-1/2 z-20 h-[120px] w-[80%] -translate-x-1/2 -translate-y-1/2 resize-none overflow-hidden bg-transparent text-center text-2xl font-bold leading-tight placeholder-slate-900 focus:outline-none"
               placeholder="Type here to leave a message"
               maxLength={200}
+              readOnly={isPending}
               rows={4}
               style={{
                 display: "-webkit-box",
@@ -113,6 +136,7 @@ export function CreateCommunityNoteBuilder({
           <input
             type="range"
             id="rotation"
+            aria-label="Note rotation"
             min="-15"
             max="15"
             step="0.1"
@@ -128,6 +152,8 @@ export function CreateCommunityNoteBuilder({
               key={index}
               onClick={() => setPatternIndex(index)}
               type="button"
+              aria-label={`Select pattern ${index + 1}`}
+              aria-pressed={patternIndex === index}
               className={`h-3 w-3 rounded-full bg-gradient-to-b transition-all ${
                 pattern.gradient
               } ${
@@ -162,7 +188,7 @@ export function CreateCommunityNoteBuilder({
           </Link>
           <button
             type="submit"
-            disabled={!message.trim()}
+            disabled={isPending || !message.trim()}
             className="group text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
             <svg
@@ -179,6 +205,7 @@ export function CreateCommunityNoteBuilder({
           </button>
         </div>
       </div>
+      {error && <p role="alert" className="text-center text-red-600">{error}</p>}
     </form>
   );
 }

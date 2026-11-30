@@ -3,24 +3,25 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
+    "lint": "eslint .",
     "generate-previews": "npx tsx scripts/generate-link-previews.ts",
-    "fix-previews": "npx tsx scripts/fix-failed-previews.ts"
+    "fix-previews": "npx tsx scripts/fix-failed-previews.ts",
+    "test": "node --import tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "@codesandbox/sandpack-react": "^2.20.0",
     "@headlessui/react": "^2.2.9",
-    "@supabase/ssr": "^0.5.2",
-    "@supabase/supabase-js": "^2.95.3",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.2",
     "clsx": "^2.1.1",
-    "framer-motion": "^11.18.2",
+    "framer-motion": "^14.14.0",
     "geist": "^1.7.0",
-    "next": "^15.5.12",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "reading-duration": "^1.1.2",
     "rehype-raw": "^7.0.0",
     "sugar-high": "^0.6.1",
@@ -31,13 +32,13 @@
   },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.19",
-    "@types/node": "^20.19.33",
-    "@types/react": "^18.3.28",
-    "@types/react-dom": "^18.3.7",
+    "@types/node": "^26.0.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@types/uuid": "^10.0.0",
     "autoprefixer": "^10.4.24",
-    "eslint": "^8.57.1",
-    "eslint-config-next": "^15.5.12",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
     "playwright": "^1.58.2",
     "postcss": "^8.5.6",
     "prettier": "^3.8.1",
@@ -46,10 +47,17 @@
     "tailwindcss-full-bleed": "^2.0.2",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
-    "velite": "^0.3.1"
+    "velite": "^0.4.0"
   },
   "overrides": {
-    "minimatch": "^10.2.1",
-    "glob": "^10.4.5"
+    "velite": {
+      "sharp": "^0.35.6"
+    },
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.6"
+    }
+  },
+  "engines": {
+    "node": "26.x"
   }
 }

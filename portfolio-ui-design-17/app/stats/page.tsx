@@ -20,6 +20,7 @@ import { ContributionGraphCard } from "@/app/components/stats/ContributionGraphC
 import { LighthouseScoreCard } from "@/app/components/stats/LighthouseScoreCard";
 import { GridWrapper } from "@/app/components/GridWrapper";
 import { StatsPageWrapper } from "@/app/components/stats/StatsPageWrapper";
+import { getBlogCover } from "@/app/lib/blog-cover";
 
 /** Stats dashboard: blog metrics, engagement (views/reactions), GitHub, optional Lighthouse. Data from build-time, Supabase, and external APIs. */
 export const metadata: Metadata = {
@@ -80,7 +81,7 @@ export default async function StatsPage() {
                 <MostViewedArticleCard
                   title={mostViewedArticle.title}
                   slug={mostViewedArticle.slug}
-                  imageName={mostViewedArticle.imageName}
+                  imageSrc={getBlogCover(mostViewedArticle.imageName)}
                   viewCount={mostViewedArticle.count}
                   delay={0.3}
                 />

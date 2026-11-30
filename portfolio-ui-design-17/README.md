@@ -6,7 +6,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9.3-blue)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC)](https://tailwindcss.com/)
 
-A full-featured **developer portfolio and blog** built with Next.js 15 (App Router), TypeScript, and Tailwind CSS. It showcases a modern, content-first architecture: MDX blog and changelog via **Velite**, optional **Supabase** for views/reactions and community wall, and a rich set of reusable UI components. Use it as a learning reference, a template for your own portfolio, or a starting point to study Next.js, MDX, and server/client patterns.
+A full-featured **developer portfolio and blog** built with Next.js 16 (App Router), TypeScript, and Tailwind CSS. It showcases a modern, content-first architecture: MDX blog and changelog via **Velite**, optional **Supabase** for views/reactions and community wall, and a rich set of reusable UI components. Use it as a learning reference, a template for your own portfolio, or a starting point to study Next.js, MDX, and server/client patterns.
 
 - **Live Demo:** [https://portfolio-ui-17.vercel.app/](https://portfolio-ui-17.vercel.app/)
 
@@ -63,7 +63,7 @@ The app is **demo-friendly**: it runs and builds without any environment variabl
 
 | Layer            | Technology                                                                 |
 | ---------------- | -------------------------------------------------------------------------- |
-| **Framework**    | Next.js 15 (App Router)                                                    |
+| **Framework**    | Next.js 16 (App Router)                                                    |
 | **Language**     | TypeScript 5.9                                                             |
 | **UI**           | React 18.3, Tailwind CSS 3.4, Framer Motion, Headless UI                   |
 | **Content**      | Velite (MDX), rehype-raw                                                   |
@@ -79,7 +79,7 @@ The app is **demo-friendly**: it runs and builds without any environment variabl
 
 ### Prerequisites
 
-- **Node.js** 18+ (recommended: 20+)
+- **Node.js** 26.x
 - **npm** (or pnpm / yarn)
 
 ### Install & Run
@@ -114,6 +114,8 @@ npm start
 npm run lint
 ```
 
+Run the focused server validation and middleware matcher tests with `npm test`.
+
 ---
 
 ## Environment Variables
@@ -134,9 +136,10 @@ Configuration is optional. The app works as a **static/demo** site without any e
 
 | Variable                    | Required                 | Purpose                                                           |
 | --------------------------- | ------------------------ | ----------------------------------------------------------------- |
+| `NEXT_PUBLIC_VEMETRIC_TOKEN` | Optional analytics | Browser-visible Vemetric project token; analytics is disabled when unset |
 | `NEXT_PUBLIC_SUPABASE_URL`  | For Supabase features    | Supabase project URL                                              |
 | `NEXT_PUBLIC_SUPABASE_ANON` | For Supabase features    | Supabase anonymous (public) key                                   |
-| `SUPABASE_SERVICE_ROLE_KEY` | For server-side Supabase | Service role key (views, reactions, community wall)               |
+| `SUPABASE_SERVICE_ROLE_KEY` | For server-side Supabase | Service role key for views, reactions and statistics; never expose in browser code |
 | `LOOPS_API_KEY`             | Newsletter               | Loops.so API key for newsletter signup                            |
 | `SPOTIFY_CLIENT_ID`         | Currently Playing        | Spotify app client ID                                             |
 | `SPOTIFY_CLIENT_SECRET`     | Currently Playing        | Spotify app client secret                                         |
@@ -230,12 +233,12 @@ Generates an **Open Graph image** for social sharing.
 
 - `title` – Text overlay (default: `"Blog Post"`)
 - `summary` – Optional subtitle
-- `image` – Filename of blog image in `public/blog/` (e.g. `my-post.jpg`)
+- `image` – A known blog image filename from the generated content in `public/blog/`.
 
 **Example:**
 
 ```
-/api/og?title=My%20Post&summary=Short%20summary&image=my-post.jpg
+/api/og?title=My%20Post&summary=Short%20summary&image=2021_goals.jpeg
 ```
 
 Used by blog post metadata and social cards. Implemented with `next/og` `ImageResponse` and optional overlay from `public/`.
@@ -401,7 +404,7 @@ audioFile: your-slug.mp3 # optional
 
 ## Conclusion
 
-This repository is a **full reference** for a Next.js 15 portfolio and blog: App Router, TypeScript, Tailwind, Velite (MDX), optional Supabase, and a rich set of UI and stats components. Use the structure, env pattern, and components as a learning resource or as a base for your own site. Customize `app/data/siteMetadata.ts`, content in `content/`, and optional backends via environment variables.
+This repository is a **full reference** for a Next.js 16 portfolio and blog: App Router, TypeScript, Tailwind, Velite (MDX), optional Supabase, and a rich set of UI and stats components. Use the structure, env pattern, and components as a learning resource or as a base for your own site. Customize `app/data/siteMetadata.ts`, content in `content/`, and optional backends via environment variables.
 
 ---
 
