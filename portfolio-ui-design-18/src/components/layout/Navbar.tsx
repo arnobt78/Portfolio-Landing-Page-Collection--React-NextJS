@@ -103,7 +103,7 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed top-0 w-full z-50 transition-all duration-300 border-b border-transparent",
+        "site-header fixed top-0 w-full z-50 transition-all duration-300 border-b border-transparent",
         isScrolled
           ? "bg-slate-950/80 backdrop-blur-md border-white/5 shadow-sm"
           : "bg-transparent",
@@ -172,7 +172,7 @@ export function Navbar() {
         <noscript>
           <details className="md:hidden text-slate-300">
             <summary className="cursor-pointer">Menu</summary>
-            <nav aria-label="Mobile navigation" className="absolute top-full left-0 w-full flex flex-col gap-4 bg-slate-950 p-6">
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-4 bg-slate-950 p-6">
               {navLinks.map((link) => <a key={link.name} href={link.href}>{link.name}</a>)}
               {portfolioData.blogUrl && <a href={portfolioData.blogUrl} target="_blank" rel="noopener noreferrer">Blog</a>}
             </nav>

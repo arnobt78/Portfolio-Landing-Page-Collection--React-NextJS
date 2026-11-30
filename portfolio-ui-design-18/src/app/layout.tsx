@@ -136,7 +136,7 @@ export default function RootLayout({
       <head>
         <StructuredData />
         {/* Reveal the initial motion styles when scripts cannot run. */}
-        <noscript><style>{'[style*="opacity:0"] { opacity: 1 !important; transform: none !important; } .js-navigation-toggle { display: none !important; }'}</style></noscript>
+        <noscript><style>{'[style*="opacity:0"] { opacity: 1 !important; transform: none !important; } .js-navigation-toggle { display: none !important; } @media (max-width: 767px) { .site-header { position: relative !important; } }'}</style></noscript>
       </head>
       <body
         suppressHydrationWarning
