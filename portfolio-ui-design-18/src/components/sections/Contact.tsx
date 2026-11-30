@@ -4,7 +4,7 @@
  * Contact section: contact info (email from data, location) + form that POSTs to Web3Forms API.
  * Form state: idle | loading | success | error. Requires NEXT_PUBLIC_WEB3FORMS_KEY for real submissions.
  */
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect, useRef } from "react";
 import { portfolioData } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { motion } from "framer-motion";
@@ -25,11 +25,42 @@ export const ContactSection = React.memo(function ContactSection() {
     email: "",
     message: "",
   });
+  const [errorMessage, setErrorMessage] = useState("");
+  const pending = useRef(false);
+  const mounted = useRef(false);
+  const request = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      request.current?.abort();
+    };
+  }, []);
 
   /** Submit to Web3Forms; on success reset form and show success message; on failure show error. */
   const handleSubmit = useCallback(
     async (e: React.FormEvent) => {
       e.preventDefault();
+      // A synchronous guard also covers repeated submits before React rerenders.
+      if (pending.current) return;
+      const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim();
+      if (!accessKey || /^(access_key_here|your_access_key_here)$/i.test(accessKey)) {
+        setErrorMessage("The contact form is not configured yet. Please use the email link instead.");
+        setFormState("error");
+        return;
+      }
+      pending.current = true;
+      const submitted = formData;
+      const controller = new AbortController();
+      let timedOut = false;
+      // A timeout restores the form without retrying a potentially delivered message.
+      const timeout = window.setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+      }, 15000);
+      request.current = controller;
+      setErrorMessage("");
       setFormState("loading");
 
       try {
@@ -38,29 +69,42 @@ export const ContactSection = React.memo(function ContactSection() {
           headers: {
             "Content-Type": "application/json",
           },
+          signal: controller.signal,
           body: JSON.stringify({
-            access_key:
-              process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "ACCESS_KEY_HERE",
-            name: formData.name,
-            email: formData.email,
-            message: formData.message,
-            subject: `New Contact Form Submission from ${formData.name}`,
+            access_key: accessKey,
+            name: submitted.name,
+            email: submitted.email,
+            message: submitted.message,
+            subject: `New Contact Form Submission from ${submitted.name}`,
           }),
         });
 
         const data = await response.json();
 
-        if (data.success) {
+        if (!mounted.current) return;
+        if (response.ok && data.success === true) {
           setFormState("success");
-          setFormData({ name: "", email: "", message: "" });
-          setTimeout(() => setFormState("idle"), 5000);
+          // Do not erase a draft edited while the submitted request was pending.
+          setFormData((current) =>
+            current.name === submitted.name && current.email === submitted.email && current.message === submitted.message
+              ? { name: "", email: "", message: "" }
+              : current,
+          );
         } else {
+          setErrorMessage("Failed to send message. Please try again.");
           setFormState("error");
-          setTimeout(() => setFormState("idle"), 5000);
         }
       } catch {
-        setFormState("error");
-        setTimeout(() => setFormState("idle"), 5000);
+        if (mounted.current) {
+          setErrorMessage(timedOut
+            ? "The request timed out. Your message may have been sent; please check before trying again."
+            : "Failed to send message. Please try again.");
+          setFormState("error");
+        }
+      } finally {
+        window.clearTimeout(timeout);
+        pending.current = false;
+        if (request.current === controller) request.current = null;
       }
     },
     [formData],
@@ -135,7 +179,8 @@ export const ContactSection = React.memo(function ContactSection() {
             transition={{ duration: 0.5 }}
             className="bg-slate-800/30 p-4 rounded-2xl border border-slate-800"
           >
-            <form className="space-y-4" onSubmit={handleSubmit}>
+            <noscript><p>Please enable JavaScript to use the form, or use the email link.</p></noscript>
+            <form className="space-y-4" onSubmit={handleSubmit} aria-busy={formState === "loading"}>
               <div className="grid grid-cols-2 gap-6">
                 <div>
                   <label
@@ -150,7 +195,7 @@ export const ContactSection = React.memo(function ContactSection() {
                     required
                     value={formData.name}
                     onChange={(e) =>
-                      setFormData({ ...formData, name: e.target.value })
+                      setFormData((current) => ({ ...current, name: e.target.value }))
                     }
                     className="w-full h-14 bg-slate-950 border border-slate-800 rounded-lg px-4 py-2 text-slate-100 focus:outline-none focus:border-primary transition-colors"
                     placeholder="John Doe"
@@ -170,7 +215,7 @@ export const ContactSection = React.memo(function ContactSection() {
                     required
                     value={formData.email}
                     onChange={(e) =>
-                      setFormData({ ...formData, email: e.target.value })
+                      setFormData((current) => ({ ...current, email: e.target.value }))
                     }
                     className="w-full h-14 bg-slate-950 border border-slate-800 rounded-lg px-4 py-2 text-slate-100 focus:outline-none focus:border-primary transition-colors"
                     placeholder="john@example.com"
@@ -190,7 +235,7 @@ export const ContactSection = React.memo(function ContactSection() {
                   required
                   value={formData.message}
                   onChange={(e) =>
-                    setFormData({ ...formData, message: e.target.value })
+                    setFormData((current) => ({ ...current, message: e.target.value }))
                   }
                   rows={4}
                   className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-100 focus:outline-none focus:border-primary transition-colors resize-none"
@@ -200,7 +245,7 @@ export const ContactSection = React.memo(function ContactSection() {
 
               {/* Success/Error Messages */}
               {formState === "success" && (
-                <div className="flex items-center gap-2 text-green-400 bg-green-400/10 border border-green-400/20 rounded-lg px-4 py-3">
+                <div role="status" className="flex items-center gap-2 text-green-400 bg-green-400/10 border border-green-400/20 rounded-lg px-4 py-3">
                   <TbCircleCheck size={20} />
                   <span>
                     Message sent successfully! I&apos;ll get back to you soon.
@@ -209,9 +254,9 @@ export const ContactSection = React.memo(function ContactSection() {
               )}
 
               {formState === "error" && (
-                <div className="flex items-center gap-2 text-red-400 bg-red-400/10 border border-red-400/20 rounded-lg px-4 py-3">
+                <div role="alert" className="flex items-center gap-2 text-red-400 bg-red-400/10 border border-red-400/20 rounded-lg px-4 py-3">
                   <TbAlertCircle size={20} />
-                  <span>Failed to send message. Please try again.</span>
+                  <span>{errorMessage}</span>
                 </div>
               )}
 

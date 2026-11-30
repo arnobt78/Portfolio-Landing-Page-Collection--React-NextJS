@@ -28,7 +28,7 @@ export const ProjectCard = React.memo(function ProjectCard({
       className="group relative bg-slate-800/30 rounded-2xl overflow-hidden border border-slate-800 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-2 flex flex-col"
     >
       {/* Image Container */}
-      <div className="relative aspect-video w-full overflow-hidden flex-shrink-0">
+      <div className="relative aspect-video w-full overflow-hidden flex-shrink-0 bg-slate-800">
         <Image
           src={project.thumbnail}
           alt={project.title}
@@ -36,6 +36,7 @@ export const ProjectCard = React.memo(function ProjectCard({
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="object-cover"
           loading="lazy"
+          onError={(event) => { event.currentTarget.style.visibility = "hidden"; }}
         />
       </div>
 
@@ -62,6 +63,7 @@ export const ProjectCard = React.memo(function ProjectCard({
             <Link
               href={project.github}
               target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors"
             >
               <TbBrandGithub size={16} /> Code
@@ -71,6 +73,7 @@ export const ProjectCard = React.memo(function ProjectCard({
             <Link
               href={project.link}
               target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center gap-2 text-sm text-primary hover:text-primary/80 transition-colors"
             >
               <TbExternalLink size={16} /> Live Demo
