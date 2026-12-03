@@ -71,15 +71,11 @@ export function getPaginationMeta(
  * Validate and normalize page number
  */
 export function normalizePage(page: number | string | undefined, maxPage: number): number {
-  if (typeof page === "string") {
-    const parsed = parseInt(page, 10);
-    if (isNaN(parsed) || parsed < 1) return 1;
-    return Math.min(parsed, maxPage);
-  }
-  if (typeof page === "number") {
-    if (page < 1) return 1;
-    return Math.min(page, maxPage);
-  }
-  return 1;
+  // Keep the empty collection on page one and reject partial numbers such as "2abc".
+  const limit = Number.isSafeInteger(maxPage) && maxPage > 0 ? maxPage : 1;
+  if (typeof page === "string" && !/^\d+$/.test(page)) return 1;
+  const value = typeof page === "string" ? Number(page) : page;
+  if (typeof value !== "number" || !Number.isSafeInteger(value) || value < 1) return 1;
+  return Math.min(value, limit);
 }
 

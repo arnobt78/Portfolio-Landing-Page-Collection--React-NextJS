@@ -56,7 +56,7 @@ const BlurFade = ({
           duration,
           ease: "easeOut",
         }}
-        className={className}
+        className={["motion-reveal", className].filter(Boolean).join(" ")}
       >
         {children}
       </motion.div>

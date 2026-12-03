@@ -1,11 +1,12 @@
 /**
  * Dynamic OG image for the site root: 1200x630 PNG with name + description + avatar.
- * Runs on Edge (required by next/og ImageResponse). Used when sharing the homepage link.
+ * Generated with local assets for sharing the homepage link.
  */
 import { ImageResponse } from "next/og";
+import { loadOgAssets } from "@/lib/og-assets";
 import { DATA } from "@/data/resume";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 
 export const alt = DATA.name;
 export const size = {
@@ -14,23 +15,6 @@ export const size = {
 };
 export const contentType = "image/png";
 
-/** Load custom fonts for OG image text; paths relative to project root */
-const getFontData = async () => {
-    try {
-        const [cabinetGrotesk, clashDisplay] = await Promise.all([
-            fetch(
-                new URL("../../public/fonts/CabinetGrotesk-Medium.ttf", import.meta.url)
-            ).then((res) => res.arrayBuffer()),
-            fetch(
-                new URL("../../public/fonts/ClashDisplay-Semibold.ttf", import.meta.url)
-            ).then((res) => res.arrayBuffer()),
-        ]);
-        return { cabinetGrotesk, clashDisplay };
-    } catch (error) {
-        console.error("Failed to load fonts:", error);
-        return null;
-    }
-};
 
 const styles = {
     outerWrapper: {
@@ -67,7 +51,6 @@ const styles = {
         left: "40px",
         display: "flex",
         alignItems: "center",
-        zIndex: "2",
     },
     mainContainer: {
         display: "flex",
@@ -77,7 +60,6 @@ const styles = {
         height: "100%",
         width: "100%",
         position: "relative",
-        zIndex: "1",
     },
     image: {
         width: "140px",
@@ -111,10 +93,8 @@ const styles = {
 
 export default async function Image() {
     try {
-        const fontData = await getFontData();
-        const imageUrl = DATA.avatarUrl
-            ? new URL(DATA.avatarUrl, DATA.url).toString()
-            : undefined;
+        const fontData = await loadOgAssets();
+        const imageUrl = fontData.avatar;
 
         return new ImageResponse(
             (
@@ -165,7 +145,7 @@ export default async function Image() {
     } catch (error) {
         console.error("Error generating OpenGraph image:", error);
         return new Response(
-            `Failed to generate image: ${error instanceof Error ? error.message : "Unknown error"}`,
+            "Failed to generate image.",
             {
                 status: 500,
             }

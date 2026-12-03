@@ -168,6 +168,7 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
 
     let animationFrameId: number
     let gridParams: ReturnType<typeof setupCanvas>
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)")
 
     const updateCanvasSize = () => {
       const newWidth = width || container.clientWidth
@@ -185,7 +186,7 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
       const deltaTime = (time - lastTime) / 1000
       lastTime = time
 
-      updateSquares(gridParams.squares, deltaTime)
+      if (!motionPreference.matches) updateSquares(gridParams.squares, deltaTime)
       drawGrid(
         ctx,
         canvas.width,
@@ -195,14 +196,24 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
         gridParams.squares,
         gridParams.dpr
       )
-      animationFrameId = requestAnimationFrame(animate)
+      if (!motionPreference.matches) animationFrameId = requestAnimationFrame(animate)
     }
 
     const resizeObserver = new ResizeObserver(() => {
       updateCanvasSize()
+      if (motionPreference.matches && isInView) {
+        cancelAnimationFrame(animationFrameId)
+        animationFrameId = requestAnimationFrame(animate)
+      }
     })
 
     resizeObserver.observe(container)
+
+    const updateMotionPreference = () => {
+      cancelAnimationFrame(animationFrameId)
+      if (isInView) animationFrameId = requestAnimationFrame(animate)
+    }
+    motionPreference.addEventListener("change", updateMotionPreference)
 
     const intersectionObserver = new IntersectionObserver(
       ([entry]) => {
@@ -219,6 +230,7 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
 
     return () => {
       cancelAnimationFrame(animationFrameId)
+      motionPreference.removeEventListener("change", updateMotionPreference)
       resizeObserver.disconnect()
       intersectionObserver.disconnect()
     }
