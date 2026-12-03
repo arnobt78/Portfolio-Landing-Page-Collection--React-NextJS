@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    // These are the local image sources used by the portfolio and blog.
+    localPatterns: [
+      { pathname: '/profile.jpg', search: '' },
+      { pathname: '/projects%20img/**', search: '' },
+    ],
   },
 
   // TypeScript configuration

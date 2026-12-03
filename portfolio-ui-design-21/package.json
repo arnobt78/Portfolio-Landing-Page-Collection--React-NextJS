@@ -10,7 +10,7 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@base-ui-components/react": "1.0.0-rc.0",
+    "@base-ui/react": "^1.9.0",
     "@formspree/react": "^3.0.0",
     "@hookform/resolvers": "^5.2.2",
     "@number-flow/react": "^0.5.10",
@@ -42,9 +42,9 @@
     "@radix-ui/react-toggle-group": "^1.1.11",
     "@radix-ui/react-tooltip": "^1.2.8",
     "@react-three/drei": "^10.7.7",
-    "@react-three/fiber": "^9.0.0",
+    "@react-three/fiber": "^9.8.2",
     "@tanstack/react-query": "^5.90.12",
-    "axios": "^1.13.2",
+    "axios": "^1.22.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
@@ -54,13 +54,13 @@
     "input-otp": "^1.4.2",
     "lucide-react": "^0.556.0",
     "motion": "^12.23.25",
-    "next": "^16.0.7",
+    "next": "16.5.0",
     "next-themes": "^0.4.6",
-    "react": "^19.2.1",
+    "react": "^19.3.1",
     "react-day-picker": "^9.11.3",
-    "react-dom": "^19.2.1",
+    "react-dom": "^19.3.1",
     "react-hook-form": "^7.68.0",
-    "react-icons": "^5.5.0",
+    "react-icons": "5.5.0",
     "react-intersection-observer": "^10.0.0",
     "react-resizable-panels": "^3.0.6",
     "react-type-animation": "^3.2.0",
@@ -71,23 +71,22 @@
     "three": "^0.181.2",
     "three-globe": "^2.45.0",
     "vaul": "^1.1.2",
-    "zod": "^4.1.13"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.3",
-    "@types/node": "^24.10.1",
-    "@types/react": "npm:types-react@rc",
-    "@types/react-dom": "npm:types-react-dom@rc",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@types/three": "^0.181.0",
     "autoprefixer": "^10.4.22",
     "eslint": "^9.39.1",
-    "eslint-config-next": "^16.0.7",
+    "eslint-config-next": "16.5.0",
     "postcss": "^8.5.6",
     "tailwindcss": "^3.4.18",
-    "typescript": "^5.9.3"
+    "typescript": "^6.0.3"
   },
-  "overrides": {
-    "@types/react": "npm:types-react@rc",
-    "@types/react-dom": "npm:types-react-dom@rc"
+  "engines": {
+    "node": "26.x"
   }
 }

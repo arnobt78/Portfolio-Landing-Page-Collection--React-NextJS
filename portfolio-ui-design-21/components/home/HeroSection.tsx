@@ -19,6 +19,7 @@ import {
 } from "react-icons/si";
 import { TypeAnimation } from "react-type-animation";
 import GridBackground from "@/components/ui/GridBackground";
+import { useReducedMotionPreference } from "@/hooks/use-reduced-motion";
 
 /** Social link item: name, url, and icon component for footer/hero */
 interface SocialLink {
@@ -227,6 +228,7 @@ const itemVariants: Variants = {
 
 // --- Main Component --- //
 const HeroSection = () => {
+  const reducedMotion = useReducedMotionPreference();
   return (
     <section className="relative min-h-screen flex items-center justify-center bg-background overflow-hidden">
       {/* Modern Decorative Background */}
@@ -248,9 +250,9 @@ const HeroSection = () => {
               key={index}
               className="absolute z-0 opacity-50"
               style={item.position}
-              animate={item.animate}
-              transition={item.transition}
-              whileHover={item.whileHover}
+              animate={reducedMotion ? { x: 0, y: 0, rotate: 0 } : item.animate}
+              transition={reducedMotion ? { duration: 0 } : item.transition}
+              whileHover={reducedMotion ? undefined : item.whileHover}
             >
               <IconComponent size={item.size} style={{ color: item.color }} />
             </motion.div>
@@ -263,12 +265,14 @@ const HeroSection = () => {
 
       <div className="container mx-auto px-4 z-10">
         <motion.div
+          data-motion-content
           variants={containerVariants}
           initial="hidden"
           animate="visible"
           className="max-w-3xl mx-auto text-center"
         >
           <motion.p
+            data-motion-content
             variants={itemVariants}
             className="text-lg font-medium text-primary mb-2 title1"
           >
@@ -276,10 +280,11 @@ const HeroSection = () => {
           </motion.p>
 
           <motion.h1
+            data-motion-content
             variants={itemVariants}
             className="text-4xl md:text-6xl lg:text-7xl font-bold text-text-primary leading-tight tracking-tighter mb-6 title3"
           >
-            <TypeAnimation
+            {reducedMotion ? "Backend Developer" : <TypeAnimation
               sequence={[
                 "Backend Developer",
                 800, // wait 1.5s
@@ -295,10 +300,11 @@ const HeroSection = () => {
               repeat={Infinity}
               cursor={true}
               deletionSpeed={70}
-            />
+            />}
           </motion.h1>
 
           <motion.p
+            data-motion-content
             variants={itemVariants}
             className="text-lg md:text-xl text-text-secondary max-w-2xl mx-auto mb-10 title2"
           >
@@ -309,6 +315,7 @@ const HeroSection = () => {
 
           {/* Action Buttons */}
           <motion.div
+            data-motion-content
             variants={itemVariants}
             className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-12"
           >

@@ -3,7 +3,7 @@
 import { Project } from "@/lib/projet";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { Code2, Eye } from "lucide-react";
+import { Code2, Eye, Expand } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
@@ -19,10 +19,10 @@ export function ProjectCard({
   project,
   index,
   onViewDetails,
-  onImageClick: _onImageClick,
+  onImageClick,
 }: ProjectCardProps) {
   return (
-    <motion.div
+    <motion.div data-motion-content
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.05 }}
@@ -47,6 +47,21 @@ export function ProjectCard({
               />
               {/* Le "Fondu" - Gradient Overlay fading into content */}
               <div className="absolute inset-0 bg-gradient-to-t from-card via-card/60 to-transparent" />
+              {onImageClick && (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="icon"
+                  className="absolute right-3 top-3 z-10"
+                  aria-label={`Expand ${project.title} image`}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onImageClick(project.imageUrl!);
+                  }}
+                >
+                  <Expand className="h-4 w-4" aria-hidden />
+                </Button>
+              )}
             </>
           )}
           
@@ -117,10 +132,11 @@ export function ProjectCard({
               <Button
                 variant="ghost"
                 size="icon"
+                aria-label={`Open ${project.title} live site`}
                 className="h-8 w-8 text-muted-foreground hover:text-primary"
                 onClick={(e) => {
                   e.stopPropagation();
-                  window.open(project.liveUrl, '_blank');
+                  window.open(project.liveUrl, '_blank', 'noopener,noreferrer');
                 }}
               >
                 <Eye className="w-4 h-4" />
@@ -131,10 +147,11 @@ export function ProjectCard({
               <Button
                 variant="ghost"
                 size="icon"
+                aria-label={`Open ${project.title} repository`}
                 className="h-8 w-8 text-muted-foreground hover:text-primary"
                 onClick={(e) => {
                   e.stopPropagation();
-                  window.open(project.repoGit, '_blank');
+                  window.open(project.repoGit, '_blank', 'noopener,noreferrer');
                 }}
               >
                 <Code2 className="w-4 h-4" />

@@ -124,7 +124,7 @@ const BlogPostPage = async ({ params }: Props) => {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <section className="py-20 bg-background min-h-screen">
         <div className="container mx-auto px-4 max-w-6xl">

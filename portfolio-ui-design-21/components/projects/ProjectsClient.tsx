@@ -1,6 +1,6 @@
 "use client";
 
-import {useMemo, useState} from "react";
+import {useMemo, useRef, useState} from "react";
 import {motion} from "framer-motion";
 import {Project, projectCategories, ProjectCategory} from "@/lib/projet";
 import {Button} from "@/components/ui/button";
@@ -31,6 +31,8 @@ export default function ProjectsClient() {
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>("all");
   const [currentPage, setCurrentPage] = useState(1);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
+  const lightboxTrigger = useRef<HTMLElement | null>(null);
+  const caseStudyTrigger = useRef<HTMLElement | null>(null);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   // Unique tech count and category count for stats display
@@ -48,7 +50,8 @@ export default function ProjectsClient() {
       .filter((project) => {
         const matchesSearch =
           project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          project.description.toLowerCase().includes(searchTerm.toLowerCase());
+          project.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          project.tech.some((tech) => tech.name.toLowerCase().includes(searchTerm.toLowerCase()));
         const matchesCategory =
           selectedCategory === "all" || project.category === selectedCategory;
         return matchesSearch && matchesCategory;
@@ -88,7 +91,7 @@ export default function ProjectsClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16">
           {/* Hero Section */}
           <div className="text-center mb-12 md:mb-16">
-            <motion.h1
+            <motion.h1 data-motion-content
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
@@ -97,7 +100,7 @@ export default function ProjectsClient() {
                 <span className="text-text-primary">My </span>
                 <span className="gradient-text">Projects</span>
             </motion.h1>
-            <motion.p
+            <motion.p data-motion-content
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
@@ -122,6 +125,7 @@ export default function ProjectsClient() {
               <div className="relative flex-1 max-w-2xl mx-auto w-full">
                 <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-text-muted w-5 h-5" />
                 <Input
+                  aria-label="Search projects"
                     placeholder="Search by title, description, or technology..."
                   value={searchTerm}
                   onChange={(e) => {
@@ -139,6 +143,7 @@ export default function ProjectsClient() {
                     key={category}
                     variant={selectedCategory === category ? "default" : "outline"}
                     size="default"
+                    aria-pressed={selectedCategory === category}
                     onClick={() => {
                       setSelectedCategory(category);
                       setCurrentPage(1);
@@ -198,8 +203,14 @@ export default function ProjectsClient() {
                   key={project.id}
                   project={project}
                   index={index}
-                  onViewDetails={setSelectedProject}
-                  onImageClick={setLightboxImage}
+                  onViewDetails={(project) => {
+                    caseStudyTrigger.current = document.activeElement as HTMLElement | null;
+                    setSelectedProject(project);
+                  }}
+                  onImageClick={(image) => {
+                    lightboxTrigger.current = document.activeElement as HTMLElement | null;
+                    setLightboxImage(image);
+                  }}
                 />
               ))}
             </div>
@@ -271,6 +282,7 @@ export default function ProjectsClient() {
         project={selectedProject}
         isOpen={!!selectedProject}
         onClose={() => setSelectedProject(null)}
+        restoreFocus={() => caseStudyTrigger.current?.focus()}
       />
 
       {/* Image Lightbox */}
@@ -280,6 +292,7 @@ export default function ProjectsClient() {
           alt="Project Screenshot"
           isOpen={!!lightboxImage}
           onClose={() => setLightboxImage(null)}
+          restoreFocus={() => lightboxTrigger.current?.focus()}
         />
       )}
     </>

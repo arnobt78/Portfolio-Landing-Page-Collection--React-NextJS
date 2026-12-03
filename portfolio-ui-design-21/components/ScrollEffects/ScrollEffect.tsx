@@ -12,7 +12,7 @@ type FadeInSectionProps = {
 /** Scale + fade in when section enters viewport; use for headings or emphasis blocks */
 export function ScaleTextEffect({ children, delay = 0 }: FadeInSectionProps) {
   return (
-    <motion.div
+    <motion.div data-motion-content
       initial={{ scale: 0, opacity: 0 }}
       whileInView={{ scale: 1, opacity: 1 }}
       viewport={{ once: true, amount: 0.3 }}
@@ -30,7 +30,7 @@ export function ScaleTextEffect({ children, delay = 0 }: FadeInSectionProps) {
 /** Fade in and slide up when in view; once: true so animation runs only once */
 export function FadeInSection({ children, delay = 0 }: FadeInSectionProps) {
   return (
-    <motion.div
+    <motion.div data-motion-content
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, delay }}
@@ -43,7 +43,7 @@ export function FadeInSection({ children, delay = 0 }: FadeInSectionProps) {
 
 export function FadeLeftSection({ children, delay = 0 }: FadeInSectionProps) {
   return (
-    <motion.div
+    <motion.div data-motion-content
       initial={{ opacity: 0, x: -50 }}
       whileInView={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.8, delay }}
@@ -56,7 +56,7 @@ export function FadeLeftSection({ children, delay = 0 }: FadeInSectionProps) {
 
 export function FadeRightSection({ children, delay = 0 }: FadeInSectionProps) {
   return (
-    <motion.div
+    <motion.div data-motion-content
       initial={{ opacity: 0, x: 50 }}
       whileInView={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.8, delay }}
@@ -74,7 +74,7 @@ type SubTitleFadeInProps = {
 
 export function SubTitleFadeIn({ children, delay = 0 }: SubTitleFadeInProps){
   return(
-    <motion.div
+    <motion.div data-motion-content
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 1, delay }}
@@ -99,7 +99,7 @@ export function AppearOnScroll({ children, threshold = 0.3 }: AppearOnScrollProp
   });
 
   return (
-    <motion.div
+    <motion.div data-motion-content
       ref={ref}
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: inView ? 1 : 0, y: inView ? 0 : 50 }}
@@ -116,7 +116,7 @@ export function AppearOnScale({ children, threshold = 0.3 }: AppearOnScrollProps
   });
 
   return (
-    <motion.div
+    <motion.div data-motion-content
       ref={ref}
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale : 1, opacity: inView ? 1 : 0 }}
@@ -135,7 +135,7 @@ export function AppearOnSrollToLeft({ children, threshold = 0.3 } : AppearOnScro
   });
 
   return (
-    <motion.div
+    <motion.div data-motion-content
       ref={ref}
       initial={{ opacity: 0, x: -50 }}
       animate={{ opacity: inView ? 1 : 0, x: inView ? 0 : -50 }}
@@ -152,7 +152,7 @@ export function AppearOnSrollToRight({ children, threshold = 0.3 }: AppearOnScro
   });
 
   return (
-    <motion.div
+    <motion.div data-motion-content
       ref={ref}
       initial={{ opacity: 0, x: 100 }} // Commencer plus à droite
       animate={{ 

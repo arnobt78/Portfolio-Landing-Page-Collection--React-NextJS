@@ -6,7 +6,7 @@ const siteUrl =
 
 /**
  * Dynamic robots.txt: blocks all crawlers on non-production (e.g. Vercel previews);
- * in production, allows search engines but disallows AI crawlers and sensitive paths (admin, api, contact, etc.).
+ * in production, allows search engines but disallows selected crawlers and non-public demo paths.
  */
 export default function robots(): MetadataRoute.Robots {
   // Rule 1: non-production (e.g. Vercel preview) — disallow all indexing
@@ -31,10 +31,9 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         // On interdit l'accès aux dossiers et pages non pertinents pour le SEO
         disallow: [
-          "/admin-portfolio/", // Votre panel d'administration
+          "/admin-portfolio", // Votre panel d'administration
           "/admin",
           "/api/", // Toutes vos routes d'API
-          "/contact", // La page de contact n'a pas besoin d'être dans les résultats de recherche
           "/private/", // Une règle générique pour tout futur dossier privé
           "/cv/", // Empêche l'indexation directe du dossier contenant le CV
         ],

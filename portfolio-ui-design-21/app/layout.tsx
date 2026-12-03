@@ -200,6 +200,8 @@ export default function RootLayout({
         className={`${outfit.variable} font-sans antialiased`}
         suppressHydrationWarning
       >
+        {/* Reveal server-rendered motion content if scripts cannot run. */}
+        <noscript><style>{'[style*="opacity:0"], [style*="opacity: 0"] { opacity: 1 !important; transform: none !important; filter: none !important; }'}</style></noscript>
         <Providers>
           <Navigation />
           <main>{children}</main>
