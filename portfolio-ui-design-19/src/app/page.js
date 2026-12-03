@@ -3,12 +3,6 @@ import bg from "../../public/background/home-background.png";
 import RenderModel from "@/components/RenderModel";
 import Navigation from "@/components/navigation";
 
-// 3D models use browser-only APIs; dynamic import with ssr: false avoids SSR hydration issues
-import dynamic from "next/dynamic";
-const Wizard = dynamic(() => import("@/components/models/Wizard"), {
-  ssr: false,
-});
-
 // Home page: full-screen background, circular nav, and Wizard 3D model
 export default function Home() {
   return (
@@ -24,9 +18,7 @@ export default function Home() {
 
       <div className="w-full h-screen">
         <Navigation />
-        <RenderModel>
-          <Wizard />
-        </RenderModel>
+        <RenderModel model="wizard" />
       </div>
     </main>
   );

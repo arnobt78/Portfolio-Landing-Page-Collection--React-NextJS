@@ -1,13 +1,13 @@
 # Portfolio Landing Page 19 - Next.js, React, JavaScript, TailwindCSS, Three.js, Framer Motion Frontend Project
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Next.js](https://img.shields.io/badge/Next.js-14.2-black)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-18-blue)](https://react.dev/)
+[![Next.js](https://img.shields.io/badge/Next.js-16.4.6-black)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-blue)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3-38bdf8)](https://tailwindcss.com/)
-[![Three.js](https://img.shields.io/badge/Three.js-0.162-black)](https://threejs.org/)
-[![Framer Motion](https://img.shields.io/badge/Framer%20Motion-11.0.8-purple)](https://www.framer.com/motion/)
+[![Three.js](https://img.shields.io/badge/Three.js-0.187-black)](https://threejs.org/)
+[![Framer Motion](https://img.shields.io/badge/Framer%20Motion-14-purple)](https://www.framer.com/motion/)
 
-A unique creative portfolio showcase built with cutting-edge frontend technologies. This project is designed for learning and instruction: run it locally, deploy to Vercel without env vars for a full demo, or fork and customize with your own content and optional EmailJS integration.
+A unique creative portfolio showcase built with cutting-edge frontend technologies. This project is designed for learning and instruction: run it locally, deploy to Vercel without env vars for a full demo, or fork and customize with your own content and a demo-only contact form.
 
 - **Live Demo:** [https://portfolio-ui-19.vercel.app/](https://portfolio-ui-19.vercel.app/)
 
@@ -39,7 +39,7 @@ A unique creative portfolio showcase built with cutting-edge frontend technologi
 
 A full-stack frontend demo built with the App Router, 3D models, animated navigation, and a contact form. It is intended for **instruction and learning**: you can run it locally, deploy it to Vercel without any env vars for the demo, or fork it and plug in your own content and APIs.
 
-The site showcases a single-page-style flow with a circular nav (Home, About, Projects, Contact), optional background music with consent, and optional EmailJS integration for the contact form. All layout, styles, and UI work without configuring environment variables.
+The site showcases a single-page-style flow with a circular nav (Home, About, Projects, Contact), optional background music with consent, and a demo-only contact form. All layout, styles, and UI work without configuring environment variables.
 
 ---
 
@@ -47,17 +47,17 @@ The site showcases a single-page-style flow with a circular nav (Home, About, Pr
 
 | Technology                       | Purpose                                                        |
 | -------------------------------- | -------------------------------------------------------------- |
-| **Next.js 14**                   | App Router, static generation, metadata, font optimization     |
-| **React 18**                     | UI components, hooks                                           |
+| **Next.js 16**                   | App Router, static generation, metadata, font optimization     |
+| **React 19**                     | UI components, hooks                                           |
 | **Tailwind CSS 3**               | Utility-first styling, custom theme (accent, background, etc.) |
 | **Three.js / React Three Fiber** | 3D models (Wizard, Hat, Staff) in a Canvas                     |
 | **Framer Motion**                | Page and component animations                                  |
 | **React Hook Form**              | Contact form state and validation                              |
 | **Sonner**                       | Toast notifications (form feedback)                            |
 | **Lucide React**                 | Icons (Home, User, Phone, Github, etc.)                        |
-| **EmailJS** (optional)           | Sending emails from the contact form when enabled              |
+| **Contact form**                  | Demo validation and feedback; no messages are sent             |
 
-There is **no custom backend or API** in this repo. The app is static frontend; the only external integrations are optional (EmailJS, GitHub Readme Stats, Skill Icons) for contact and About section widgets.
+There is **no custom backend or API** in this repo. The app is static frontend; the only external integrations are GitHub Readme Stats and Skill Icons for About section widgets.
 
 ---
 
@@ -85,7 +85,6 @@ portfolio-ui-19/
 │       ├── FireFliesBackground.jsx
 │       ├── HomeBtn.jsx
 │       ├── RenderModel.jsx
-│       ├── ResponsiveComponent.jsx
 │       ├── Sound.jsx
 │       ├── about/
 │       │   ├── index.jsx          # AboutDetails (bio, stats, GitHub/skill widgets)
@@ -116,7 +115,7 @@ portfolio-ui-19/
 
 ### Prerequisites
 
-- Node.js 18+ and npm (or yarn/pnpm)
+- Node.js 26.x and npm
 
 ### Install and run
 
@@ -142,9 +141,10 @@ npm start
 
 ```bash
 npm run lint
+npm test
 ```
 
-You can run the app and deploy to Vercel **without** setting any environment variables. The UI, layout, and styles work as a demo; only optional features (EmailJS, custom GitHub stats URLs) use env vars.
+You can run the app and deploy to Vercel **without** setting any environment variables. The UI, layout, and styles work as a demo; only custom GitHub stats URLs use env vars.
 
 ---
 
@@ -152,9 +152,9 @@ You can run the app and deploy to Vercel **without** setting any environment var
 
 Create a `.env.local` in the project root (use `.env.example` as reference). All variables are optional for the demo.
 
-### Optional – Contact form (EmailJS)
+### Future contact form integration (EmailJS)
 
-To enable real email sending from the contact form:
+The current form is demo-only. To add real email sending, implement an integration and configure the provider:
 
 1. Sign up at [EmailJS](https://www.emailjs.com/).
 2. Create an Email Service, Template, and get your **Service ID**, **Template ID**, and **Public Key**.
@@ -166,7 +166,7 @@ NEXT_PUBLIC_TEMPLATE_ID=your_template_id
 NEXT_PUBLIC_PUBLIC_KEY=your_public_key
 ```
 
-1. In `src/components/contact/Form.jsx`, comment out the demo toast and uncomment the `emailjs.send(...)` block so the form uses these variables.
+The form is demo-only and does not use these values. Real delivery requires implementing and testing an email provider integration.
 
 ### Optional – GitHub / stats URLs
 
@@ -191,16 +191,16 @@ NEXT_PUBLIC_GITHUB_STREAK_STATS_URL=https://github-readme-streak-stats.herokuapp
 
 ## Routes & Pages
 
-The app uses the Next.js 14 **App Router**. All listed routes are statically generated.
+The app uses the Next.js 16 **App Router**. All listed routes are statically generated.
 
 | Route       | File                                   | Description                                                        |
 | ----------- | -------------------------------------- | ------------------------------------------------------------------ |
 | `/`         | `src/app/page.js`                      | Home: full-screen background, circular navigation, Wizard 3D model |
 | `/about`    | `src/app/(sub pages)/about/page.js`    | About: bio, stats, GitHub stats, skill icons, Hat 3D model         |
 | `/projects` | `src/app/(sub pages)/projects/page.js` | Projects: list from `data.js`, Staff 3D model                      |
-| `/contact`  | `src/app/(sub pages)/contact/page.js`  | Contact: form (demo toast or EmailJS when configured)              |
+| `/contact`  | `src/app/(sub pages)/contact/page.js`  | Contact: form with demo feedback              |
 
-There are no API routes. The contact form talks to EmailJS from the client when enabled.
+There are no API routes. The contact form does not send messages.
 
 ---
 
@@ -213,7 +213,7 @@ There are no API routes. The contact form talks to EmailJS from the client when 
 
 ### Navigation
 
-- **`Navigation`** – Reads `BtnList` from `src/app/data.js`. On large screens it renders a circular ring of nav buttons; on smaller screens it splits into two columns. Uses `ResponsiveComponent` and `useScreenSize` for breakpoints.
+- **`Navigation`** – Reads `BtnList` from `src/app/data.js`. On large screens it renders a circular ring of nav buttons; on smaller screens it splits into two columns. Uses `useScreenSize` for breakpoints.
 - **`NavButton`** – Renders a single nav item (icon + label) with Framer Motion; supports `newTab` and `labelDirection` for tooltip placement.
 
 ### Pages and sections
@@ -221,14 +221,14 @@ There are no API routes. The contact form talks to EmailJS from the client when 
 - **Home (`page.js`)** – Background image, `Navigation`, and `RenderModel` with the `Wizard` model (dynamic import, `ssr: false`).
 - **About** – Background image, `HatModel` in `RenderModel`, headline, and `AboutDetails` (grid of `ItemLayout`: bio, stats, GitHub top langs, GitHub stats card, Skill Icons, streak, pinned repo).
 - **Projects** – Background image, `ProjectList` fed by `projectsData` from `data.js`, and `Staff` model in `RenderModel`.
-- **Contact** – Background image and `Form` (react-hook-form + Sonner toasts; optional EmailJS).
+- **Contact** – Background image and `Form` (react-hook-form + Sonner demo feedback).
 
 ### UI and effects
 
 - **`FireFliesBackground`** – Client component that adds small animated “firefly” dots to the background.
 - **`Sound`** – Music consent modal (localStorage, 3-day expiry), then play/pause button for `public/audio/...`.
 - **`HomeBtn`** – Fixed link to `/` with home icon.
-- **`RenderModel`** – Renders a Three.js `Canvas` with `@react-three/fiber` and `Environment` from `@react-three/drei`; used to wrap each page’s 3D model (Wizard, Hat, Staff).
+- **`RenderModel`** – Renders a Three.js `Canvas` with `@react-three/fiber` and local lights; selects each page’s 3D model (Wizard, Hat, Staff).
 
 ### Data and config
 
@@ -238,10 +238,10 @@ There are no API routes. The contact form talks to EmailJS from the client when 
 
 ## Features & Functionalities
 
-1. **Responsive circular navigation** – Desktop: buttons in a circle; mobile: two columns. Breakpoints via `useScreenSize` and `ResponsiveComponent`.
+1. **Responsive circular navigation** – Desktop: buttons in a circle; mobile: two columns. Breakpoints via `useScreenSize`.
 2. **3D models** – Wizard (home), Hat (about), Staff (projects) loaded from `public/models/*.glb`, with simple animations (e.g. rotation, gentle bounce) via `useFrame`.
 3. **Background music** – Optional; first visit shows a consent modal; choice stored in localStorage with a 3-day expiry.
-4. **Contact form** – Validated with react-hook-form (name, email, message); by default shows a demo toast; can be switched to EmailJS by setting env vars and uncommenting the send logic.
+4. **Contact form** – Validated with react-hook-form (name, email, message); shows a demo toast and does not send messages.
 5. **About widgets** – GitHub Readme Stats (top langs, main card, pinned repo), GitHub Streak Stats, and Skill Icons; URLs configurable via env or use built-in defaults.
 6. **SEO** – Root `layout.js` exports metadata (title template, description, authors, keywords, Open Graph, Twitter, icons, robots). Subpages export their own `metadata.title` (e.g. "About", "Projects", "Contact").
 7. **Theming** – Tailwind theme extended in `tailwind.config.js` and CSS variables in `globals.css` (e.g. `--accent`, `--background`). Utility class `custom-bg` used for glass-style cards.
@@ -254,13 +254,13 @@ There are no API routes. The contact form talks to EmailJS from the client when 
 
 - **Change nav links** – Edit `BtnList` in `src/app/data.js`.
 - **Change projects** – Edit `projectsData` in `src/app/data.js`; `ProjectList` and `ProjectLayout` will render them.
-- **Swap 3D models** – Replace or add GLB files in `public/models/`. Use [gltfjsx](https://github.com/pmndrs/gltfjsx) to generate a new React component, then use it inside `RenderModel` the same way as Wizard/Hat/Staff.
+- **Swap 3D models** – Replace or add GLB files in `public/models/` and generate a React component with [gltfjsx](https://github.com/pmndrs/gltfjsx). Register it in the `models` object in `src/components/RenderModel.jsx`, then select its key with `<RenderModel model="key" />`.
 - **Disable music** – Remove or conditionally hide the `<Sound />` component in the root layout.
 - **Customize theme** – Adjust `tailwind.config.js` and `globals.css` (`:root` and `.custom-bg`).
 
 ### Use in another Next.js project
 
-1. Copy the components you need (e.g. `RenderModel`, `Navigation`, `NavButton`, `ResponsiveComponent`, `useScreenSize`, `Form`, `Sound`, `FireFliesBackground`, `HomeBtn`).
+1. Copy the components you need (e.g. `RenderModel`, `Navigation`, `NavButton`, `useScreenSize`, `Form`, `Sound`, `FireFliesBackground`, `HomeBtn`).
 2. Install the same dependencies: `next`, `react`, `react-dom`, `framer-motion`, `@react-three/fiber`, `@react-three/drei`, `three`, `tailwindcss`, `react-hook-form`, `sonner`, `lucide-react`, `clsx`.
 3. Ensure path alias `@/*` points to your `src` (e.g. in `jsconfig.json` or `tsconfig.json`).
 4. Reuse the same Tailwind theme (colors, `custom-bg`, keyframes) or adapt to your design.
@@ -294,7 +294,7 @@ Portfolio, Next.js, React, Tailwind CSS, Three.js, Framer Motion, App Router, 3D
 
 ## Conclusion
 
-This project is a **frontend-only portfolio demo** with no backend or custom API. You can run and deploy it as-is; env vars are only needed for optional EmailJS and custom stats URLs. The structure is modular so you can reuse navigation, 3D scenes, contact form, and styling in your own Next.js apps. Use it for learning App Router, Three.js in React, Framer Motion, and Tailwind theming.
+This project is a **frontend-only portfolio demo** with no backend or custom API. You can run and deploy it as-is; env vars are only used for custom stats URLs. The structure is modular so you can reuse navigation, 3D scenes, contact form, and styling in your own Next.js apps. Use it for learning App Router, Three.js in React, Framer Motion, and Tailwind theming.
 
 ---
 

@@ -1,7 +1,6 @@
 "use client";
 import React from "react";
 import { useForm } from "react-hook-form";
-import emailjs from "@emailjs/browser";
 import { Toaster, toast } from "sonner";
 import { motion } from "framer-motion";
 
@@ -22,7 +21,7 @@ const item = {
   show: { scale: 1 },
 };
 
-// Contact form: react-hook-form validation; by default shows demo toast; uncomment emailjs block + set env for real sending
+// The showcase form is intentionally a demo and never sends a message.
 export default function Form() {
   const {
     register,
@@ -30,76 +29,36 @@ export default function Form() {
     formState: { errors },
   } = useForm();
 
-  // Demo mode: toast only. Enable EmailJS by setting env vars and uncommenting the emailjs.send block below
-  const sendEmail = (params) => {
-    const toastId = toast.loading("Sending your message, please wait...");
-
+  const onSubmit = () => {
     toast.info(
       "Form submissions are demo-only here. Please check out the final code repo to enable it. If you want to connect you can reach out to me via john@doe.com.",
-      {
-        id: toastId,
-      },
     );
-
-    // comment out the above toast.info and uncomment the below code to enable emailjs
-
-    // emailjs
-    //   .send(
-    //     process.env.NEXT_PUBLIC_SERVICE_ID,
-    //     process.env.NEXT_PUBLIC_TEMPLATE_ID,
-    //     params,
-    //     {
-    //       publicKey: process.env.NEXT_PUBLIC_PUBLIC_KEY,
-    //       limitRate: {
-    //         throttle: 5000, // you can not send more than 1 email per 5 seconds
-    //       },
-    //     }
-    //   )
-    //   .then(
-    //     () => {
-    //       toast.success(
-    //         "I have received your message, I will get back to you soon!",
-    //         {
-    //           id: toastId,
-    //         }
-    //       );
-    //     },
-    //     (error) => {
-    //       // console.log("FAILED...", error.text);
-    //       toast.error(
-    //         "There was an error sending your message, please try again later!",
-    //         {
-    //           id: toastId,
-    //         }
-    //       );
-    //     }
-    //   );
-  };
-
-  const onSubmit = (data) => {
-    const templateParams = {
-      to_name: "JohnDoe",
-      from_name: data.name,
-      reply_to: data.email,
-      message: data.message,
-    };
-
-    sendEmail(templateParams);
   };
 
   return (
     <>
       <Toaster richColors={true} />
+      {/* Prevent native GET submission from exposing a draft in the URL without JavaScript. */}
+      <noscript>
+        <style>{'.js-contact-form { display: none !important; }'}</style>
+        <p className="text-center">This demo form requires JavaScript. You can email <a href="mailto:john@doe.com">john@doe.com</a> instead.</p>
+      </noscript>
       {/* Framer Motion variants for staggered field appearance */}
       <motion.form
         variants={container}
-        initial="hidden"
+        initial={false}
         animate="show"
+        noValidate
         onSubmit={handleSubmit(onSubmit)}
-        className="max-w-md w-full flex flex-col items-center justify-center space-y-4"
+        className="js-contact-form max-w-md w-full flex flex-col items-center justify-center space-y-4"
       >
+        <label className="sr-only" htmlFor="contact-name">Name</label>
         <motion.input
           variants={item}
+          id="contact-name"
+          autoComplete="name"
+          aria-invalid={!!errors.name}
+          aria-describedby={errors.name ? "contact-name-error" : undefined}
           type="text"
           placeholder="name"
           {...register("name", {
@@ -112,24 +71,36 @@ export default function Form() {
           className="w-full p-2 rounded-md shadow-lg text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 custom-bg"
         />
         {errors.name && (
-          <span className="inline-block self-start text-accent">
+          <span id="contact-name-error" role="alert" className="inline-block self-start text-accent">
             {errors.name.message}
           </span>
         )}
+        <label className="sr-only" htmlFor="contact-email">Email</label>
         <motion.input
           variants={item}
+          id="contact-email"
+          autoComplete="email"
+          aria-invalid={!!errors.email}
+          aria-describedby={errors.email ? "contact-email-error" : undefined}
           type="email"
           placeholder="email"
-          {...register("email", { required: "This field is required!" })}
+          {...register("email", {
+            required: "This field is required!",
+            pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: "Enter a valid email address." },
+          })}
           className="w-full p-2 rounded-md shadow-lg text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 custom-bg"
         />
         {errors.email && (
-          <span className="inline-block self-start text-accent">
+          <span id="contact-email-error" role="alert" className="inline-block self-start text-accent">
             {errors.email.message}
           </span>
         )}
+        <label className="sr-only" htmlFor="contact-message">Message</label>
         <motion.textarea
           variants={item}
+          id="contact-message"
+          aria-invalid={!!errors.message}
+          aria-describedby={errors.message ? "contact-message-error" : undefined}
           placeholder="message"
           {...register("message", {
             required: "This field is required!",
@@ -145,7 +116,7 @@ export default function Form() {
           className="w-full p-2 rounded-md shadow-lg text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 custom-bg"
         />
         {errors.message && (
-          <span className="inline-block self-start text-accent">
+          <span id="contact-message-error" role="alert" className="inline-block self-start text-accent">
             {errors.message.message}
           </span>
         )}

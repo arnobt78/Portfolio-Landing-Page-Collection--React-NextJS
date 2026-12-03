@@ -68,3 +68,7 @@ Project 17: The hardcoded browser-visible Vemetric token was removed from the cu
 Project 18: The full npm audit reports zero vulnerabilities. The contact form sends only when its public Web3Forms key is configured; no live submission was made in testing. The image optimizer accepts the configured local image patterns and quality and rejects tested remote and unrelated paths; this does not constitute rate limiting. Provider restrictions and deployed Vercel firewall settings were not checked or changed.
 
 Project 18 independent review: a stalled contact request now times out and restores the form without retrying; the visitor is warned that the provider may still have accepted it. Provider-side abuse controls remain outside the repository.
+
+Project 19: the full npm audit reports zero advisories after upgrades. The contact form remains demo-only and sends no messages. The Next.js optimizer is limited to static imported images and quality 75; tested remote and PDF inputs were rejected. This is not rate limiting. The external HDR dependency was replaced with local scene lights, while remote About statistics retain a local error fallback. No deployed Vercel settings were inspected or changed.
+
+Project 19 final follow-up: the demo form is hidden without JavaScript to prevent native GET submission of contact fields; a mail link is shown instead. Project links opened in a new tab use noopener and noreferrer. The full npm audit reported zero advisories on Node 26.13.1. External service and deployed firewall controls remain unverified.

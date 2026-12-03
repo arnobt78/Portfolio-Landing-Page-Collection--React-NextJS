@@ -34,3 +34,12 @@
     transform: translate(100px, 100px);
   }
 }
+
+/* Keep navigation and decorative effects still for visitors who request less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
