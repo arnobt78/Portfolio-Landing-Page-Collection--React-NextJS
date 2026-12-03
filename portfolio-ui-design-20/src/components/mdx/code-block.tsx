@@ -19,7 +19,7 @@ function extractLanguage(className?: string): string {
 
 export function CodeBlock({ children, ...props }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
-  const [copyError, setCopyError] = useState(false);
+  const [copyError, setCopyError] = useState("");
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [{ html, className, title }, setRenderState] = useState<{
     html: string;
@@ -74,12 +74,13 @@ export function CodeBlock({ children, ...props }: CodeBlockProps) {
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);
-      setCopyError(false);
+      setCopyError("");
       if (copyTimer.current) clearTimeout(copyTimer.current);
       copyTimer.current = setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
-      setCopyError(true);
+      // Alternate equivalent messages so repeated failures update the live region.
+      setCopyError((previous) => previous === "Unable to copy code." ? "Unable to copy code. Please try again." : "Unable to copy code.");
     }
   };
 
@@ -120,7 +121,7 @@ export function CodeBlock({ children, ...props }: CodeBlockProps) {
           </div>
         )}
       </pre >
-      <span className="sr-only" role="status">{copyError ? "Unable to copy code." : copied ? "Code copied." : ""}</span>
+      <span className="sr-only" role="status">{copyError || (copied ? "Code copied." : "")}</span>
     </div >
   );
 }

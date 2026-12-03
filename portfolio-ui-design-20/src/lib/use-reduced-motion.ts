@@ -9,7 +9,7 @@ function subscribe(callback: () => void) {
   return () => media.removeEventListener("change", callback);
 }
 
-// Server markup remains stable while browser preference updates after hydration.
+// Default to reduced motion until the browser preference is known.
 export function useReducedMotionPreference() {
-  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
+  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => true);
 }
