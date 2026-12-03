@@ -1,16 +1,13 @@
 import {
-  Github,
   Home,
-  Linkedin,
   NotebookText,
   Palette,
   Phone,
-  Twitter,
   User,
 } from "lucide-react";
+import { FaGithub as Github, FaLinkedin as Linkedin, FaTwitter as Twitter } from "react-icons/fa";
 import Link from "next/link";
 import React from "react";
-import ResponsiveComponent from "../ResponsiveComponent";
 import clsx from "clsx";
 import { motion } from "framer-motion";
 
@@ -50,6 +47,7 @@ const NavLink = motion.create(Link);
 const NavButton = ({
   x,
   y,
+  size,
   label,
   link,
   icon,
@@ -57,8 +55,8 @@ const NavButton = ({
   labelDirection = "right",
 }) => {
   return (
-    <ResponsiveComponent>
-      {({ size }) => {
+    <>
+      {(() => {
         // Desktop: position with transform; mobile: flow in column, labelDirection for tooltip side
         return size && size >= 480 ? (
           <div
@@ -69,15 +67,16 @@ const NavButton = ({
               variants={item}
               href={link}
               target={newTab ? "_blank" : "_self"}
+              rel={newTab ? "noopener noreferrer" : undefined}
               className="text-foreground  rounded-full flex items-center justify-center
-        custom-bg
+        custom-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
         "
               aria-label={label}
               name={label}
               prefetch={false}
               scroll={false}
             >
-              <span className="relative  w-14 h-14 p-4 animate-spin-slow-reverse group-hover:pause hover:text-accent">
+              <span className="relative  w-14 h-14 p-4 animate-spin-slow-reverse group-hover:pause group-focus-within:pause hover:text-accent">
                 {getIcon(icon)}
 
                 <span className="peer bg-transparent absolute top-0 left-0 w-full h-full" />
@@ -94,8 +93,9 @@ const NavButton = ({
               variants={item}
               href={link}
               target={newTab ? "_blank" : "_self"}
+              rel={newTab ? "noopener noreferrer" : undefined}
               className="text-foreground  rounded-full flex items-center justify-center
-        custom-bg
+        custom-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
         "
               aria-label={label}
               name={label}
@@ -119,8 +119,8 @@ const NavButton = ({
             </NavLink>
           </div>
         );
-      }}
-    </ResponsiveComponent>
+      })()}
+    </>
   );
 };
 

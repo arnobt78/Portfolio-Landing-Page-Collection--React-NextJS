@@ -9,13 +9,13 @@ const NavLink = motion.create(Link);
 const HomeBtn = () => {
   return (
     <NavLink
-      initial={{ scale: 0 }}
+      initial={false}
       animate={{ scale: 1 }}
       transition={{ delay: 1 }}
       href={"/"}
       target={"_self"}
       className="text-foreground  rounded-full flex items-center justify-center
-        custom-bg fixed top-4 left-4 w-fit self-start z-50
+        custom-bg fixed top-4 left-4 w-fit self-start z-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
         "
       aria-label={"home"}
       name={"home"}

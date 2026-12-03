@@ -2,10 +2,6 @@ import Image from "next/image";
 import bg from "../../../../public/background/about-background.png";
 import RenderModel from "@/components/RenderModel";
 import AboutDetails from "@/components/about";
-import dynamic from "next/dynamic";
-const HatModel = dynamic(() => import("@/components/models/HatModel"), {
-  ssr: false,
-});
 
 // Page title for SEO; root layout template becomes "About | John Doe's Portfolio"
 export const metadata = {
@@ -25,9 +21,7 @@ export default function Home() {
       />
 
       <div className="w-full h-3/5 xs:h-3/4 sm:h-screen absolute top-1/2 -translate-y-1/2 left-0 z-10">
-        <RenderModel>
-          <HatModel />
-        </RenderModel>
+        <RenderModel model="hat" />
       </div>
 
       <div className="relative w-full h-screen flex flex-col items-center justify-center">
