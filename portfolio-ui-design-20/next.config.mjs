@@ -6,6 +6,8 @@ import { withContentCollections } from "@content-collections/next";
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // This project uses ordinary images, so it has no local optimizer inputs.
+  images: { localPatterns: [], remotePatterns: [] },
   async headers() {
     return [
       {

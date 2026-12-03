@@ -11,6 +11,7 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import Markdown from "react-markdown";
+import { useReducedMotionPreference } from "@/lib/use-reduced-motion";
 
 function ProjectImage({ src, alt }: { src: string; alt: string }) {
   const [imageError, setImageError] = useState(false);
@@ -58,6 +59,7 @@ export function ProjectCard({
   links,
   className,
 }: Props) {
+  const reducedMotion = useReducedMotionPreference();
   return (
     <div
       className={cn(
@@ -66,7 +68,9 @@ export function ProjectCard({
       )}
     >
       <div className="relative shrink-0">
-        <Link
+        {video && reducedMotion ? (
+          <video src={video} controls muted playsInline preload="metadata" aria-label={`${title} preview`} className="w-full h-48 object-cover bg-muted" />
+        ) : <Link
           href={href || "#"}
           target="_blank"
           rel="noopener noreferrer"
@@ -86,7 +90,7 @@ export function ProjectCard({
           ) : (
             <div className="w-full h-48 bg-muted" />
           )}
-        </Link>
+        </Link>}
         {links && links.length > 0 && (
           <div className="absolute top-2 right-2 flex flex-wrap gap-2">
             {links.map((link, idx) => (

@@ -2,9 +2,10 @@
  * OG image for /blog: 1200x630 PNG for social preview when sharing the blog index URL.
  */
 import { ImageResponse } from "next/og";
+import { loadOgAssets } from "@/lib/og-assets";
 import { DATA } from "@/data/resume";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 
 export const alt = "Blog";
 export const size = {
@@ -13,22 +14,6 @@ export const size = {
 };
 export const contentType = "image/png";
 
-const getFontData = async () => {
-    try {
-        const [cabinetGrotesk, clashDisplay] = await Promise.all([
-            fetch(
-                new URL("../../../public/fonts/CabinetGrotesk-Medium.ttf", import.meta.url)
-            ).then((res) => res.arrayBuffer()),
-            fetch(
-                new URL("../../../public/fonts/ClashDisplay-Semibold.ttf", import.meta.url)
-            ).then((res) => res.arrayBuffer()),
-        ]);
-        return { cabinetGrotesk, clashDisplay };
-    } catch (error) {
-        console.error("Failed to load fonts:", error);
-        return null;
-    }
-};
 
 const styles = {
     outerWrapper: {
@@ -65,7 +50,6 @@ const styles = {
         left: "40px",
         display: "flex",
         alignItems: "center",
-        zIndex: "2",
     },
     mainContainer: {
         display: "flex",
@@ -75,7 +59,6 @@ const styles = {
         height: "100%",
         width: "100%",
         position: "relative",
-        zIndex: "1",
     },
     image: {
         width: "140px",
@@ -109,12 +92,10 @@ const styles = {
 
 export default async function Image() {
     try {
-        const fontData = await getFontData();
+        const fontData = await loadOgAssets();
         const title = "Blog";
         const description = "Thoughts on software development, life, and more.";
-        const imageUrl = DATA.avatarUrl
-            ? new URL(DATA.avatarUrl, DATA.url).toString()
-            : undefined;
+        const imageUrl = fontData.avatar;
 
         return new ImageResponse(
             (
@@ -165,7 +146,7 @@ export default async function Image() {
     } catch (error) {
         console.error("Error generating OpenGraph image:", error);
         return new Response(
-            `Failed to generate image: ${error instanceof Error ? error.message : "Unknown error"}`,
+            "Failed to generate image.",
             {
                 status: 500,
             }

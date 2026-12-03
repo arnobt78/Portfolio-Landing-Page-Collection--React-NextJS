@@ -19,6 +19,8 @@ function extractLanguage(className?: string): string {
 
 export function CodeBlock({ children, ...props }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [{ html, className, title }, setRenderState] = useState<{
     html: string;
     className: string;
@@ -36,6 +38,7 @@ export function CodeBlock({ children, ...props }: CodeBlockProps) {
     const nextTitle = codeEl.getAttribute("data-title");
     const nextClassName = codeEl.className || "";
 
+    let active = true;
     void codeToHtml(codeText, {
       lang: lang as any,
       themes: {
@@ -45,6 +48,7 @@ export function CodeBlock({ children, ...props }: CodeBlockProps) {
       defaultColor: false,
     })
       .then((html) => {
+        if (!active) return;
         const parser = new DOMParser();
         const doc = parser.parseFromString(html, "text/html");
         setRenderState({
@@ -54,19 +58,28 @@ export function CodeBlock({ children, ...props }: CodeBlockProps) {
         });
       })
       .catch((error) => {
+        if (!active) return;
         console.error("Failed to highlight code:", error);
         setRenderState({ html: "", className: nextClassName, title: nextTitle });
       });
+    return () => { active = false; };
   }, [children]);
 
+  useEffect(() => () => {
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+  }, []);
+
   const handleCopy = async () => {
-    const code = preRef.current?.textContent || "";
+    const code = preRef.current?.querySelector("code")?.textContent || "";
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (error) {
-      console.error("Failed to copy code:", error);
+      setCopyError(false);
+      if (copyTimer.current) clearTimeout(copyTimer.current);
+      copyTimer.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+      setCopyError(true);
     }
   };
 
@@ -107,6 +120,7 @@ export function CodeBlock({ children, ...props }: CodeBlockProps) {
           </div>
         )}
       </pre >
+      <span className="sr-only" role="status">{copyError ? "Unable to copy code." : copied ? "Code copied." : ""}</span>
     </div >
   );
 }

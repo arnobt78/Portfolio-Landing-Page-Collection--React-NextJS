@@ -102,6 +102,8 @@ export default function RootLayout({
           geistMono.variable
         )}
       >
+        {/* Reveal motion content when the browser cannot run JavaScript. */}
+        <noscript><style>{".motion-reveal { opacity: 1 !important; filter: none !important; transform: none !important; }"}</style></noscript>
         <ThemeProvider attribute="class" defaultTheme="light">
           <TooltipProvider delayDuration={0}>
             {/* Decorative grid at top; mask fades it so it doesn't overlap content */}

@@ -6,7 +6,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9.3-blue)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.1.18-blue)](https://tailwindcss.com/)
 
-A modern, full-featured portfolio and blog template built with the Next.js App Router, React 19, TypeScript, and Tailwind CSS. It showcases a single-page portfolio with hero, about, work experience, education, skills, projects, hackathons, and contact sections, plus a content-driven blog with MDX, pagination, and dynamic Open Graph images. Use it as a learning reference or as a starter for your own portfolio site.
+A modern, full-featured portfolio and blog template built with the Next.js App Router, React 19, TypeScript, and Tailwind CSS. It showcases a single-page portfolio with hero, about, work experience, education, skills, projects, hackathons, and contact sections, plus a content-driven blog with MDX, pagination, and generated Open Graph images. Use it as a learning reference or as a starter for your own portfolio site.
 
 **Live Demo:** [https://portfolio-ui-20.vercel.app/](https://portfolio-ui-20.vercel.app/)
 
@@ -39,7 +39,7 @@ A modern, full-featured portfolio and blog template built with the Next.js App R
 - **Single-page portfolio** with hero, about, work, education, skills, projects, hackathons, and contact.
 - **Blog** powered by [Content Collections](https://content-collections.dev/) and MDX: write posts in `content/*.mdx` with frontmatter; they are type-safe and built at compile time.
 - **Pagination** on the blog index (`/blog?page=1`, etc.) via `@/lib/pagination`.
-- **Dynamic Open Graph images** for the site and blog using `next/og` (Edge runtime) for social previews.
+- **Open Graph images** for the site and known blog posts, generated at build time with `next/og` and local assets.
 - **Theme support** (light/dark) with `next-themes` and a mode toggle in the navbar.
 - **Responsive layout** with a bottom dock navbar, tooltips, and accessible focus states.
 - **SEO** via Next.js metadata (title, description, keywords, Open Graph, Twitter, robots, favicon).
@@ -76,7 +76,7 @@ portfolio-ui-20/
 │   │   ├── favicon.ico         # Site icon (referenced in metadata)
 │   │   ├── globals.css
 │   │   ├── not-found.tsx       # 404 page
-│   │   ├── opengraph-image.tsx  # Dynamic OG image for site
+│   │   ├── opengraph-image.tsx  # Generated OG image for site
 │   │   └── blog/
 │   │       ├── page.tsx        # Blog index with pagination
 │   │       ├── opengraph-image.tsx
@@ -115,7 +115,7 @@ portfolio-ui-20/
 
 ### Prerequisites
 
-- **Node.js** >= 18.0.0 (see `engines` in `package.json`)
+- **Node.js** 26.x (see `engines` in `package.json`)
 
 ### Install and run
 
@@ -311,6 +311,7 @@ To reuse only the dock navbar:
 | `npm run build`    | Production build; runs Content Collections then Next.js build. |
 | `npm start`        | Run production server after `build`.                           |
 | `npm run lint`     | Run ESLint on source (excludes generated and build output).    |
+| `npm test`         | Run pagination regression tests.                              |
 | `npm run lint:fix` | Run ESLint with auto-fix.                                      |
 
 ---

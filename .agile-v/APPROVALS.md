@@ -41,3 +41,7 @@ The user approved the listed Git metadata cleanup and execution of the complete 
 - 2026-12-01: User approved project 19 modernization under C1-P19-20261201 (REQ-0001, REQ-0005–REQ-0009). Publication remains separate.
 
 - 2026-12-03: User authorized project 19 final verification, security review, and publication through the existing preview-branch PR and squash merge into main. This does not authorize deployment or release acceptance.
+
+- 2026-12-03: User approved the project 20 modernization plan (C1-P20-20261203), covering REQ-0001 and REQ-0005–0009. Publication and deployment are separate.
+
+- 2026-12-03: User authorized project 20 independent verification, security review, and publication through the existing preview-branch PR and squash merge into main. Deployment and release acceptance remain separate.
