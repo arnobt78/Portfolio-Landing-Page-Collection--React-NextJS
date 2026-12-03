@@ -91,13 +91,12 @@ const Sound = () => {
     }
     if (consent !== "true") return;
 
-    // Resume only on a gesture; listeners are removed on the first interaction.
-    const events = ["click", "keydown", "touchstart"];
+    // Keep trying after a rejected play request until playback actually starts.
+    const events = ["click", "keydown"];
     const resume = (event) => {
       // The sound button handles its own keyboard, touch and click interactions.
       if (soundButtonRef.current?.contains(event.target)) return;
-      events.forEach((event) => document.removeEventListener(event, resume));
-      resumeCleanupRef.current = null;
+      if (event.type === "keydown" && event.key === "Escape") return;
       if (audioRef.current?.paused) play();
     };
     events.forEach((event) => document.addEventListener(event, resume));
@@ -135,7 +134,7 @@ const Sound = () => {
   return (
     <div className="fixed top-4 right-2.5 xs:right-4 z-50 group">
       {showModal && <Modal onDecline={decline} onAccept={accept} />}
-      <audio ref={audioRef} loop preload="none" onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onError={() => setIsPlaying(false)}>
+      <audio ref={audioRef} loop preload="none" onPlay={() => { resumeCleanupRef.current?.(); resumeCleanupRef.current = null; setIsPlaying(true); }} onPause={() => setIsPlaying(false)} onError={() => setIsPlaying(false)}>
         <source src="/audio/birds39-forest-20772.mp3" type="audio/mpeg" />
         Your browser does not support the audio element.
       </audio>

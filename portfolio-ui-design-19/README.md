@@ -254,7 +254,7 @@ There are no API routes. The contact form does not send messages.
 
 - **Change nav links** – Edit `BtnList` in `src/app/data.js`.
 - **Change projects** – Edit `projectsData` in `src/app/data.js`; `ProjectList` and `ProjectLayout` will render them.
-- **Swap 3D models** – Replace or add GLB files in `public/models/`. Use [gltfjsx](https://github.com/pmndrs/gltfjsx) to generate a new React component, then use it inside `RenderModel` the same way as Wizard/Hat/Staff.
+- **Swap 3D models** – Replace or add GLB files in `public/models/` and generate a React component with [gltfjsx](https://github.com/pmndrs/gltfjsx). Register it in the `models` object in `src/components/RenderModel.jsx`, then select its key with `<RenderModel model="key" />`.
 - **Disable music** – Remove or conditionally hide the `<Sound />` component in the root layout.
 - **Customize theme** – Adjust `tailwind.config.js` and `globals.css` (`:root` and `.custom-bg`).
 

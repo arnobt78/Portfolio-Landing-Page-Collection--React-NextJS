@@ -1,6 +1,6 @@
 import React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import Sound from "./Sound";
 
 vi.mock("framer-motion", async () => {
@@ -66,8 +66,11 @@ describe("music consent", () => {
     render(<Sound />);
     const button = screen.getByRole("button", { name: "Play background music" });
     fireEvent.touchStart(button);
+    fireEvent.touchEnd(button);
     expect(HTMLMediaElement.prototype.play).not.toHaveBeenCalled();
     fireEvent.click(button);
+    expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1);
+    fireEvent.click(document.body);
     expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1);
   });
 
@@ -76,7 +79,19 @@ describe("music consent", () => {
     localStorage.setItem("consentTime", new Date().toISOString());
     render(<Sound />);
     fireEvent.keyDown(document, { key: "Tab" });
+    fireEvent.play(document.querySelector("audio"));
     fireEvent.click(document.body);
     expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1);
+  });
+
+  it("retries on a later gesture after playback is rejected", async () => {
+    localStorage.setItem("musicConsent", "true");
+    localStorage.setItem("consentTime", new Date().toISOString());
+    HTMLMediaElement.prototype.play.mockRejectedValueOnce(new Error("Not allowed"));
+    render(<Sound />);
+    fireEvent.keyDown(document, { key: "a" });
+    await waitFor(() => expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1));
+    fireEvent.click(document.body);
+    expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(2);
   });
 });
