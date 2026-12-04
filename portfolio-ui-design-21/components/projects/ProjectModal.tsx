@@ -1,7 +1,7 @@
 "use client";
 
 import {Project} from "@/lib/projet";
-import {Dialog, DialogContent} from "@/components/ui/dialog";
+import {Dialog, DialogContent, DialogTitle, DialogDescription} from "@/components/ui/dialog";
 import {Button} from "@/components/ui/button";
 import {
     Activity,
@@ -24,9 +24,10 @@ interface ProjectModalProps {
   project: Project | null;
   isOpen: boolean;
   onClose: () => void;
+  restoreFocus: () => void;
 }
 
-export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
+export function ProjectModal({ project, isOpen, onClose, restoreFocus }: ProjectModalProps) {
   if (!project) return null;
 
   const galleryImages = project.gallery && project.gallery.length > 0 
@@ -35,6 +36,8 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
 
   const renderGallery = () => {
     const count = galleryImages.length;
+
+    if (count === 0) return <div className="h-48 rounded-xl bg-muted" />;
 
     if (count === 1) {
       return (
@@ -99,7 +102,9 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-6xl w-full h-[90vh] p-0 gap-0 bg-background/95 backdrop-blur-xl border-border/50 shadow-2xl rounded-2xl duration-200 flex flex-col overflow-hidden">
+      <DialogContent onCloseAutoFocus={(event) => { event.preventDefault(); restoreFocus(); }} className="max-w-6xl w-full h-[90vh] p-0 gap-0 bg-background/95 backdrop-blur-xl border-border/50 shadow-2xl rounded-2xl duration-200 flex flex-col overflow-hidden">
+        <DialogTitle className="sr-only">{project.title}</DialogTitle>
+        <DialogDescription className="sr-only">{project.description}</DialogDescription>
         <div className="grid lg:grid-cols-12 h-full overflow-hidden">
           
           {/* LEFT: Gallery & Metadata (5 cols) - Scrollable */}

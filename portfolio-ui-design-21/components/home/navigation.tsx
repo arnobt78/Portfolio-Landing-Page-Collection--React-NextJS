@@ -1,6 +1,6 @@
 "use client";
 
-import {useEffect, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
 import {Button} from "@/components/ui/button";
@@ -16,6 +16,7 @@ import Logo from "@/components/home/Logo";
  */
 const Navigation = () => {
     const [isOpen, setIsOpen] = useState(false);
+    const menuButtonRef = useRef<HTMLButtonElement>(null);
     const [isScrolled, setIsScrolled] = useState(false);
     const pathname = usePathname();
 
@@ -33,12 +34,24 @@ const Navigation = () => {
         queueMicrotask(() => setIsOpen(false));
     }, [pathname]);
 
+    useEffect(() => {
+        if (!isOpen) return;
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape" && !event.defaultPrevented) {
+                setIsOpen(false);
+                menuButtonRef.current?.focus();
+            }
+        };
+        document.addEventListener("keydown", onKeyDown);
+        return () => document.removeEventListener("keydown", onKeyDown);
+    }, [isOpen]);
+
     const isActive = (href: string) => pathname === href;
 
     return (
         <header
             className={cn(
-                "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+                "site-header fixed top-0 left-0 right-0 z-50 transition-all duration-300",
                 isScrolled ? "bg-background/80 backdrop-blur-lg border-b border-border" : "bg-transparent"
             )}
         >
@@ -67,11 +80,15 @@ const Navigation = () => {
                     </nav>
 
                     {/* Mobile Menu Button */}
-                    <div className="md:hidden flex items-center gap-2"> {/* Added flex and gap for alignment */}
+                    <div className="js-mobile-controls md:hidden flex items-center gap-2"> {/* Added flex and gap for alignment */}
                         <ThemeToggleButton/> {/* Theme Toggle for Mobile */}
                         <Button
                             variant="ghost"
                             size="icon"
+                            ref={menuButtonRef}
+                            aria-label={isOpen ? "Close navigation" : "Open navigation"}
+                            aria-expanded={isOpen}
+                            aria-controls="mobile-navigation"
                             onClick={() => setIsOpen(!isOpen)} // Toggle isOpen
                         >
                             {isOpen ? <X className="w-6 h-6"/> : <Menu className="w-6 h-6"/>}
@@ -81,8 +98,18 @@ const Navigation = () => {
             </div>
 
             {/* Mobile Navigation (Dropdown) */}
+            <noscript>
+                <style>{'.js-mobile-controls { display: none !important; } .site-header { position: static !important; }'}</style>
+                <details className="md:hidden bg-background border-b border-border px-4 py-3">
+                    <summary>Navigation</summary>
+                    <nav aria-label="Mobile navigation" className="flex flex-col gap-3 py-3">
+                        {navItems.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
+                    </nav>
+                </details>
+            </noscript>
             {isOpen && (
                 <div
+                    id="mobile-navigation"
                     className="md:hidden bg-background/95 backdrop-blur-lg border-t border-border py-4 absolute top-20 left-0 right-0 shadow-lg">
                     <nav className="flex flex-col items-center space-y-4">
                         {navItems.map((item) => {

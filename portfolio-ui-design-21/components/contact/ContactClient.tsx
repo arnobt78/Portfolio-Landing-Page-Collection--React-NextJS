@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,23 +19,42 @@ const ContactClient = () => {
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const activeRequest = useRef<AbortController | null>(null);
+  const mounted = useRef(false);
   const { toast } = useToast();
+
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      activeRequest.current?.abort();
+    };
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    // A ref closes the gap before React has rendered the disabled button.
+    if (activeRequest.current) return;
+    const controller = new AbortController();
+    activeRequest.current = controller;
+    const submitted = { ...formData };
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
     setIsSubmitting(true);
 
     try {
       const response = await fetch("https://formspree.io/f/myzbqrro", {
         method: "POST",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ...formData,
-          _replyto: formData.email,
-          _subject: `Nouvelle demande de ${formData.name}: ${formData.subject}`,
+          ...submitted,
+          _replyto: submitted.email,
+          _subject: `Nouvelle demande de ${submitted.name}: ${submitted.subject}`,
         }),
       });
 
+      if (!mounted.current) return;
+      if (controller.signal.aborted) throw new Error("Contact request timed out");
       if (response.ok) {
         toast({
           title: "Message envoyé avec succès.",
@@ -43,30 +62,38 @@ const ContactClient = () => {
             "Merci de m'avoir contacté. Je traiterai votre demande et vous répondrai rapidement.",
           variant: "default",
         });
-        setFormData({ name: "", email: "", subject: "", message: "" });
-      } else {
-        const errorData = await response.json();
-        throw new Error(
-          errorData.error || "Échec du traitement de la demande.",
+        // Do not erase edits made while the submitted snapshot was in flight.
+        setFormData((current) =>
+          (Object.keys(submitted) as Array<keyof typeof submitted>).every(
+            (key) => current[key] === submitted[key],
+          )
+            ? { name: "", email: "", subject: "", message: "" }
+            : current,
         );
+      } else {
+        throw new Error("Contact request failed");
       }
-    } catch (error) {
-      console.error("Erreur de transmission:", error);
+    } catch {
+      if (!mounted.current) return;
       toast({
         title: "Échec de la transmission",
-        description:
-          "Une erreur est survenue lors de l'envoi du message. Veuillez vérifier les informations et réessayer.",
+        description: controller.signal.aborted
+          ? "Le délai est dépassé. Le message a peut-être été reçu ; vérifiez avant de réessayer."
+          : "Une erreur est survenue lors de l'envoi du message. Veuillez vérifier les informations et réessayer.",
         variant: "destructive",
       });
     } finally {
-      setIsSubmitting(false);
+      window.clearTimeout(timeout);
+      if (activeRequest.current === controller) activeRequest.current = null;
+      if (mounted.current) setIsSubmitting(false);
     }
   };
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setFormData((current) => ({ ...current, [name]: value }));
   };
 
   const contactInfo = [
@@ -107,7 +134,7 @@ const ContactClient = () => {
           </h1>
           <p className="text-text-secondary text-lg max-w-2xl mx-auto">
             Do you have a project requiring a robust backend architecture? A
-            modern and powerful frontend? Let's discuss the technical
+            modern and powerful frontend? Let&apos;s discuss the technical
             specifications and build a reliable system together.
           </p>
         </div>
@@ -124,20 +151,31 @@ const ContactClient = () => {
               </p>
             </CardHeader>
             <CardContent>
+              {/* A native GET submission would put the contact draft in the URL. */}
+              <noscript>
+                <style>{".contact-form-js-only { display: none !important; }"}</style>
+                <p>JavaScript is required for this form. You can email <a href="mailto:john@doe.com">john@doe.com</a> instead.</p>
+              </noscript>
               <AppearOnScroll>
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="contact-form-js-only space-y-6">
                   <div className="grid md:grid-cols-2 gap-4">
+                    <label htmlFor="contact-name" className="sr-only">Full name</label>
                     <Input
+                      id="contact-name"
                       name="name"
+                      autoComplete="name"
                       required
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="Your Name/Company"
                       className="bg-input border-border-light"
                     />
+                    <label htmlFor="contact-email" className="sr-only">Email</label>
                     <Input
+                      id="contact-email"
                       name="email"
                       type="email"
+                      autoComplete="email"
                       required
                       value={formData.email}
                       onChange={handleChange}
@@ -145,7 +183,9 @@ const ContactClient = () => {
                       className="bg-input border-border-light"
                     />
                   </div>
+                  <label htmlFor="contact-subject" className="sr-only">Subject</label>
                   <Input
+                    id="contact-subject"
                     name="subject"
                     required
                     value={formData.subject}
@@ -153,7 +193,9 @@ const ContactClient = () => {
                     placeholder="Project or Request Subject"
                     className="bg-input border-border-light"
                   />
+                  <label htmlFor="contact-message" className="sr-only">Message</label>
                   <Textarea
+                    id="contact-message"
                     name="message"
                     required
                     value={formData.message}

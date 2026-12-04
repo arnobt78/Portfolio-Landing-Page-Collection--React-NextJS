@@ -1,11 +1,13 @@
 import { MetadataRoute } from "next";
+import { mockPosts } from "@/lib/blogData";
+import { siteUrl } from "@/lib/site-url";
 
 /**
  * Dynamic sitemap.xml for SEO. Search engines use this to discover and prioritize pages.
  * Update baseUrl when deploying to your own domain; consider using NEXT_PUBLIC_SITE_URL.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://portfolio-ui-21.vercel.app"; // Replace with actual domain
+  const baseUrl = siteUrl;
 
   return [
     {
@@ -38,5 +40,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.7,
     },
+    ...mockPosts.map((post) => ({
+      url: `${baseUrl}/blog/${post.id}`,
+      lastModified: new Date(post.publishedAt),
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
+    })),
   ];
 }

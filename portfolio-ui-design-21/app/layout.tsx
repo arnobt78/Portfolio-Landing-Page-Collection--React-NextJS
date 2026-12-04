@@ -5,6 +5,7 @@ import { Providers } from "./providers";
 import Navigation from "@/components/home/navigation";
 import Footer from "@/components/footer/Footer";
 import React from "react";
+import { siteUrl } from "@/lib/site-url";
 
 /** Google font (Outfit) loaded via next/font; CSS variable --font-outfit used in Tailwind */
 const outfit = Outfit({
@@ -25,7 +26,7 @@ const siteConfig = {
     name: "Arnob Mahmud",
     url: "https://www.arnobmahmud.com",
   },
-  url: "https://portfolio-ui-21.vercel.app",
+  url: siteUrl,
   ogImage: "/og-image.png",
 };
 
@@ -200,6 +201,8 @@ export default function RootLayout({
         className={`${outfit.variable} font-sans antialiased`}
         suppressHydrationWarning
       >
+        {/* Reveal server-rendered motion content if scripts cannot run. */}
+        <noscript><style>{'[style*="opacity:0"], [style*="opacity: 0"] { opacity: 1 !important; transform: none !important; filter: none !important; }'}</style></noscript>
         <Providers>
           <Navigation />
           <main>{children}</main>

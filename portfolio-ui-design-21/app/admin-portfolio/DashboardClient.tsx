@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -89,6 +89,16 @@ const DashboardClient: React.FC = () => {
   // États pour les articles et projets
   const [posts, setPosts] = useState<Post[]>([]);
   const [projects, setProjects] = useState<Project[]>([]);
+  const [storageReady, setStorageReady] = useState(false);
+  const [postStorageError, setPostStorageError] = useState(false);
+  const [projectStorageError, setProjectStorageError] = useState(false);
+  const [postSnapshot, setPostSnapshot] = useState<string | null>(null);
+  const [projectSnapshot, setProjectSnapshot] = useState<string | null>(null);
+  const [postSaving, setPostSaving] = useState(false);
+  const [projectSaving, setProjectSaving] = useState(false);
+  const postSavingRef = useRef(false);
+  const projectSavingRef = useRef(false);
+  const [hasStorageLocks, setHasStorageLocks] = useState(true);
 
   // États pour l'édition
   const [editingPost, setEditingPost] = useState<Post | null>(null);
@@ -118,70 +128,140 @@ const DashboardClient: React.FC = () => {
     imageUrl: "",
   });
 
-  // Fonction pour charger les données depuis le localStorage
-  const loadFromStorage = () => {
+  // Keep unreadable saved data intact instead of replacing it with demo defaults.
+  const loadPosts = () => {
     try {
-      const savedPosts = localStorage.getItem(STORAGE_KEYS.POSTS);
-      const savedProjects = localStorage.getItem(STORAGE_KEYS.PROJECTS);
+      const saved = localStorage.getItem(STORAGE_KEYS.POSTS);
+      const data: unknown = saved === null ? initialPosts : JSON.parse(saved);
+      if (!Array.isArray(data) || !data.every((item) =>
+        item && typeof item.id === "number" && typeof item.title === "string" &&
+        typeof item.excerpt === "string" && typeof item.content === "string" &&
+        typeof item.category === "string" && Array.isArray(item.tags) &&
+        item.tags.every((tag: unknown) => typeof tag === "string") &&
+        typeof item.publishedAt === "string" && typeof item.status === "string"
+      )) throw new Error("Invalid saved articles");
+      setPostSnapshot(saved);
+      setPosts(data);
+      setPostStorageError(false);
+    } catch {
+      setPostStorageError(true);
+    }
+  };
 
-      if (savedPosts) {
-        setPosts(JSON.parse(savedPosts));
-      } else {
-        setPosts(initialPosts);
-        localStorage.setItem(STORAGE_KEYS.POSTS, JSON.stringify(initialPosts));
-      }
-
-      if (savedProjects) {
-        setProjects(JSON.parse(savedProjects));
-      } else {
-        setProjects(initialProjects);
-        localStorage.setItem(
-          STORAGE_KEYS.PROJECTS,
-          JSON.stringify(initialProjects),
-        );
-      }
-    } catch (error) {
-      console.error("Erreur lors du chargement depuis le localStorage:", error);
-      setPosts(initialPosts);
-      setProjects(initialProjects);
+  const loadProjects = () => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.PROJECTS);
+      const data: unknown = saved === null ? initialProjects : JSON.parse(saved);
+      if (!Array.isArray(data) || !data.every((item) =>
+        item && typeof item.id === "string" && typeof item.title === "string" &&
+        typeof item.description === "string" && typeof item.category === "string" &&
+        Array.isArray(item.tech) && item.tech.every((tech: unknown) =>
+          tech && typeof tech === "object" && "name" in tech && typeof tech.name === "string") &&
+        typeof item.repoGit === "string" && typeof item.liveUrl === "string" &&
+        typeof item.imageUrl === "string"
+      )) throw new Error("Invalid saved projects");
+      setProjectSnapshot(saved);
+      setProjects(data);
+      setProjectStorageError(false);
+    } catch {
+      setProjectStorageError(true);
     }
   };
 
   // Chargement initial depuis le localStorage (deferred to satisfy react-hooks/set-state-in-effect)
   useEffect(() => {
-    queueMicrotask(() => loadFromStorage());
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      loadPosts();
+      loadProjects();
+      setHasStorageLocks(typeof navigator.locks?.request === "function");
+      setStorageReady(true);
+    });
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === STORAGE_KEYS.POSTS || event.key === null) loadPosts();
+      if (event.key === STORAGE_KEYS.PROJECTS || event.key === null) loadProjects();
+    };
+    window.addEventListener("storage", handleStorage);
+    return () => { active = false; window.removeEventListener("storage", handleStorage); };
   }, []);
 
   // Fonction pour sauvegarder les articles dans le localStorage
-  const savePostsToStorage = (updatedPosts: Post[]) => {
+  const savePostsToStorage = async (updatedPosts: Post[]) => {
+    if (postSavingRef.current) return false;
+    postSavingRef.current = true;
+    setPostSaving(true);
     try {
-      localStorage.setItem(STORAGE_KEYS.POSTS, JSON.stringify(updatedPosts));
-      setPosts(updatedPosts);
-    } catch (error) {
-      console.error("Erreur lors de la sauvegarde des articles:", error);
+      const write = () => {
+        if (localStorage.getItem(STORAGE_KEYS.POSTS) !== postSnapshot) {
+          loadPosts();
+          toast({ title: "Articles changed", description: "They changed in another tab. Review them and try again.", variant: "destructive" });
+          return false;
+        }
+        const serialized = JSON.stringify(updatedPosts);
+        localStorage.setItem(STORAGE_KEYS.POSTS, serialized);
+        setPostSnapshot(serialized);
+        setPosts(updatedPosts);
+        return true;
+      };
+      // Cooperating tabs serialize the comparison and write under the same lock.
+      if (typeof navigator.locks?.request === "function") {
+        return await navigator.locks.request("portfolio-ui-21:dashboard_posts", { ifAvailable: true }, (lock) => {
+          if (lock) return write();
+          toast({ title: "Articles are being saved", description: "Another tab is saving. Try again shortly.", variant: "destructive" });
+          return false;
+        });
+      }
+      return write();
+    } catch {
       toast({
-        title: "Erreur",
-        description: "Impossible de sauvegarder les articles.",
+        title: "Could not save",
+        description: "No article changes were saved. Check browser storage and try again.",
         variant: "destructive",
       });
+      return false;
+    } finally {
+      postSavingRef.current = false;
+      setPostSaving(false);
     }
   };
 
   // Fonction pour sauvegarder les projets dans le localStorage
-  const saveProjectsToStorage = (updatedProjects: Project[]) => {
+  const saveProjectsToStorage = async (updatedProjects: Project[]) => {
+    if (projectSavingRef.current) return false;
+    projectSavingRef.current = true;
+    setProjectSaving(true);
     try {
-      localStorage.setItem(
-        STORAGE_KEYS.PROJECTS,
-        JSON.stringify(updatedProjects),
-      );
-      setProjects(updatedProjects);
-    } catch (error) {
-      console.error("Erreur lors de la sauvegarde des projets:", error);
+      const write = () => {
+        if (localStorage.getItem(STORAGE_KEYS.PROJECTS) !== projectSnapshot) {
+          loadProjects();
+          toast({ title: "Projects changed", description: "They changed in another tab. Review them and try again.", variant: "destructive" });
+          return false;
+        }
+        const serialized = JSON.stringify(updatedProjects);
+        localStorage.setItem(STORAGE_KEYS.PROJECTS, serialized);
+        setProjectSnapshot(serialized);
+        setProjects(updatedProjects);
+        return true;
+      };
+      if (typeof navigator.locks?.request === "function") {
+        return await navigator.locks.request("portfolio-ui-21:dashboard_projects", { ifAvailable: true }, (lock) => {
+          if (lock) return write();
+          toast({ title: "Projects are being saved", description: "Another tab is saving. Try again shortly.", variant: "destructive" });
+          return false;
+        });
+      }
+      return write();
+    } catch {
       toast({
-        title: "Erreur",
-        description: "Impossible de sauvegarder les projets.",
+        title: "Could not save",
+        description: "No project changes were saved. Check browser storage and try again.",
         variant: "destructive",
       });
+      return false;
+    } finally {
+      projectSavingRef.current = false;
+      setProjectSaving(false);
     }
   };
 
@@ -212,8 +292,8 @@ const DashboardClient: React.FC = () => {
     });
   };
 
-  const handleSavePost = () => {
-    if (!formData.title || !formData.content) {
+  const handleSavePost = async () => {
+    if (!formData.title.trim() || !formData.content.trim()) {
       toast({
         title: "Error",
         description: "The title and content are required.",
@@ -228,21 +308,27 @@ const DashboardClient: React.FC = () => {
         .split(",")
         .map((t) => t.trim())
         .filter((t) => t),
-      publishedAt: new Date().toISOString(),
-      status: "published",
+      publishedAt: editingPost?.publishedAt ?? new Date().toISOString(),
+      status: editingPost?.status ?? "published",
     };
 
     if (editingPost) {
+      const currentPost = posts.find((post) => post.id === editingPost.id);
+      if (!currentPost || JSON.stringify(currentPost) !== JSON.stringify(editingPost)) {
+        toast({ title: "Article changed", description: "Reopen the article before saving; it changed in another tab.", variant: "destructive" });
+        return;
+      }
       // Mise à jour d'un article existant
       const updatedPosts = posts.map((p) =>
         p.id === editingPost.id ? { ...p, ...newPost } : p,
       );
-      savePostsToStorage(updatedPosts);
+      if (!await savePostsToStorage(updatedPosts)) return;
       toast({ title: "Success", description: "Article updated." });
     } else {
       // Création d'un nouvel article
-      const updatedPosts = [{ id: Date.now(), ...newPost } as Post, ...posts];
-      savePostsToStorage(updatedPosts);
+      const nextId = posts.reduce((next, post) => Math.max(next, post.id + 1), Date.now());
+      const updatedPosts = [{ id: nextId, ...newPost } as Post, ...posts];
+      if (!await savePostsToStorage(updatedPosts)) return;
       toast({ title: "Success", description: "Article added." });
     }
 
@@ -257,10 +343,9 @@ const DashboardClient: React.FC = () => {
     });
   };
 
-  const handleDeletePost = (id: number) => {
+  const handleDeletePost = async (id: number) => {
     const updatedPosts = posts.filter((p) => p.id !== id);
-    savePostsToStorage(updatedPosts);
-    toast({ title: "Deleted", description: "Article deleted." });
+    if (await savePostsToStorage(updatedPosts)) toast({ title: "Deleted", description: "Article deleted." });
   };
 
   /* ---------------------------
@@ -294,8 +379,8 @@ const DashboardClient: React.FC = () => {
     });
   };
 
-  const handleSaveProject = () => {
-    if (!projectForm.title || !projectForm.description) {
+  const handleSaveProject = async () => {
+    if (!projectForm.title.trim() || !projectForm.description.trim()) {
       toast({
         title: "Error",
         description: "The title and description are required.",
@@ -306,7 +391,7 @@ const DashboardClient: React.FC = () => {
 
     // Construction du nouvel objet projet avec tous les champs
     const newProject: Project = {
-      id: editingProject?.id || `proj-${Date.now()}`,
+      id: editingProject?.id || `proj-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
       title: projectForm.title,
       description: projectForm.description,
       category: projectForm.category,
@@ -321,16 +406,21 @@ const DashboardClient: React.FC = () => {
     };
 
     if (editingProject) {
+      const currentProject = projects.find((project) => project.id === editingProject.id);
+      if (!currentProject || JSON.stringify(currentProject) !== JSON.stringify(editingProject)) {
+        toast({ title: "Project changed", description: "Reopen the project before saving; it changed in another tab.", variant: "destructive" });
+        return;
+      }
       // Mise à jour d'un projet existant
       const updatedProjects = projects.map((p) =>
         p.id === editingProject.id ? newProject : p,
       );
-      saveProjectsToStorage(updatedProjects);
+      if (!await saveProjectsToStorage(updatedProjects)) return;
       toast({ title: "Success", description: "Project updated." });
     } else {
       // Création d'un nouveau projet
       const updatedProjects = [newProject, ...projects];
-      saveProjectsToStorage(updatedProjects);
+      if (!await saveProjectsToStorage(updatedProjects)) return;
       toast({ title: "Success", description: "Project added." });
     }
 
@@ -347,10 +437,9 @@ const DashboardClient: React.FC = () => {
     });
   };
 
-  const handleDeleteProject = (id: string) => {
+  const handleDeleteProject = async (id: string) => {
     const updatedProjects = projects.filter((p) => p.id !== id);
-    saveProjectsToStorage(updatedProjects);
-    toast({ title: "Deleted", description: "Project deleted." });
+    if (await saveProjectsToStorage(updatedProjects)) toast({ title: "Deleted", description: "Project deleted." });
   };
 
   /* ---------------------------
@@ -366,25 +455,36 @@ const DashboardClient: React.FC = () => {
      UI
   --------------------------- */
   return (
-    <section className="py-10 px-4 bg-background min-h-screen">
+    <section className="pt-28 pb-10 px-4 bg-background min-h-screen">
       <div className="max-w-6xl mx-auto space-y-10">
         {/* Header */}
         <header className="flex items-center justify-between flex-wrap gap-4">
           <div>
             <h1 className="text-3xl font-bold text-text-primary">Dashboard</h1>
             <p className="text-text-secondary">
-              Manage your articles and projects easily
+              Demo data is stored in this browser and does not update the public portfolio.
             </p>
           </div>
           <div className="flex gap-2">
-            <Button onClick={handleCreatePost}>
+            <Button onClick={handleCreatePost} disabled={!storageReady || postStorageError || postSaving}>
               <Plus className="w-4 h-4 mr-1" /> New Article
             </Button>
-            <Button onClick={handleCreateProject} variant="outline">
+            <Button onClick={handleCreateProject} variant="outline" disabled={!storageReady || projectStorageError || projectSaving}>
               <Plus className="w-4 h-4 mr-1" /> New Project
             </Button>
           </div>
         </header>
+
+        {(postStorageError || projectStorageError) && (
+          <p role="alert" className="text-destructive">
+            Saved {postStorageError && projectStorageError ? "articles and projects" : postStorageError ? "articles" : "projects"} could not be read. They have not been changed; check browser storage and reload.
+          </p>
+        )}
+        {storageReady && !hasStorageLocks && (
+          <p role="status" className="text-sm text-text-secondary">
+            This browser cannot coordinate simultaneous saves across tabs. Use one dashboard tab at a time to protect your changes.
+          </p>
+        )}
 
         {/* Statistiques */}
         <div className="grid md:grid-cols-3 gap-4">
@@ -435,6 +535,8 @@ const DashboardClient: React.FC = () => {
                 <Button
                   variant="ghost"
                   size="sm"
+                  aria-label="Close article form"
+                  disabled={postSaving}
                   onClick={() => setShowPostForm(false)}
                 >
                   <X className="w-4 h-4" />
@@ -442,6 +544,8 @@ const DashboardClient: React.FC = () => {
               </CardHeader>
               <CardContent className="space-y-3">
                 <Input
+                  aria-label="Article title"
+                  disabled={postSaving}
                   placeholder="Title"
                   value={formData.title}
                   onChange={(e) =>
@@ -449,6 +553,8 @@ const DashboardClient: React.FC = () => {
                   }
                 />
                 <Input
+                  aria-label="Article excerpt"
+                  disabled={postSaving}
                   placeholder="Excerpt"
                   value={formData.excerpt}
                   onChange={(e) =>
@@ -456,6 +562,8 @@ const DashboardClient: React.FC = () => {
                   }
                 />
                 <Textarea
+                  aria-label="Article content"
+                  disabled={postSaving}
                   placeholder="Content"
                   value={formData.content}
                   onChange={(e) =>
@@ -463,6 +571,8 @@ const DashboardClient: React.FC = () => {
                   }
                 />
                 <Input
+                  aria-label="Article category"
+                  disabled={postSaving}
                   placeholder="Category"
                   value={formData.category}
                   onChange={(e) =>
@@ -470,6 +580,8 @@ const DashboardClient: React.FC = () => {
                   }
                 />
                 <Input
+                  aria-label="Article tags"
+                  disabled={postSaving}
                   placeholder="Tags (separated by commas)"
                   value={formData.tags}
                   onChange={(e) =>
@@ -477,11 +589,12 @@ const DashboardClient: React.FC = () => {
                   }
                 />
                 <div className="flex gap-2">
-                  <Button onClick={handleSavePost}>
+                  <Button onClick={handleSavePost} disabled={!storageReady || postStorageError || postSaving}>
                     <Save className="w-4 h-4 mr-1" /> Save
                   </Button>
                   <Button
                     variant="outline"
+                    disabled={postSaving}
                     onClick={() => setShowPostForm(false)}
                   >
                     Cancel
@@ -500,6 +613,8 @@ const DashboardClient: React.FC = () => {
                       <Button
                         variant="outline"
                         size="sm"
+                        aria-label={`Edit article ${post.title}`}
+                        disabled={!storageReady || postStorageError || postSaving}
                         onClick={() => handleEditPost(post)}
                       >
                         <Edit className="w-4 h-4" />
@@ -507,6 +622,8 @@ const DashboardClient: React.FC = () => {
                       <Button
                         variant="outline"
                         size="sm"
+                        aria-label={`Delete article ${post.title}`}
+                        disabled={!storageReady || postStorageError || postSaving}
                         onClick={() => handleDeletePost(post.id)}
                       >
                         <Trash2 className="w-4 h-4" />
@@ -535,6 +652,8 @@ const DashboardClient: React.FC = () => {
                 <Button
                   variant="ghost"
                   size="sm"
+                  aria-label="Close project form"
+                  disabled={projectSaving}
                   onClick={() => setShowProjectForm(false)}
                 >
                   <X className="w-4 h-4" />
@@ -542,6 +661,8 @@ const DashboardClient: React.FC = () => {
               </CardHeader>
               <CardContent className="space-y-3">
                 <Input
+                  aria-label="Project title"
+                  disabled={projectSaving}
                   placeholder="Project Title"
                   value={projectForm.title}
                   onChange={(e) =>
@@ -549,6 +670,8 @@ const DashboardClient: React.FC = () => {
                   }
                 />
                 <Textarea
+                  aria-label="Project description"
+                  disabled={projectSaving}
                   placeholder="Project Description"
                   value={projectForm.description}
                   onChange={(e) =>
@@ -560,6 +683,8 @@ const DashboardClient: React.FC = () => {
                   rows={4}
                 />
                 <Input
+                  aria-label="Project category"
+                  disabled={projectSaving}
                   placeholder="Category (ex: frontend, backend, fullstack)"
                   value={projectForm.category}
                   onChange={(e) =>
@@ -567,6 +692,8 @@ const DashboardClient: React.FC = () => {
                   }
                 />
                 <Input
+                  aria-label="Project technologies"
+                  disabled={projectSaving}
                   placeholder="Technologies (separated by commas)"
                   value={projectForm.techString}
                   onChange={(e) =>
@@ -577,6 +704,8 @@ const DashboardClient: React.FC = () => {
                   }
                 />
                 <Input
+                  aria-label="GitHub repository URL"
+                  disabled={projectSaving}
                   placeholder="GitHub Repository URL"
                   value={projectForm.repoGit}
                   onChange={(e) =>
@@ -584,6 +713,8 @@ const DashboardClient: React.FC = () => {
                   }
                 />
                 <Input
+                  aria-label="Live URL"
+                  disabled={projectSaving}
                   placeholder="Live URL (optional)"
                   value={projectForm.liveUrl}
                   onChange={(e) =>
@@ -591,6 +722,8 @@ const DashboardClient: React.FC = () => {
                   }
                 />
                 <Input
+                  aria-label="Image URL"
+                  disabled={projectSaving}
                   placeholder="Image URL (optional)"
                   value={projectForm.imageUrl}
                   onChange={(e) =>
@@ -598,11 +731,12 @@ const DashboardClient: React.FC = () => {
                   }
                 />
                 <div className="flex gap-2">
-                  <Button onClick={handleSaveProject}>
+                  <Button onClick={handleSaveProject} disabled={!storageReady || projectStorageError || projectSaving}>
                     <Save className="w-4 h-4 mr-1" /> Save
                   </Button>
                   <Button
                     variant="outline"
+                    disabled={projectSaving}
                     onClick={() => setShowProjectForm(false)}
                   >
                     Cancel
@@ -628,6 +762,8 @@ const DashboardClient: React.FC = () => {
                       <Button
                         variant="outline"
                         size="sm"
+                        aria-label={`Edit project ${project.title}`}
+                        disabled={!storageReady || projectStorageError || projectSaving}
                         onClick={() => handleEditProject(project)}
                       >
                         <Edit className="w-4 h-4" />
@@ -635,6 +771,8 @@ const DashboardClient: React.FC = () => {
                       <Button
                         variant="outline"
                         size="sm"
+                        aria-label={`Delete project ${project.title}`}
+                        disabled={!storageReady || projectStorageError || projectSaving}
                         onClick={() => handleDeleteProject(project.id)}
                       >
                         <Trash2 className="w-4 h-4" />
