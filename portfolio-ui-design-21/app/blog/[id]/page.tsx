@@ -2,11 +2,12 @@ import React from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Metadata, ResolvingMetadata } from "next";
+import { Metadata } from "next";
 import { ArrowLeft, BookOpen, Calendar, User } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { mockPosts } from "@/lib/blogData";
+import { siteUrl } from "@/lib/site-url";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -15,7 +16,6 @@ type Props = {
 /** Generates per-post metadata and Open Graph for SEO; used by Next.js for <head> and social previews */
 export async function generateMetadata(
   { params }: Props,
-  parent: ResolvingMetadata,
 ): Promise<Metadata> {
   const { id: idParam } = await params;
   const id = Number(idParam);
@@ -27,9 +27,7 @@ export async function generateMetadata(
     };
   }
 
-  const siteUrl =
-    (await parent).metadataBase?.toString() || "https://portfolio-ui-21.vercel.app";
-  const postUrl = `${siteUrl.replace(/\/$/, "")}/blog/${post.id}`;
+  const postUrl = `${siteUrl}/blog/${post.id}`;
   const imageUrl = post.image
     ? `${siteUrl}${post.image}`
     : `${siteUrl}/og-image.png`;
@@ -85,7 +83,6 @@ const BlogPostPage = async ({ params }: Props) => {
     });
   };
 
-  const siteUrl = "https://portfolio-ui-21.vercel.app";
   const postUrl = `${siteUrl}/blog/${post.id}`;
   const imageUrl = post.image
     ? `${siteUrl}${post.image}`

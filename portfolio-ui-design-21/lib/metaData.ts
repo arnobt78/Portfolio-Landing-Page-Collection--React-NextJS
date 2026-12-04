@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { siteUrl } from "@/lib/site-url";
 
 /** Project maintainer / SEO author info; used in page-level metadata */
 const siteAuthor = {
@@ -25,7 +26,7 @@ export const Metacontact: Metadata = {
     "Backend",
   ],
   authors: [
-    { name: "John Doe", url: "https://portfolio-ui-21.vercel.app" },
+    { name: "John Doe", url: siteUrl },
     { name: siteAuthor.name, url: siteAuthor.url },
   ],
 };
@@ -52,7 +53,7 @@ export const MetaProjects: Metadata = {
     "DevSecOps",
   ],
   authors: [
-    { name: "John Doe", url: "https://portfolio-ui-21.vercel.app" },
+    { name: "John Doe", url: siteUrl },
     { name: siteAuthor.name, url: siteAuthor.url },
   ],
 };
@@ -75,7 +76,7 @@ export const MetaServices: Metadata = {
     "John Doe",
   ],
   authors: [
-    { name: "John Doe", url: "https://portfolio-ui-21.vercel.app" },
+    { name: "John Doe", url: siteUrl },
     { name: siteAuthor.name, url: siteAuthor.url },
   ],
 };

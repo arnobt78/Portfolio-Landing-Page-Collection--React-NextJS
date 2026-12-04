@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Calendar, User } from "lucide-react";
 import { mockPosts } from "@/lib/blogData";
+import { siteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Blog - John Doe | Software Engineering & DevSecOps",
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     "Automatisation",
   ],
   authors: [
-    { name: "John Doe", url: "https://portfolio-ui-21.vercel.app" },
+    { name: "John Doe", url: siteUrl },
     { name: "Arnob Mahmud", url: "https://www.arnobmahmud.com" },
   ],
 };

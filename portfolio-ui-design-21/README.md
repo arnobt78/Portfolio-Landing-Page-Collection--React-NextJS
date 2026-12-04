@@ -124,7 +124,7 @@ Create a file named `.env.local` in the project root (it is git-ignored). No `.e
 
 | Variable               | Required           | Description                                                                                              | Default / Note                                               |
 | ---------------------- | ------------------ | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| `NEXT_PUBLIC_SITE_URL` | No                 | Base URL for sitemap and robots; page metadata uses the configured site URL in code.                                                  | Falls back to `https://portfolio-ui-21.vercel.app` if unset. |
+| `NEXT_PUBLIC_SITE_URL` | No                 | Canonical base URL for metadata, structured data, sitemap and robots.                                                  | Falls back to `https://portfolio-ui-21.vercel.app` if unset. |
 | `VERCEL_ENV`           | No (set by Vercel) | `production` \| `preview` \| `development`. Used in `app/robots.ts` to block indexing on non-production. | Automatically set by Vercel on deploy.                       |
 
 ### Example `.env.local`

@@ -1,8 +1,5 @@
 import { MetadataRoute } from "next";
-
-// Base URL for sitemap reference; override via NEXT_PUBLIC_SITE_URL when deploying to your domain
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio-ui-21.vercel.app";
+import { siteUrl } from "@/lib/site-url";
 
 /**
  * Dynamic robots.txt: blocks all crawlers on non-production (e.g. Vercel previews);

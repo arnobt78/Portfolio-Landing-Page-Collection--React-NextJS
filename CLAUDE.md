@@ -43,17 +43,9 @@ Investigate inconsistencies between implementation and documentation before corr
 
 ## 2. Project Overview
 
-Project Name:
+Project: Portfolio Landing Page Collection, a repository of 21 independent frontend applications.
 
-Description:
-
-Current Status:
-
-Current Agile V Cycle:
-
-Current Gate:
-
-Populate and maintain these fields using verified project information.
+Status, cycle, and gate: see `.agile-v/STATE.md` and `.agile-v/CHECKPOINTS.md`.
 
 Use `.agile-v/STATE.md` as the authoritative operational checkpoint for the current cycle, phase, gate, active task, validation status, and next action.
 
@@ -67,19 +59,7 @@ Do not invent project information.
 
 ## 3. Tech Stack
 
-Frontend:
-
-Backend:
-
-Database:
-
-Authentication:
-
-Infrastructure:
-
-Deployment:
-
-Testing:
+The collection includes React, Next.js and Vite applications with separate manifests, lockfiles and configuration. Inspect each project before making stack-specific changes. Some demos integrate external services; their data and deployment details are project-specific. The root GitHub Actions workflow validates each project without deploying it.
 
 Record only technologies and infrastructure actually used by the project.
 
