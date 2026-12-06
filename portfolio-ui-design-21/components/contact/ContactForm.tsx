@@ -17,7 +17,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { AppearOnScroll } from "@/components/ScrollEffects/ScrollEffect";
 
-/** Reusable contact form: name, email, subject, message. Submits to Formspree; shows toast on success/error. */
+/** Reusable contact form: demo by default, with optional Formspree configuration. */
 const ContactForm = () => {
   const [formData, setFormData] = useState({
     name: "",
@@ -28,14 +28,19 @@ const ContactForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
-  /** POST to Formspree; _replyto and _subject set for email threading. Replace URL with your Formspree form ID. */
+  /** Submit only when a Formspree form ID is explicitly configured. */
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const formId = process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID;
+    if (!formId || !/^[a-zA-Z0-9]+$/.test(formId)) {
+      toast({ title: "Demo only", description: "Your message was not sent or stored." });
+      return;
+    }
     setIsSubmitting(true);
 
     try {
-      // Formspree form endpoint; replace with your form ID for production
-      const response = await fetch("https://formspree.io/f/myzbqrro", {
+      // The optional form ID selects the configured Formspree endpoint.
+      const response = await fetch(`https://formspree.io/f/${formId}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

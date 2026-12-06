@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useCallback, useId, useEffect } from "react";
+import { useState, useRef, useCallback, useId, useEffect, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { LinkPreviewPopover } from "./LinkPreviewPopover";
 import type { LinkPreviewData } from "@/app/lib/link-previews/types";
@@ -14,6 +14,9 @@ interface LinkPreviewProps {
 
 const POPOVER_WIDTH = 320;
 const POPOVER_HEIGHT_ESTIMATE = 220;
+const subscribeToMount = () => () => {};
+const clientMounted = () => true;
+const serverMounted = () => false;
 
 /**
  * Check if browser supports CSS Anchor Positioning
@@ -38,9 +41,9 @@ export function LinkPreview({
   className,
 }: LinkPreviewProps) {
   const [position, setPosition] = useState<{ top: number; left: number } | null>(null);
-  const [isMounted, setIsMounted] = useState(false);
-  const [supportsAnchor, setSupportsAnchor] = useState(false);
-  const [isTouch, setIsTouch] = useState(false);
+  const isMounted = useSyncExternalStore(subscribeToMount, clientMounted, serverMounted);
+  const supportsAnchor = isMounted && supportsAnchorPositioning();
+  const isTouch = isMounted && isTouchDevice();
   const [isHoveringLink, setIsHoveringLink] = useState(false);
   const [isHoveringPopover, setIsHoveringPopover] = useState(false);
   const showTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -51,13 +54,6 @@ export function LinkPreview({
 
   const popoverId = `popover-${uniqueId.replace(/:/g, "")}`;
   const anchorName = `--anchor-${uniqueId.replace(/:/g, "")}`;
-
-  // Mount check for portal, anchor support, and touch device detection
-  useEffect(() => {
-    setIsMounted(true);
-    setIsTouch(isTouchDevice());
-    setSupportsAnchor(supportsAnchorPositioning());
-  }, []);
 
   const calculatePosition = useCallback(() => {
     if (!linkRef.current) return null;

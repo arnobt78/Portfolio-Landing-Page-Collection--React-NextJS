@@ -29,7 +29,7 @@ describe("contact form", () => {
     render(<Contact />); fill();
     expect(screen.queryByLabelText(/^Budget/)).toBeNull();
     submit();
-    expect(screen.getByRole("status").textContent).toContain("disabled in demo mode");
+    expect(screen.getByRole("status").textContent).toContain("not sent or stored");
     expect(emailjs.send).not.toHaveBeenCalled();
   });
   it("requires a budget for web development", () => {

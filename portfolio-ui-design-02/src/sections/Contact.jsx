@@ -1,5 +1,5 @@
 /**
- * Contact section - form with EmailJS integration for sending emails without backend.
+ * Contact section - demo by default, with optional EmailJS integration.
  * Particles component adds ambient background; Alert shows success/error feedback.
  */
 import { useState } from "react";
@@ -30,16 +30,23 @@ const Contact = () => {
       setShowAlert(false);
     }, 5000);
   };
-  /** Submits form via EmailJS; shows success or error alert */
+  /** Submits to the configured provider or reports that no message was sent */
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (isLoading) return;
+    const service = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const template = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+    if (!service || !template || !publicKey) {
+      showAlertMessage("success", "Demo only: your message was not sent or stored.");
+      return;
+    }
     setIsLoading(true);
 
     try {
       await emailjs.send(
-        "service_79b0nyj",
-        "template_17us8im",
+        service,
+        template,
         {
           from_name: formData.name,
           to_name: "John Doe",
@@ -47,7 +54,7 @@ const Contact = () => {
           to_email: "johndoe@email.com",
           message: formData.message,
         },
-        "pn-Bw_mS1_QQdofuV",
+        publicKey,
       );
       setIsLoading(false);
       setFormData({ name: "", email: "", message: "" });

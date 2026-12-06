@@ -64,7 +64,7 @@ export function NewsletterSignUp({
       if (result.success) {
         setFormState((prev) => ({
           ...prev,
-          message: "You're signed up!",
+          message: result.demo ? "Demo only: your email was not sent to the newsletter provider or stored." : "You're signed up!",
           isSuccess: true,
           email: "",
         }));

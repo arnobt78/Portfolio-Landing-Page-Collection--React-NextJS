@@ -8,7 +8,7 @@ import Link from "next/link";
 import { SocialPill } from "./SocialPill";
 import { usePathname } from "next/navigation";
 import { CloseButton, Dialog, DialogPanel } from "@headlessui/react";
-import { useEffect, useState, type JSX } from "react";
+import { useState, type JSX } from "react";
 
 type NavigationLink = {
   name: string;
@@ -25,10 +25,11 @@ const navigationLinks: readonly NavigationLink[] = [
 ] as const;
 
 const Navbar: React.FC = () => {
+  const path = usePathname();
   return (
     <header role="banner">
       <DesktopNav />
-      <MobileNav />
+      <MobileNav key={path} />
     </header>
   );
 };
@@ -77,10 +78,6 @@ function DesktopNav() {
 function MobileNav() {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const path = usePathname();
-
-  useEffect(() => {
-    setIsOpen(false);
-  }, [path]);
 
   return (
     <nav

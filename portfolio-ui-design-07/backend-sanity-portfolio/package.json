@@ -6,8 +6,9 @@
   "author": "Arnob Mahmud <contact@arnobmahmud.com>",
   "license": "MIT",
   "scripts": {
-    "start": "sanity start",
-    "build": "sanity build"
+    "start": "sanity dev",
+    "build": "sanity build",
+    "schema:validate": "sanity schema validate"
   },
   "keywords": [
     "sanity",
@@ -16,22 +17,32 @@
     "headless"
   ],
   "dependencies": {
-    "@sanity/base": "^2.25.4",
-    "@sanity/core": "^2.25.0",
-    "@sanity/default-layout": "^2.25.4",
-    "@sanity/default-login": "^2.24.1",
-    "@sanity/desk-tool": "^2.25.4",
-    "@sanity/eslint-config-studio": "^2.0.0",
-    "@sanity/vision": "^2.25.4",
-    "eslint": "^8.6.0",
-    "prop-types": "^15.7",
-    "react": "^17.0",
-    "react-dom": "^17.0",
-    "styled-components": "^5.2.0"
+    "@sanity/vision": "^6.27.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^6.27.0",
+    "styled-components": "^6.7.0"
   },
-  "devDependencies": {},
   "repository": {
     "type": "git",
     "url": "git@github.com:arnobt78/portfolio-ui-7.git"
+  },
+  "engines": {
+    "node": "26.x"
+  },
+  "overrides": {
+    "@vercel/frameworks": {
+      "smol-toml": "^1.9.1",
+      "js-yaml": "^3.15.2"
+    },
+    "@module-federation/dts-plugin": {
+      "ws": "^8.23.1"
+    },
+    "@oclif/core": {
+      "minimatch": "^11.0.10"
+    },
+    "skills": {
+      "tar": "^8.1.2"
+    }
   }
 }

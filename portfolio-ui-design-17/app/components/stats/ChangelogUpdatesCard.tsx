@@ -17,7 +17,8 @@ export function ChangelogUpdatesCard({
 }: ChangelogUpdatesCardProps) {
   const { shouldReduceAnimations } = usePerformanceMode();
   const [isHovered, setIsHovered] = useState(false);
-  const [displayCount, setDisplayCount] = useState(0);
+  const [animatedCount, setDisplayCount] = useState(0);
+  const displayCount = shouldReduceAnimations ? count : animatedCount;
 
   // Get recent changelog items - show more for scrolling effect
   const recentItems = changelogItems
@@ -28,20 +29,19 @@ export function ChangelogUpdatesCard({
     .slice(0, 8);
 
   useEffect(() => {
-    if (shouldReduceAnimations) {
-      setDisplayCount(count);
-      return;
-    }
+    if (shouldReduceAnimations) return;
 
     const duration = 1500;
     const startTime = performance.now();
     const startDelay = delay * 1000;
 
+    let rafId: number;
+
     const animateCount = (currentTime: number) => {
       const elapsed = currentTime - startTime - startDelay;
 
       if (elapsed < 0) {
-        requestAnimationFrame(animateCount);
+        rafId = requestAnimationFrame(animateCount);
         return;
       }
 
@@ -50,11 +50,12 @@ export function ChangelogUpdatesCard({
       setDisplayCount(Math.floor(eased * count));
 
       if (progress < 1) {
-        requestAnimationFrame(animateCount);
+        rafId = requestAnimationFrame(animateCount);
       }
     };
 
-    requestAnimationFrame(animateCount);
+    rafId = requestAnimationFrame(animateCount);
+    return () => cancelAnimationFrame(rafId);
   }, [count, delay, shouldReduceAnimations]);
 
   const getTopPosition = (index: number) => {

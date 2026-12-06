@@ -9,7 +9,7 @@ import { useFrame } from "@react-three/fiber";
 // Projects page 3D staff: continuous Y rotation (same pattern as HatModel)
 const Staff = React.memo(function Staff(props) {
   // Use React.memo for performance optimization
-  const { nodes, materials } = useGLTF("/models/staff-transformed.glb");
+  const { nodes, materials } = useGLTF("/models/staff-transformed.glb", "/draco/");
   const modelRef = useRef();
 
   useFrame(() => {
@@ -74,4 +74,4 @@ const Staff = React.memo(function Staff(props) {
 });
 
 export default Staff;
-useGLTF.preload("/models/staff-transformed.glb");
+useGLTF.preload("/models/staff-transformed.glb", "/draco/");

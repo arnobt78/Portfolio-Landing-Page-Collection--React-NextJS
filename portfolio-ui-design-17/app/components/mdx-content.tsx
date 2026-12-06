@@ -203,14 +203,13 @@ const sharedComponents = {
   //   LiveCode,
 };
 
-const useMDXComponent = (code: string) => {
+// Share a compiled component within a server render for the same trusted MDX source.
+const getMDXComponent = React.cache((code: string) => {
   const fn = new Function(code);
   return fn({ ...runtime }).default;
-};
+});
 
 export const MDXContent = ({ code, components, ...props }: MDXProps) => {
-  const Component = useMDXComponent(code);
-  return (
-    <Component components={{ ...sharedComponents, ...components }} {...props} />
-  );
+  const Component = getMDXComponent(code);
+  return React.createElement(Component, { components: { ...sharedComponents, ...components }, ...props });
 };

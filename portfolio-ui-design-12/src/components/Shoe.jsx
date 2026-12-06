@@ -3,7 +3,7 @@ import { useGLTF } from "@react-three/drei";
 
 /** Shoe 3D model from public/shoe.gltf. Each mesh uses the file's geometry and materials; some override with meshStandardMaterial (e.g. purple color). castShadow/receiveShadow enable shadows when the scene has a shadow-casting light. */
 export default function Shoe({ color, ...props }) {
-  const { nodes, materials } = useGLTF("/shoe.gltf");
+  const { nodes, materials } = useGLTF("/shoe.gltf", "/draco/");
   return (
     <group {...props} dispose={null}>
       <mesh

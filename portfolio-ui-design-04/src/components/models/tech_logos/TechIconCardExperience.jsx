@@ -8,7 +8,7 @@ import { useEffect } from "react";
 import * as THREE from "three";
 
 const TechIconCardExperience = ({ model }) => {
-  const scene = useGLTF(model.modelPath);
+  const scene = useGLTF(model.modelPath, "/draco/");
 
   // Special case: make one mesh white for better visibility on dark card background
   useEffect(() => {
@@ -33,7 +33,8 @@ const TechIconCardExperience = ({ model }) => {
         penumbra={1}
         intensity={2}
       />
-      <Environment preset="city" />
+      {/* Potsdamer Platz HDRI by Greg Zaal, Poly Haven (CC0): polyhaven.com/a/potsdamer_platz */}
+      <Environment files="/hdri/potsdamer_platz_1k.hdr" />
 
       {/* 
         The Float component from @react-three/drei is used to 

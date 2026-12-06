@@ -15,20 +15,19 @@ export function CoffeeCupsCard({ cups, delay = 0 }: CoffeeCupsCardProps) {
   const [displayCups, setDisplayCups] = useState(0);
 
   useEffect(() => {
-    if (shouldReduceAnimations) {
-      setDisplayCups(cups);
-      return;
-    }
+    if (shouldReduceAnimations) return;
 
     const duration = 1500;
     const startTime = performance.now();
     const startDelay = delay * 1000;
 
+    let rafId: number;
+
     const animateCount = (currentTime: number) => {
       const elapsed = currentTime - startTime - startDelay;
 
       if (elapsed < 0) {
-        requestAnimationFrame(animateCount);
+        rafId = requestAnimationFrame(animateCount);
         return;
       }
 
@@ -37,11 +36,12 @@ export function CoffeeCupsCard({ cups, delay = 0 }: CoffeeCupsCardProps) {
       setDisplayCups(Math.floor(eased * cups));
 
       if (progress < 1) {
-        requestAnimationFrame(animateCount);
+        rafId = requestAnimationFrame(animateCount);
       }
     };
 
-    requestAnimationFrame(animateCount);
+    rafId = requestAnimationFrame(animateCount);
+    return () => cancelAnimationFrame(rafId);
   }, [cups, delay, shouldReduceAnimations]);
 
   // Use actual value immediately if animations are reduced to prevent flash from 0

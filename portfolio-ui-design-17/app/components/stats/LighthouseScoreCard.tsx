@@ -45,24 +45,24 @@ function getScoreColor(score: number) {
 }
 
 function ScoreBar({ score, label, delay = 0, isHovered, shouldReduceAnimations }: ScoreBarProps) {
-  const [displayScore, setDisplayScore] = useState(0);
+  const [animatedScore, setDisplayScore] = useState(0);
+  const displayScore = shouldReduceAnimations ? score : animatedScore;
   const colors = getScoreColor(score);
 
   useEffect(() => {
-    if (shouldReduceAnimations) {
-      setDisplayScore(score);
-      return;
-    }
+    if (shouldReduceAnimations) return;
 
     const duration = 1200;
     const startTime = performance.now();
     const startDelay = delay * 1000;
 
+    let rafId: number;
+
     const animateScore = (currentTime: number) => {
       const elapsed = currentTime - startTime - startDelay;
 
       if (elapsed < 0) {
-        requestAnimationFrame(animateScore);
+        rafId = requestAnimationFrame(animateScore);
         return;
       }
 
@@ -71,11 +71,12 @@ function ScoreBar({ score, label, delay = 0, isHovered, shouldReduceAnimations }
       setDisplayScore(Math.floor(eased * score));
 
       if (progress < 1) {
-        requestAnimationFrame(animateScore);
+        rafId = requestAnimationFrame(animateScore);
       }
     };
 
-    requestAnimationFrame(animateScore);
+    rafId = requestAnimationFrame(animateScore);
+    return () => cancelAnimationFrame(rafId);
   }, [score, delay, shouldReduceAnimations]);
 
   // Mobile: Plain div

@@ -7,9 +7,24 @@ function fillForm() {
   }
 }
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+});
+
+test("reports demo mode without sending form data", async () => {
+  vi.stubEnv("VITE_CONTACT_API_URL", "");
+  const request = vi.fn();
+  vi.stubGlobal("fetch", request);
+  render(<Contact />);
+  fillForm();
+  fireEvent.submit(screen.getByRole("button", { name: "Send" }).closest("form"));
+  expect(await screen.findByRole("status")).toHaveTextContent(/not sent or stored/i);
+  expect(request).not.toHaveBeenCalled();
+});
 
 test("preserves contact details after a network failure", async () => {
+  vi.stubEnv("VITE_CONTACT_API_URL", "https://example.test/contact");
   vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
   render(<Contact />);
   fillForm();
@@ -20,6 +35,7 @@ test("preserves contact details after a network failure", async () => {
 });
 
 test("prevents duplicate requests and clears only after success", async () => {
+  vi.stubEnv("VITE_CONTACT_API_URL", "https://example.test/contact");
   let resolveRequest;
   const request = vi.fn().mockReturnValue(new Promise((resolve) => { resolveRequest = resolve; }));
   vi.stubGlobal("fetch", request);

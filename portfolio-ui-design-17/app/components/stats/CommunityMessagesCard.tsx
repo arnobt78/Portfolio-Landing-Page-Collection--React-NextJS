@@ -23,23 +23,23 @@ export function CommunityMessagesCard({
 }: CommunityMessagesCardProps) {
   const { shouldReduceAnimations } = usePerformanceMode();
   const [isHovered, setIsHovered] = useState(false);
-  const [displayCount, setDisplayCount] = useState(0);
+  const [animatedCount, setDisplayCount] = useState(0);
+  const displayCount = shouldReduceAnimations ? count : animatedCount;
 
   useEffect(() => {
-    if (shouldReduceAnimations) {
-      setDisplayCount(count);
-      return;
-    }
+    if (shouldReduceAnimations) return;
 
     const duration = 1500;
     const startTime = performance.now();
     const startDelay = delay * 1000;
 
+    let rafId: number;
+
     const animateCount = (currentTime: number) => {
       const elapsed = currentTime - startTime - startDelay;
 
       if (elapsed < 0) {
-        requestAnimationFrame(animateCount);
+        rafId = requestAnimationFrame(animateCount);
         return;
       }
 
@@ -48,11 +48,12 @@ export function CommunityMessagesCard({
       setDisplayCount(Math.floor(eased * count));
 
       if (progress < 1) {
-        requestAnimationFrame(animateCount);
+        rafId = requestAnimationFrame(animateCount);
       }
     };
 
-    requestAnimationFrame(animateCount);
+    rafId = requestAnimationFrame(animateCount);
+    return () => cancelAnimationFrame(rafId);
   }, [count, delay, shouldReduceAnimations]);
 
   const cardClassName = "group relative flex h-full min-h-[340px] flex-col overflow-hidden rounded-2xl border border-border-primary bg-bg-primary p-6 transition-all duration-300 hover:border-indigo-400 hover:bg-white";

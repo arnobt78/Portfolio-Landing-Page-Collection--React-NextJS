@@ -298,7 +298,7 @@ export default function Contact() {
                   : status === "success"
                     ? "Message sent successfully ✅"
                     : status === "demo"
-                      ? "Contact form is disabled in demo mode."
+                      ? "Demo only: your message was not sent or stored."
                       : "Something went wrong ❌"}
               </p>
             )}

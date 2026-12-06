@@ -18,7 +18,7 @@ import {
 
 export const ContactSection = React.memo(function ContactSection() {
   const [formState, setFormState] = useState<
-    "idle" | "loading" | "success" | "error"
+    "idle" | "loading" | "success" | "error" | "demo"
   >("idle");
   const [formData, setFormData] = useState({
     name: "",
@@ -46,8 +46,8 @@ export const ContactSection = React.memo(function ContactSection() {
       if (pending.current) return;
       const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim();
       if (!accessKey || /^(access_key_here|your_access_key_here)$/i.test(accessKey)) {
-        setErrorMessage("The contact form is not configured yet. Please use the email link instead.");
-        setFormState("error");
+        setErrorMessage("");
+        setFormState("demo");
         return;
       }
       pending.current = true;
@@ -244,6 +244,11 @@ export const ContactSection = React.memo(function ContactSection() {
               </div>
 
               {/* Success/Error Messages */}
+              {formState === "demo" && (
+                <div role="status" className="text-green-400 bg-green-400/10 border border-green-400/20 rounded-lg px-4 py-3">
+                  Demo only: your message was not sent or stored.
+                </div>
+              )}
               {formState === "success" && (
                 <div role="status" className="flex items-center gap-2 text-green-400 bg-green-400/10 border border-green-400/20 rounded-lg px-4 py-3">
                   <TbCircleCheck size={20} />

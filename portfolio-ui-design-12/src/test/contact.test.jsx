@@ -26,7 +26,7 @@ describe("contact form", () => {
     render(<Contact />);
     fillForm();
     fireEvent.submit(screen.getByRole("button", { name: "Send" }).closest("form"));
-    expect(screen.getByRole("status").textContent).toContain("not configured");
+    expect(screen.getByRole("status").textContent).toContain("not sent or stored");
     expect(emailjs.sendForm).not.toHaveBeenCalled();
     expect(screen.getByLabelText("Message").value).toBe("Hello");
   });

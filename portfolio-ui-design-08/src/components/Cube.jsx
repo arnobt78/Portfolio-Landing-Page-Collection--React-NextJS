@@ -9,7 +9,7 @@ import { Float, useGLTF, useTexture } from '@react-three/drei';
 
 /** 3D cube with matcap texture; Float for subtle hover; rotation animates continuously, faster when hovered. */
 const Cube = ({ ...props }) => {
-  const { nodes } = useGLTF('models/cube.glb');
+  const { nodes } = useGLTF('models/cube.glb', '/draco/');
 
   const texture = useTexture('textures/cube.png');
 
@@ -49,6 +49,6 @@ const Cube = ({ ...props }) => {
   );
 };
 
-useGLTF.preload('models/cube.glb');
+useGLTF.preload('models/cube.glb', '/draco/');
 
 export default Cube;

@@ -10,7 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import { AppearOnScroll } from "@/components/ScrollEffects/ScrollEffect";
 import GridBackground from "@/components/ui/GridBackground";
 
-/** Contact page client: form (Formspree) + contact info cards. Used by app/contact/page.tsx. */
+/** Contact page client: demo form with optional Formspree configuration and contact cards. */
 const ContactClient = () => {
   const [formData, setFormData] = useState({
     name: "",
@@ -33,6 +33,11 @@ const ContactClient = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const formId = process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID;
+    if (!formId || !/^[a-zA-Z0-9]+$/.test(formId)) {
+      toast({ title: "Demo only", description: "Your message was not sent or stored." });
+      return;
+    }
     // A ref closes the gap before React has rendered the disabled button.
     if (activeRequest.current) return;
     const controller = new AbortController();
@@ -42,7 +47,7 @@ const ContactClient = () => {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("https://formspree.io/f/myzbqrro", {
+      const response = await fetch(`https://formspree.io/f/${formId}`, {
         method: "POST",
         signal: controller.signal,
         headers: { "Content-Type": "application/json" },

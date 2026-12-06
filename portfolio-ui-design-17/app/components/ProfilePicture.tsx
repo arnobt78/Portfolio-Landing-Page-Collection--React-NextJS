@@ -24,7 +24,9 @@ export function ProfilePicture() {
   }, []);
 
   useEffect(() => {
-    changeImage();
+    // Start the initial transition on an animation frame and cancel it on unmount.
+    const frame = requestAnimationFrame(changeImage);
+    return () => cancelAnimationFrame(frame);
   }, [changeImage]);
 
   return (

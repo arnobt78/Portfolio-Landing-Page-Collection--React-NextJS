@@ -72,25 +72,22 @@ export function useActiveSection({
   useEffect(() => {
     if (headingIds.length === 0) return;
 
-    // Calculate on mount
-    calculateActiveHeading();
-
-    // Throttled scroll handler for performance
-    let ticking = false;
+    // Coalesce initial and scroll measurements and cancel pending work on cleanup.
+    let frame: number | null = null;
     const handleScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          calculateActiveHeading();
-          ticking = false;
-        });
-        ticking = true;
-      }
+      if (frame !== null) return;
+      frame = requestAnimationFrame(() => {
+        frame = null;
+        calculateActiveHeading();
+      });
     };
+    handleScroll();
 
     window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      if (frame !== null) cancelAnimationFrame(frame);
     };
   }, [headingIds, calculateActiveHeading]);
 

@@ -4,7 +4,7 @@ import contactImg from "../assets/img/contact-img.svg";
 import 'animate.css';
 import TrackVisibility from './Visibility';
 
-// Contact section: form posts to backend POST /contact; success/error message shown below. Requires server running and .env email config.
+// Contact section: demo by default; an explicitly configured endpoint can receive submissions.
 export const Contact = () => {
   const formInitialDetails = {
     firstName: '',
@@ -28,9 +28,9 @@ export const Contact = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (submitting.current) return;
-    const endpoint = import.meta.env.VITE_CONTACT_API_URL || (import.meta.env.DEV ? "http://localhost:5000/contact" : "");
+    const endpoint = import.meta.env.VITE_CONTACT_API_URL;
     if (!endpoint) {
-      setStatus({ success: false, message: "Contact service is not configured." });
+      setStatus({ success: true, message: "Demo only: your message was not sent or stored." });
       return;
     }
     submitting.current = true;
