@@ -40,7 +40,7 @@ describe("contact form", () => {
     render(<ContactUs />);
     fillAndSubmit();
     expect(mocks.send).not.toHaveBeenCalled();
-    expect(screen.getByRole("alert").textContent).toMatch(/not configured/i);
+    expect(screen.getByRole("alert").textContent).toMatch(/not sent or stored/i);
     expect(screen.getByLabelText("Message").value).toBe("Hello there");
   });
 

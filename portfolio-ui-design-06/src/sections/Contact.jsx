@@ -60,9 +60,8 @@ export const Contact = () => {
       const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
       if (!serviceId || !templateId || !publicKey) {
-        throw new Error(
-          "EmailJS configuration is missing. Please check your environment variables.",
-        );
+        setSubmitStatus({ type: "success", message: "Demo only: your message was not sent or stored." });
+        return;
       }
 
       await emailjs.send(

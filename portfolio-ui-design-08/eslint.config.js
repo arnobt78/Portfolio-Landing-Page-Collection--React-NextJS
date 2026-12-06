@@ -6,7 +6,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import reactThree from '@react-three/eslint-plugin'
 
 export default [
-  { ignores: ['dist'] },
+  { ignores: ['dist', 'public/draco/**'] },
   {
     /* React + JSX + React Three Fiber (allow R3F/Three.js props like position-y, etc.) */
     files: ['**/*.{js,jsx}'],

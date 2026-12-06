@@ -35,7 +35,7 @@ describe("contact form", () => {
     render(<ContactSection />);
     fireEvent.submit(fillForm());
     expect(send).not.toHaveBeenCalled();
-    expect(screen.getByRole("alert").textContent).toMatch(/not configured/i);
+    expect(screen.getByRole("status").textContent).toMatch(/demo only.*not sent or stored/i);
     expect((screen.getByLabelText("Message") as HTMLTextAreaElement).value).toBe("Hello there");
   });
 

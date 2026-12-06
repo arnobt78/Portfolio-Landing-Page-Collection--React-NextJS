@@ -4,7 +4,7 @@ import { useGLTF } from "@react-three/drei";
 /** Mac 3D model loaded from public/mac-draco.glb. useGLTF returns nodes (meshes) and materials; each mesh uses the GLB's geometry and material. Add mac-draco.glb to public/ for this to load. */
 export default function Mac({ ...props }) {
   const group = useRef();
-  const { nodes, materials } = useGLTF("/mac-draco.glb");
+  const { nodes, materials } = useGLTF("/mac-draco.glb", "/draco/");
   return (
     <group ref={group} {...props} dispose={null} >
       <group position={[0, 2.96, -0.13]} rotation={[Math.PI / 2, 0, 0]}>

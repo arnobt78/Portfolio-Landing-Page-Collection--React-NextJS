@@ -111,25 +111,25 @@ export function GitHubStatsCard({
 }: GitHubStatsCardProps) {
   const { shouldReduceAnimations } = usePerformanceMode();
   const [isHovered, setIsHovered] = useState(false);
-  const [displayValue, setDisplayValue] = useState(0);
+  const [animatedValue, setDisplayValue] = useState(0);
+  const displayValue = shouldReduceAnimations ? value : animatedValue;
 
   const theme = themeConfig[type];
 
   useEffect(() => {
-    if (shouldReduceAnimations) {
-      setDisplayValue(value);
-      return;
-    }
+    if (shouldReduceAnimations) return;
 
     const duration = 1500;
     const startTime = performance.now();
     const startDelay = delay * 1000;
 
+    let rafId: number;
+
     const animateCount = (currentTime: number) => {
       const elapsed = currentTime - startTime - startDelay;
 
       if (elapsed < 0) {
-        requestAnimationFrame(animateCount);
+        rafId = requestAnimationFrame(animateCount);
         return;
       }
 
@@ -138,11 +138,12 @@ export function GitHubStatsCard({
       setDisplayValue(Math.floor(eased * value));
 
       if (progress < 1) {
-        requestAnimationFrame(animateCount);
+        rafId = requestAnimationFrame(animateCount);
       }
     };
 
-    requestAnimationFrame(animateCount);
+    rafId = requestAnimationFrame(animateCount);
+    return () => cancelAnimationFrame(rafId);
   }, [value, delay, shouldReduceAnimations]);
 
   const cardClassName = "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border-primary bg-bg-primary p-4 transition-all duration-300 hover:border-indigo-400 hover:bg-white";

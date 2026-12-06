@@ -318,15 +318,12 @@ const REACTION_EMOJIS: Record<
 };
 
 const AnimatedNumber = ({ number }: { number: number }) => {
-  const [prevNumber, setPrevNumber] = useState(number);
-
-  useEffect(() => {
-    if (number !== prevNumber) {
-      setPrevNumber(number);
-    }
-  }, [number, prevNumber]);
-
-  const isIncrementing = number > prevNumber;
+  // Track the prior count so both increment and decrement animate in the right direction.
+  const [numbers, setNumbers] = useState({ current: number, previous: number });
+  if (numbers.current !== number) {
+    setNumbers({ current: number, previous: numbers.current });
+  }
+  const isIncrementing = number > numbers.previous;
 
   return (
     <div className="relative inline-flex h-[1.2em] min-w-[2.5ch] items-center overflow-hidden">

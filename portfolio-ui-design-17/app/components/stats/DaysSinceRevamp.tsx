@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePerformanceMode } from "@/app/hooks/usePerformanceMode";
 
 interface DaysSinceRevampProps {
@@ -9,39 +9,39 @@ interface DaysSinceRevampProps {
   delay?: number;
 }
 
+const subscribeToClock = () => () => {};
+const serverDays = () => 0;
+
 export function DaysSinceRevamp({
   revampDate,
   delay = 0,
 }: DaysSinceRevampProps) {
   const { shouldReduceAnimations } = usePerformanceMode();
   const [isHovered, setIsHovered] = useState(false);
-  const [days, setDays] = useState(0);
-  const [displayDays, setDisplayDays] = useState(0);
-
-  useEffect(() => {
-    const now = new Date();
-    const diffTime = now.getTime() - revampDate.getTime();
-    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-    setDays(diffDays);
-  }, [revampDate]);
+  const days = useSyncExternalStore(
+    subscribeToClock,
+    () => Math.floor((Date.now() - revampDate.getTime()) / (1000 * 60 * 60 * 24)),
+    serverDays,
+  );
+  const [animatedDays, setDisplayDays] = useState(0);
+  const displayDays = shouldReduceAnimations ? days : animatedDays;
 
   useEffect(() => {
     if (days === 0) return;
 
-    if (shouldReduceAnimations) {
-      setDisplayDays(days);
-      return;
-    }
+    if (shouldReduceAnimations) return;
 
     const duration = 1500;
     const startTime = performance.now();
     const startDelay = delay * 1000;
 
+    let rafId: number;
+
     const animateCount = (currentTime: number) => {
       const elapsed = currentTime - startTime - startDelay;
 
       if (elapsed < 0) {
-        requestAnimationFrame(animateCount);
+        rafId = requestAnimationFrame(animateCount);
         return;
       }
 
@@ -50,11 +50,12 @@ export function DaysSinceRevamp({
       setDisplayDays(Math.floor(eased * days));
 
       if (progress < 1) {
-        requestAnimationFrame(animateCount);
+        rafId = requestAnimationFrame(animateCount);
       }
     };
 
-    requestAnimationFrame(animateCount);
+    rafId = requestAnimationFrame(animateCount);
+    return () => cancelAnimationFrame(rafId);
   }, [days, delay, shouldReduceAnimations]);
 
   const cardClassName = "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border-primary bg-bg-primary p-6 transition-all duration-300 hover:border-indigo-400 hover:bg-white";

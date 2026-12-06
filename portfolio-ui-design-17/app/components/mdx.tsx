@@ -4,7 +4,7 @@
  * (headings with anchors, code blocks with sugar-high, LinkPreview, callouts, etc.).
  * useMDXComponent turns the code into a React component via Function + react/jsx-runtime.
  */
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo, useSyncExternalStore } from "react";
 import * as runtime from "react/jsx-runtime";
 import { highlight } from "sugar-high";
 import Link from "next/link";
@@ -56,49 +56,27 @@ function hashUrl(url: string): string {
 
 // Cache for manifest data
 let manifestCache: LinkPreviewManifest | null = null;
-let manifestLoading = false;
-let manifestLoaded = false;
+let manifestRequest: Promise<void> | null = null;
+const manifestListeners = new Set<() => void>();
+
+function subscribeToManifest(listener: () => void) {
+  manifestListeners.add(listener);
+  if (!manifestRequest) {
+    // One shared request serves every link; subscribers are notified together.
+    manifestRequest = fetch("/previews/manifest.json")
+      .then((response) => response.ok ? response.json() : null)
+      .then((data) => { manifestCache = data; })
+      .catch(() => { manifestCache = null; })
+      .then(() => { manifestListeners.forEach((notify) => notify()); });
+  }
+  return () => { manifestListeners.delete(listener); };
+}
+
+const getManifest = () => manifestCache;
+const getServerManifest = () => null;
 
 function useLinkPreviewManifest() {
-  const [manifest, setManifest] = useState<LinkPreviewManifest | null>(manifestCache);
-
-  useEffect(() => {
-    if (manifestLoaded) {
-      setManifest(manifestCache);
-      return;
-    }
-
-    if (manifestLoading) {
-      // Wait for existing load to complete
-      const checkLoaded = setInterval(() => {
-        if (manifestLoaded) {
-          setManifest(manifestCache);
-          clearInterval(checkLoaded);
-        }
-      }, 50);
-      return () => clearInterval(checkLoaded);
-    }
-
-    manifestLoading = true;
-
-    fetch("/previews/manifest.json")
-      .then((res) => {
-        if (res.ok) return res.json();
-        return null;
-      })
-      .then((data) => {
-        manifestCache = data;
-        manifestLoaded = true;
-        manifestLoading = false;
-        setManifest(data);
-      })
-      .catch(() => {
-        manifestLoaded = true;
-        manifestLoading = false;
-      });
-  }, []);
-
-  return manifest;
+  return useSyncExternalStore(subscribeToManifest, getManifest, getServerManifest);
 }
 
 function getPreviewFromManifest(
@@ -561,14 +539,11 @@ const sharedComponents = {
 
 /** Compiles Velite MDX code string into a React component using react/jsx-runtime. */
 const useMDXComponent = (code: string) => {
-  const fn = new Function(code);
-  return fn({ ...runtime }).default;
+  return useMemo(() => new Function(code)({ ...runtime }).default, [code]);
 };
 
 /** Renders post.code (or changelog code) with sharedComponents + optional page-specific overrides. */
 export const MDXContent = ({ code, components, ...props }: MDXProps) => {
   const Component = useMDXComponent(code);
-  return (
-    <Component components={{ ...sharedComponents, ...components }} {...props} />
-  );
+  return React.createElement(Component, { components: { ...sharedComponents, ...components }, ...props });
 };

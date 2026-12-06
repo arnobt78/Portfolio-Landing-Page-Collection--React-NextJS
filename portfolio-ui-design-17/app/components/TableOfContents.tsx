@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback, useLayoutEffect } from "react";
+import { useEffect, useRef, useState, useCallback, useLayoutEffect, useSyncExternalStore } from "react";
 import { useActiveSection } from "@/app/hooks/useActiveSection";
 import type { TocHeading } from "@/app/lib/toc-utils";
 
@@ -11,6 +11,8 @@ interface TableOfContentsProps {
 // X positions for SVG path (aligned with dot positions: -3 for H2, 11 for H3)
 const X_H2 = 0;
 const X_H3 = 14;
+const subscribeToSupport = () => () => {};
+const serverDoesNotSupportAnchors = () => false;
 
 /**
  * Generate SVG path that traces the TOC structure with indents for H3s
@@ -75,15 +77,14 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
   const contentRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
   const [isMoving, setIsMoving] = useState(false);
-  const [supportsAnchors, setSupportsAnchors] = useState(false);
+  const supportsAnchors = useSyncExternalStore(
+    subscribeToSupport,
+    supportsAnchorPositioning,
+    serverDoesNotSupportAnchors,
+  );
   const [topPosition, setTopPosition] = useState(140);
   const [pathData, setPathData] = useState("");
   const fixedTop = 140; // The fixed top position when scrolled
-
-  // Check for anchor positioning support on mount
-  useEffect(() => {
-    setSupportsAnchors(supportsAnchorPositioning());
-  }, []);
 
   // Track scroll position to calculate dynamic top value
   useEffect(() => {
@@ -191,8 +192,12 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
   useEffect(() => {
     if (!activeId) return;
 
-    setIsMoving(true);
-    const timer = setTimeout(() => setIsMoving(false), 600);
+    // Start the animation and its timer together when the browser paints.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const frame = requestAnimationFrame(() => {
+      setIsMoving(true);
+      timer = setTimeout(() => setIsMoving(false), 600);
+    });
 
     // Update CSS anchor-name for anchor positioning browsers
     if (supportsAnchors && navRef.current) {
@@ -214,7 +219,10 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
     // Always update position via JS (CSS anchor positioning doesn't handle horizontal shift for H3s)
     updateIndicatorPosition();
 
-    return () => clearTimeout(timer);
+    return () => {
+      cancelAnimationFrame(frame);
+      if (timer !== undefined) clearTimeout(timer);
+    };
   }, [activeId, supportsAnchors, updateIndicatorPosition]);
 
   // Handle smooth scroll on link click

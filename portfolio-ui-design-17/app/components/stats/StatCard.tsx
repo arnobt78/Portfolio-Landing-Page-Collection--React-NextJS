@@ -26,16 +26,14 @@ export function StatCard({
   const { shouldReduceAnimations } = usePerformanceMode();
   const [isHovered, setIsHovered] = useState(false);
   const numericValue = typeof value === "number" ? value : null;
-  const [displayValue, setDisplayValue] = useState(animate ? 0 : numericValue);
+  const [animatedValue, setDisplayValue] = useState(animate ? 0 : numericValue);
+  const displayValue = shouldReduceAnimations || !animate ? numericValue : animatedValue;
 
   useEffect(() => {
     if (!animate || numericValue === null) return;
 
     // Skip expensive counting animation for users with reduced motion preference
-    if (shouldReduceAnimations) {
-      setDisplayValue(numericValue);
-      return;
-    }
+    if (shouldReduceAnimations) return;
 
     const duration = 1500;
     const startTime = performance.now();

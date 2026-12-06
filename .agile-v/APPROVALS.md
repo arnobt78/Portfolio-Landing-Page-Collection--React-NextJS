@@ -49,3 +49,7 @@ The user approved the listed Git metadata cleanup and execution of the complete 
 - 2026-12-03: User approved the project 21 modernization plan (C1-P21-20261203), covering REQ-0001 and REQ-0005–0009. Publication and deployment are separate.
 
 - 2026-12-03: User authorized project 21 independent verification, security review and publication through the existing preview-branch PR and squash merge into main, including AGENTS.md, CLAUDE.md and docs/AGILE_V_PROTOCOL.md. Deployment and release acceptance remain separate.
+
+- 2026-12-04: User approved collection-wide dependency remediation, Studio migration, safe demo form behavior, verification, cleanup and one combined preview-branch PR with squash merge (C1-COLLECTION-20261204). Live deployments and provider changes remain outside scope.
+
+- 2026-12-06: User requested removal of the remaining Project 01 CLI advisory and Studio schema-warning causes. Project 01 uses the user’s Git-based Vercel deployment workflow; the optional local CLI deploy command is removed. The Studio retains embedded `workExperience` data but no longer exposes standalone `workExperience` editing; stored data is not deleted. The previously authorized combined PR and squash merge remain in scope; live deployment remains separate.

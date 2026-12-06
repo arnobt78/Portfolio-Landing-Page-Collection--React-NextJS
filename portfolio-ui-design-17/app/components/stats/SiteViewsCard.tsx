@@ -215,14 +215,12 @@ function TrendArrow({ isHovered, shouldReduceAnimations }: { isHovered: boolean;
 export function SiteViewsCard({ value, delay = 0 }: SiteViewsCardProps) {
   const { shouldReduceAnimations } = usePerformanceMode();
   const [isHovered, setIsHovered] = useState(false);
-  const [displayValue, setDisplayValue] = useState(0);
+  const [animatedValue, setDisplayValue] = useState(0);
+  const displayValue = shouldReduceAnimations ? value : animatedValue;
 
   useEffect(() => {
     // Skip expensive counting animation for users with reduced motion preference
-    if (shouldReduceAnimations) {
-      setDisplayValue(value);
-      return;
-    }
+    if (shouldReduceAnimations) return;
 
     const duration = 1500;
     const startTime = performance.now();

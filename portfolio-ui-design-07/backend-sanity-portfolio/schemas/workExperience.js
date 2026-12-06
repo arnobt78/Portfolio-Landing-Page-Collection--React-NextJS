@@ -1,8 +1,8 @@
-// Nested type for experiences.works: job name, company, short description. Referenced in experiences schema.
+// Embedded entries keep their existing workExperience type and field names.
 export default {
     name:'workExperience',
     title:'Work Experience',
-    type:'document',
+    type:'object',
     fields:[
            {name:'name',
                title:'name',

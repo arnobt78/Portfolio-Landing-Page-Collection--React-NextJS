@@ -26,20 +26,19 @@ export function MostViewedArticleCard({
   const [displayCount, setDisplayCount] = useState(0);
 
   useEffect(() => {
-    if (shouldReduceAnimations) {
-      setDisplayCount(viewCount);
-      return;
-    }
+    if (shouldReduceAnimations) return;
 
     const duration = 1500;
     const startTime = performance.now();
     const startDelay = delay * 1000;
 
+    let rafId: number;
+
     const animateCount = (currentTime: number) => {
       const elapsed = currentTime - startTime - startDelay;
 
       if (elapsed < 0) {
-        requestAnimationFrame(animateCount);
+        rafId = requestAnimationFrame(animateCount);
         return;
       }
 
@@ -48,11 +47,12 @@ export function MostViewedArticleCard({
       setDisplayCount(Math.floor(eased * viewCount));
 
       if (progress < 1) {
-        requestAnimationFrame(animateCount);
+        rafId = requestAnimationFrame(animateCount);
       }
     };
 
-    requestAnimationFrame(animateCount);
+    rafId = requestAnimationFrame(animateCount);
+    return () => cancelAnimationFrame(rafId);
   }, [viewCount, delay, shouldReduceAnimations]);
 
   // Use actual value immediately if animations are reduced to prevent flash from 0

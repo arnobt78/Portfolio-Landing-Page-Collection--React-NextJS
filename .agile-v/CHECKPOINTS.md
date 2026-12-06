@@ -27,5 +27,8 @@
 | Project 19 modernization plan | APPROVED | C1-P19-20261201 | See APPROVALS.md for the approval record. |
 | Project 20 modernization plan | APPROVED | C1-P20-20261203 | See APPROVALS.md for the approval record. |
 | Project 21 modernization plan | APPROVED | C1-P21-20261203 | See APPROVALS.md for the approval record. |
+| Collection remediation plan | APPROVED | C1-COLLECTION-20261204 | See APPROVALS.md for the approval record. |
 
 This checkpoint approves the specified metadata cleanup and the project 04 and 01 implementation plan, including dependency installation. Deployment and release acceptance have not been approved.
+
+| Collection final local evaluation | APPROVED | C1-COLLECTION-20261206 | User requested removal of the remaining causes and previously authorized combined PR and squash merge; see APPROVALS.md. |

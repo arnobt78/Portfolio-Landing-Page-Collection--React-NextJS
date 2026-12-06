@@ -1,11 +1,10 @@
 "use client";
 
-import { Ref, forwardRef, useState, useEffect } from "react";
+import { Ref, forwardRef } from "react";
 import Image, { ImageProps } from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 
 import { cn } from "../lib/utils";
-import { getRandomNumberInRange } from "@/app/lib/getRandomNumberInRange";
 
 const MotionImage = motion.create(
   forwardRef(function MotionImage(
@@ -34,15 +33,11 @@ export const Photo = ({
   width: number;
   height: number;
 }) => {
-  const [rotation, setRotation] = useState<number>(0);
+  // Keep each photo's tilt stable across server rendering and hydration.
+  const rotation = (1 + Array.from(src).reduce((sum, char) => sum + char.charCodeAt(0), 0) % 4)
+    * (direction === "left" ? -1 : 1);
   const x = useMotionValue(200);
   const y = useMotionValue(200);
-
-  useEffect(() => {
-    const randomRotation =
-      getRandomNumberInRange(1, 4) * (direction === "left" ? -1 : 1);
-    setRotation(randomRotation);
-  }, [direction]);
 
   function handleMouse(event) {
     const rect = event.currentTarget.getBoundingClientRect();

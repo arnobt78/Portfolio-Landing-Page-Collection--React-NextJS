@@ -42,3 +42,21 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         env:
           NEXT_TELEMETRY_DISABLED: '1'
+
+  sanity-studio:
+    name: Project 07 Sanity Studio
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: portfolio-ui-design-07/backend-sanity-portfolio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: npm
+          cache-dependency-path: portfolio-ui-design-07/backend-sanity-portfolio/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run schema:validate
+      - run: npm run build

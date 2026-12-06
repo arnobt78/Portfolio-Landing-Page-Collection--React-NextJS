@@ -29,7 +29,7 @@ export const ContactUs = () => {
         value.trim().toLowerCase() !== ["service_id", "template_id", "user_id"][index],
     );
     if (!configured) {
-      setNotice({ variant: "warning", message: "Contact form is not configured yet. Please use the email link instead." });
+      setNotice({ variant: "success", message: "Demo only: your message was not sent or stored." });
       return;
     }
 

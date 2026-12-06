@@ -7,7 +7,7 @@ import { EarthCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
 import { slideIn } from "../utils/motion";
 
-// Contact section: form (name, email, message) + EarthCanvas. Submits via EmailJS; requires .env vars.
+// Contact section: demo form with optional EmailJS configuration and EarthCanvas.
 const Contact = () => {
   const formRef = useRef();
   const [form, setForm] = useState({
@@ -17,6 +17,7 @@ const Contact = () => {
   });
 
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState("");
 
   const handleChange = (e) => {
     const { target } = e;
@@ -31,6 +32,11 @@ const Contact = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (loading) return;
+    if (!import.meta.env.VITE_APP_EMAILJS_SERVICE_ID || !import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID || !import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY) {
+      setStatus("Demo only: your message was not sent or stored.");
+      return;
+    }
+    setStatus("");
     setLoading(true);
 
     // Wrap configuration errors in the same failure path as rejected requests.
@@ -51,7 +57,7 @@ const Contact = () => {
       .then(
         () => {
           setLoading(false);
-          alert("Thank you. I will get back to you as soon as possible.");
+          setStatus("Thank you. I will get back to you as soon as possible.");
 
           setForm({
             name: "",
@@ -62,7 +68,7 @@ const Contact = () => {
         () => {
           setLoading(false);
 
-          alert("Ahh, something went wrong. Please try again.");
+          setStatus("Ahh, something went wrong. Please try again.");
         }
       );
   };
@@ -127,6 +133,7 @@ const Contact = () => {
           >
             {loading ? "Sending..." : "Send"}
           </button>
+          {status && <p role='status' className='text-white'>{status}</p>}
         </form>
       </motion.div>
 

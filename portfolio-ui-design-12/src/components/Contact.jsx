@@ -87,7 +87,7 @@ const Contact = () => {
     const template = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
     const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
     if (!service || !template || !publicKey) {
-      setStatus("unconfigured");
+      setStatus("demo");
       return;
     }
     sending.current = true;
@@ -122,7 +122,7 @@ const Contact = () => {
             <div role="status" aria-live="polite">
               {status === "success" && "Your message has been sent. We'll get back to you soon :)"}
               {status === "error" && "Your message could not be sent. Please try again."}
-              {status === "unconfigured" && "The contact form is not configured yet."}
+              {status === "demo" && "Demo only: your message was not sent or stored."}
             </div>
           </Form>
         </Left>

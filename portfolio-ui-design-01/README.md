@@ -63,15 +63,15 @@ This repository is a **frontend-only** portfolio template. It has no custom back
 
 ## Technology Stack
 
-- **Framework:** Next.js 14 (App Router)
-- **UI:** React 18, TypeScript 5.x
+- **Framework:** Next.js 16 (App Router)
+- **UI:** React 19, TypeScript 5.x
 - **Styling:** Tailwind CSS 3.x, custom theme (e.g. `black-100`, `purple`, `white-100`)
-- **Animation:** Framer Motion 11
+- **Animation:** Framer Motion 14
 - **3D / Globe:** Three.js, three-globe, @react-three/fiber, @react-three/drei
 - **Effects:** Custom GLSL shader (CanvasRevealEffect), Lottie (react-lottie), SVG spotlights
 - **Utilities:** clsx, tailwind-merge (`lib/utils.ts` – `cn()`), next-themes
 - **Icons:** react-icons, lucide-react, @tabler/icons-react
-- **Deployment:** Vercel (optional; `npm run deploy`)
+- **Deployment:** Vercel Git integration (optional)
 
 ---
 
@@ -206,7 +206,8 @@ The project can run with **no environment variables**. All content is static. Th
 | **build**  | `npm run build`  | Production build.                              |
 | **start**  | `npm run start`  | Run production server (after `build`).         |
 | **lint**   | `npm run lint`   | Run ESLint.                                    |
-| **deploy** | `npm run deploy` | Deploy to Vercel production (`vercel --prod`). |
+
+To deploy, connect the collection repository to a separate Vercel project and set its Root Directory to `portfolio-ui-design-01`. Vercel then builds this app from the connected Git branch. No local Vercel CLI is required; see the [Vercel monorepo guide](https://vercel.com/docs/monorepos).
 
 ---
 

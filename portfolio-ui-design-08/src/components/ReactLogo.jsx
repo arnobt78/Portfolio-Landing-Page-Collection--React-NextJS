@@ -10,7 +10,7 @@ import { Float, useGLTF } from '@react-three/drei';
 
 /** 3D React logo (GLTF); Float adds gentle floating; position/scale passed via props from Hero. */
 const ReactLogo = (props) => {
-  const { nodes, materials } = useGLTF('models/react.glb');
+  const { nodes, materials } = useGLTF('models/react.glb', '/draco/');
 
   return (
     <Float floatIntensity={1}>
@@ -27,6 +27,6 @@ const ReactLogo = (props) => {
   );
 };
 
-useGLTF.preload('models/react.glb');
+useGLTF.preload('models/react.glb', '/draco/');
 
 export default ReactLogo;

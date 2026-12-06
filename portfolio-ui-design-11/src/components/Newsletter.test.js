@@ -19,6 +19,9 @@ test("keeps newsletter email on failure and clears only after success", () => {
 
 test("does not submit without newsletter configuration", () => {
   render(<Newsletter configured={false} />);
-  expect(screen.getByText(/not configured/i)).toBeInTheDocument();
-  expect(screen.getByRole("button", { name: /submit/i })).toBeDisabled();
+  const input = screen.getByRole("textbox", { name: /newsletter email/i });
+  fireEvent.change(input, { target: { value: "visitor@example.com" } });
+  fireEvent.submit(input.closest("form"));
+  expect(screen.getByRole("status")).toHaveTextContent(/demo only.*not submitted or stored/i);
+  expect(input).toHaveValue("visitor@example.com");
 });

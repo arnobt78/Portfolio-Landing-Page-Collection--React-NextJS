@@ -25,7 +25,7 @@ const Contact = () => {
     const templateId = import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID;
     const publicKey = import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY;
     if (!serviceId || !templateId || !publicKey) {
-      showAlert({ text: 'Contact form is not configured. Please use the email address above.', type: 'danger' });
+      showAlert({ text: 'Demo only: your message was not sent or stored.', type: 'success' });
       return;
     }
 

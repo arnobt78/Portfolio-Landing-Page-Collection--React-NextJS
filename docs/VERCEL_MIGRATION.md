@@ -1,10 +1,10 @@
-# Future Vercel setup
+# Vercel setup
 
-The previous GitHub repositories and Vercel projects were reported deleted. The historical remotes below are inventory only; no deployment or URL is verified. A new GitHub repository and Vercel projects must be configured separately.
+The collection is in one GitHub repository. The previous individual repositories and Vercel projects were reported deleted; the historical remotes below are inventory only. No new deployment or URL has been verified.
 
-For each application, connect the future monorepo to its own Vercel project and set the root directory below. Review the project README, lockfile, Node version, framework preset, build command (`npm run build`), output settings, and applicable environment variables. Preserve existing `vercel.json` settings. Preview and verify each deployment independently before assigning a production domain. Never copy secret values into source control.
+For each application, connect the collection repository to a separate Vercel project and set its Root Directory to the exact folder name in the table, for example `portfolio-ui-design-01`, without `root/` or `*`. Review the project README, lockfile, Node version, framework preset, build command (`npm run build`), output settings, and applicable environment variables. Preserve existing `vercel.json` settings. Preview and verify each deployment independently before assigning a production domain. Never copy secret values into source control.
 
-Environment names below come from checked-in example/template files only and may not be exhaustive. Determine required values from each project’s documentation and integrations.
+These are frontend demos; optional provider integrations require separate configuration. Environment names below come from checked-in example/template files only and may not be exhaustive. Determine values for any optional integration from each project’s documentation.
 
 | Project / root directory | Historical GitHub repository | Framework | Environment names in templates |
 | --- | --- | --- | --- |
@@ -30,8 +30,8 @@ Environment names below come from checked-in example/template files only and may
 | `portfolio-ui-design-20` | `https://github.com/arnobt78/portfolio-ui-20.git` | Next.js | None found in templates |
 | `portfolio-ui-design-21` | `https://github.com/arnobt78/portfolio-ui-21.git` | Next.js | None found in templates |
 
-Project 11 includes an Express contact server: a static Vite deployment alone does not establish that API. Project 17 has optional server-side integrations and generated content; verify their configuration independently.
+Project 07's optional Sanity Studio is a separate application; its frontend uses demo data and does not require Studio to deploy. Project 11 includes an Express contact server: a static Vite deployment alone does not establish that API. Its default contact and newsletter forms report demo mode; real delivery requires separately configured services. Project 17 has optional server-side integrations and generated content; verify their configuration independently.
 
-Project 14 includes a restored GLB and a nested Git LFS attribute. Git LFS is configured for the collection; ensure the LFS object is uploaded and available to GitHub Actions and the deployment provider. The workflow requests LFS checkout. Do not delete the restored local asset until its published copy is verified.
+Project 14 includes a restored GLB and a nested Git LFS attribute. Git LFS is configured for the collection; enable Git LFS support in the Project 14 Vercel settings and ensure the LFS object is uploaded and available to GitHub Actions and Vercel. The workflow requests LFS checkout. Do not delete the restored local asset until its published copy is verified.
 
 Do not assume an existing domain, environment configuration, or working deployment survives the deleted projects.

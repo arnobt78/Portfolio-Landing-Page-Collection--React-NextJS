@@ -13,7 +13,7 @@ import { useGSAP } from '@gsap/react';
  */
 const DemoComputer = (props) => {
   const group = useRef();
-  const { nodes, materials } = useGLTF('/models/computer.glb');
+  const { nodes, materials } = useGLTF('/models/computer.glb', '/draco/');
   // Don't bind GLTF animations—they reference "Armature" which isn't in the scene and we don't use them
   useAnimations([], group);
 
@@ -1016,6 +1016,6 @@ const DemoComputer = (props) => {
   );
 };
 
-useGLTF.preload('/models/computer.glb');
+useGLTF.preload('/models/computer.glb', '/draco/');
 
 export default DemoComputer;

@@ -6,7 +6,7 @@ import { useGLTF } from "@react-three/drei";
 
 export function Computer(props) {
   const { nodes, materials } = useGLTF(
-    "/models/computer-optimized-transformed.glb"
+    "/models/computer-optimized-transformed.glb", "/draco/"
   );
 
   return (
@@ -29,6 +29,6 @@ export function Computer(props) {
   );
 }
 
-useGLTF.preload("/models/computer-optimized-transformed.glb");
+useGLTF.preload("/models/computer-optimized-transformed.glb", "/draco/");
 
 export default Computer;

@@ -9,7 +9,7 @@ import { v4 as uuidv4 } from "uuid";
 import { type CurrentlyPlaying, getCurrentlyPlaying as getSpotifyCurrentlyPlaying } from "./spotify";
 import { isKnownArticleSlug, isReactionType, normalizeNewsletterEmail, readReactionCookie, VALID_REACTIONS, type ReactionType } from "../lib/action-validation";
 
-type CreateContactResponse = { success: boolean; error?: string };
+type CreateContactResponse = { success: boolean; error?: string; demo?: boolean };
 
 // Restrict public actions to real posts before using a slug in cookies, queries or paths.
 function validSlug(slug: unknown): slug is string {
@@ -126,7 +126,7 @@ export async function createContact(email: string, honeypot?: string): Promise<C
   if (!normalizedEmail) {
     return { success: false, error: "Please enter a valid email address." };
   }
-  if (!process.env.LOOPS_API_KEY) return { success: false, error: "Newsletter signup is not configured." };
+  if (!process.env.LOOPS_API_KEY) return { success: true, demo: true };
   try {
     const response = await fetch("https://app.loops.so/api/v1/contacts/create", {
       method: "POST",

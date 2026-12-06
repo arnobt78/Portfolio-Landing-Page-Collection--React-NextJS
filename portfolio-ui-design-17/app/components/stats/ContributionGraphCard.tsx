@@ -44,7 +44,8 @@ export function ContributionGraphCard({
 }: ContributionGraphCardProps) {
   const { shouldReduceAnimations } = usePerformanceMode();
   const [isHovered, setIsHovered] = useState(false);
-  const [displayCount, setDisplayCount] = useState(0);
+  const [animatedCount, setDisplayCount] = useState(0);
+  const displayCount = shouldReduceAnimations ? contributions.totalContributions : animatedCount;
   const [tooltip, setTooltip] = useState<{
     day: ContributionDay;
     x: number;
@@ -53,10 +54,7 @@ export function ContributionGraphCard({
 
   useEffect(() => {
     // Skip expensive counting animation for users with reduced motion preference
-    if (shouldReduceAnimations) {
-      setDisplayCount(contributions.totalContributions);
-      return;
-    }
+    if (shouldReduceAnimations) return;
 
     const duration = 1500;
     const startTime = performance.now();

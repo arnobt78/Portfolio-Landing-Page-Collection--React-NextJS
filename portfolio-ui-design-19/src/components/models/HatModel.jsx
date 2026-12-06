@@ -9,7 +9,7 @@ import { useFrame } from "@react-three/fiber";
 // About page 3D hat: continuous Y rotation for a simple spin effect
 const HatModel = React.memo(function HatModel(props) {
   // Use React.memo for performance optimization
-  const { nodes, materials } = useGLTF("/models/hat-transformed.glb");
+  const { nodes, materials } = useGLTF("/models/hat-transformed.glb", "/draco/");
 
   const modelRef = useRef();
 
@@ -38,4 +38,4 @@ const HatModel = React.memo(function HatModel(props) {
 });
 
 export default HatModel;
-useGLTF.preload("/models/hat-transformed.glb");
+useGLTF.preload("/models/hat-transformed.glb", "/draco/");

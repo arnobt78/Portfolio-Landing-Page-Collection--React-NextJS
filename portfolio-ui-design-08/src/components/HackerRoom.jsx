@@ -8,7 +8,7 @@ import { useGLTF, useTexture } from '@react-three/drei';
 
 /** 3D desk scene (GLTF): monitors, table, server, etc. Custom textures for screen/monitor. Accepts position, scale, rotation via props. */
 export function HackerRoom(props) {
-  const { nodes, materials } = useGLTF('/models/hacker-room.glb');
+  const { nodes, materials } = useGLTF('/models/hacker-room.glb', '/draco/');
 
   const monitortxt = useTexture('textures/desk/monitor.png');
   const screenTxt = useTexture('textures/desk/screen.png');
@@ -39,4 +39,4 @@ export function HackerRoom(props) {
   );
 }
 
-useGLTF.preload('/models/hacker-room.glb');
+useGLTF.preload('/models/hacker-room.glb', '/draco/');

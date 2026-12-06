@@ -8,6 +8,7 @@
 **/.cache/
 **/.turbo/
 **/.vite/
+**/.sanity/
 **/*.tsbuildinfo
 
 # Local secrets and deployment state; retain documented templates
