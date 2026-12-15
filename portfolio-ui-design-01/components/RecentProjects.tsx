@@ -47,7 +47,7 @@ const RecentProjects = () => (
                 </span>
               ))}
             </div>
-            <a href={portfolioUrl} target="_blank" rel="noopener noreferrer" aria-label={`Check ${item.title} on Arnob Mahmud's portfolio (opens in a new tab)`} className="inline-flex items-center gap-2 text-sm font-medium text-purple underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple md:text-base">
+            <a href={portfolioUrl} target="_blank" rel="noopener noreferrer" aria-label={`Check Live Site: ${item.title} on Arnob Mahmud's portfolio (opens in a new tab)`} className="inline-flex items-center gap-2 text-sm font-medium text-purple underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple md:text-base">
               Check Live Site <FaLocationArrow aria-hidden="true" />
             </a>
           </div>
