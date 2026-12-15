@@ -1,3 +1,4 @@
+import { ScrollReveal } from "./ui/ScrollReveal";
 import React from "react";
 import Image from "next/image";
 
@@ -10,9 +11,11 @@ import { Button } from "./ui/MovingBorders";
 const Experience = () => {
   return (
     <div className="py-20 w-full">
-      <h1 className="heading">
+      <ScrollReveal>
+        <h1 className="heading">
         My <span className="text-purple">work experience</span>
       </h1>
+      </ScrollReveal>
 
       <div className="w-full mt-12 grid lg:grid-cols-4 grid-cols-1 gap-10">
         {workExperience.map((card, index) => (

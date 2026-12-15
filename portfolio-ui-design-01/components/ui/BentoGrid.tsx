@@ -87,133 +87,64 @@ export const BentoGridItem = ({
   return (
     <div
       className={cn(
-        // remove p-4 rounded-3xl dark:bg-black dark:border-white/[0.2] bg-white  border border-transparent, add border border-white/[0.1] overflow-hidden relative
-        "row-span-1 relative overflow-hidden rounded-3xl border border-white/[0.1] group/bento hover:shadow-xl transition duration-200 shadow-input dark:shadow-none justify-between flex flex-col space-y-4",
+        "group/bento relative flex min-h-48 flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#04071d] transition-shadow duration-200 hover:shadow-xl",
+        id === 1 && "min-h-80",
+        id === 2 && "min-h-72",
         className,
       )}
-      style={{
-        //   add these two
-        //   you can generate the color from here https://cssgradient.io/
-        background: "rgb(4,7,29)",
-        backgroundColor:
-          "linear-gradient(90deg, rgba(4,7,29,1) 0%, rgba(12,14,35,1) 100%)",
-      }}
     >
-      {/* add img divs */}
-      <div className={`${id === 6 && "flex justify-center"} h-full`}>
-        <div className="w-full h-full absolute">
-          {img && (
-            <Image
-              src={img}
-              alt={img}
-              fill
-              className={cn(imgClassName, "object-cover object-center ")}
-            />
-          )}
+      {img && (
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <Image
+            src={img}
+            alt=""
+            fill
+            sizes="(max-width: 768px) 90vw, 700px"
+            className={cn(
+              "object-contain",
+              id === 1 ? "object-center" : id === 5 ? "object-right-bottom opacity-50" : "object-cover opacity-50",
+              id !== 1 && id !== 5 && imgClassName,
+            )}
+          />
+          {(id === 1 || id === 5) && <div className="absolute inset-0 bg-gradient-to-t from-[#04071d] via-[#04071d]/40 to-transparent" />}
         </div>
-        <div
-          className={`absolute right-0 -bottom-5 ${
-            id === 5 && "w-full opacity-80"
-          } `}
-        >
-          {spareImg && (
-            <Image
-              src={spareImg}
-              alt={spareImg}
-              fill
-              className="object-cover object-center w-full h-full"
-            />
-          )}
+      )}
+      {spareImg && (
+        <div className="pointer-events-none absolute bottom-0 right-0 h-24 w-32 opacity-50" aria-hidden="true">
+          <Image src={spareImg} alt="" fill sizes="128px" className="object-contain object-right-bottom" />
         </div>
-        {id === 6 && (
-          // add background animation , remove the p tag
-          <BackgroundGradientAnimation>
-            <div className="absolute z-50 inset-0 flex items-center justify-center text-white font-bold px-4 pointer-events-none text-3xl text-center md:text-4xl lg:text-7xl"></div>
-          </BackgroundGradientAnimation>
+      )}
+      {id === 6 && <BackgroundGradientAnimation />}
+
+      <div className={cn("relative z-10 flex h-full flex-1 flex-col p-5 lg:p-8", titleClassName, id === 6 && "max-w-none items-center text-center")}>
+        <div className="text-sm font-light text-[#C1C2D3] lg:text-base">{description}</div>
+        <div className="max-w-96 text-lg font-bold lg:text-3xl">{title}</div>
+        {id === 2 && <GridGlobe />}
+        {id === 3 && (
+          <div className="mt-4 grid w-full grid-cols-2 gap-2 sm:max-w-sm" aria-label="Technology stack">
+            {[...leftLists, ...rightLists].map((item) => (
+              <span key={item} className="rounded-lg bg-[#10132E] px-3 py-2 text-center text-xs sm:text-sm lg:text-base">
+                {item}
+              </span>
+            ))}
+          </div>
         )}
-
-        <div
-          className={cn(
-            titleClassName,
-            "group-hover/bento:translate-x-2 transition duration-200 relative md:h-full min-h-40 flex flex-col px-5 p-5 lg:p-10",
-          )}
-        >
-          {/* change the order of the title and des, font-extralight, remove text-xs text-neutral-600 dark:text-neutral-300 , change the text-color */}
-          <div className="font-sans font-extralight md:max-w-32 md:text-xs lg:text-base text-sm text-[#C1C2D3] z-10">
-            {description}
-          </div>
-          {/* add text-3xl max-w-96 , remove text-neutral-600 dark:text-neutral-300*/}
-          {/* remove mb-2 mt-2 */}
-          <div
-            className={`font-sans text-lg lg:text-3xl max-w-96 font-bold z-10`}
-          >
-            {title}
-          </div>
-
-          {/* for the github 3d globe */}
-          {id === 2 && <GridGlobe />}
-
-          {/* Tech stack list div */}
-          {id === 3 && (
-            <div className="flex gap-1 lg:gap-5 w-fit absolute -right-3 lg:-right-2">
-              {/* tech stack lists */}
-              <div className="flex flex-col gap-3 md:gap-3 lg:gap-8">
-                {leftLists.map((item, i) => (
-                  <span
-                    key={i}
-                    className="lg:py-4 lg:px-3 py-2 px-3 text-xs lg:text-base opacity-50 
-                    lg:opacity-100 rounded-lg text-center bg-[#10132E]"
-                  >
-                    {item}
-                  </span>
-                ))}
-                <span className="lg:py-4 lg:px-3 py-4 px-3  rounded-lg text-center bg-[#10132E]"></span>
-              </div>
-              <div className="flex flex-col gap-3 md:gap-3 lg:gap-8">
-                <span className="lg:py-4 lg:px-3 py-4 px-3  rounded-lg text-center bg-[#10132E]"></span>
-                {rightLists.map((item, i) => (
-                  <span
-                    key={i}
-                    className="lg:py-4 lg:px-3 py-2 px-3 text-xs lg:text-base opacity-50 
-                    lg:opacity-100 rounded-lg text-center bg-[#10132E]"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
+        {id === 6 && (
+          <div className="relative mt-2 w-full max-w-60 self-center">
+            {/* Keep the celebration within the card and behind the usable copy button. */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0" aria-hidden="true">
+              <Lottie options={defaultOptions} isStopped={!copied} height={160} width="100%" />
             </div>
-          )}
-          {id === 6 && (
-            <div className="mt-5 relative">
-              {/* button border magic from tailwind css buttons  */}
-              {/* add rounded-md h-8 md:h-8, remove rounded-full */}
-              {/* remove focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50 */}
-              {/* add handleCopy() for the copy the text */}
-              <div
-                className={`absolute -bottom-5 right-0 ${
-                  copied ? "block" : "block"
-                }`}
-              >
-                {/* <img src="/confetti.gif" alt="confetti" /> */}
-                {/* Explicit playback keeps confetti in sync with the copied state. */}
-                <Lottie options={defaultOptions} isStopped={!copied} height={200} width={400} />
-              </div>
-
-              <MagicButton
-                title={copied ? "Email is Copied!" : "Copy my email address"}
-                icon={<IoCopyOutline />}
-                position="left"
-                handleClick={handleCopy}
-                otherClasses="!bg-[#161A31]"
-              />
-              {copyError && (
-                <p role="alert" className="mt-2 text-sm text-white">
-                  Unable to copy the email. Please try again.
-                </p>
-              )}
-            </div>
-          )}
-        </div>
+            <MagicButton
+              title={copied ? "Email is Copied!" : "Copy my email address"}
+              icon={<IoCopyOutline />}
+              position="left"
+              handleClick={handleCopy}
+              otherClasses="!bg-[#161A31] !px-3"
+            />
+            {copyError && <p role="alert" className="mt-2 text-sm text-white">Unable to copy the email. Please try again.</p>}
+          </div>
+        )}
       </div>
     </div>
   );

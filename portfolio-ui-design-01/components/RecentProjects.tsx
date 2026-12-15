@@ -4,92 +4,57 @@ import { FaLocationArrow } from "react-icons/fa6";
 import Image from "next/image";
 
 import { projects } from "@/data";
-import { PinContainer } from "./ui/Pin";
+import { ScrollReveal } from "./ui/ScrollReveal";
 
-/**
- * Projects section: each project in a 3D tilt card (PinContainer) with cover image, title, description, tech icons, and "Check Live Site" link.
- */
-const RecentProjects = () => {
-  return (
-    <div id="projects" className="py-20">
-      <h1 className="heading">
-        A small selection of{" "}
-        <span className="text-purple">recent projects</span>
-      </h1>
-      <div className="flex flex-wrap items-center justify-center p-4 gap-16 mt-10">
-        {projects.map((item) => (
-          <div
-            className="lg:min-h-[32.5rem] h-[25rem] flex items-center justify-center sm:w-96 w-[80vw]"
-            key={item.id}
-          >
-            <PinContainer
-              title="/ui.aceternity.com"
-              href="https://twitter.com/mannupaaji"
-            >
-              <div className="relative flex items-center justify-center sm:w-96 w-[80vw] overflow-hidden h-[20vh] lg:h-[30vh] mb-10">
-                <div
-                  className="relative w-full h-full overflow-hidden lg:rounded-3xl"
-                  style={{ backgroundColor: "#13162D" }}
-                >
-                  <Image src="/bg.png" alt="bgimg" fill />
-                </div>
-                <Image
-                  src={item.img}
-                  alt="cover"
-                  width={384}
-                  height={200}
-                  className="z-10 absolute bottom-0"
-                />
-              </div>
-
-              <h1 className="font-bold lg:text-2xl md:text-xl text-base line-clamp-1">
-                {item.title}
-              </h1>
-
-              <p
-                className="lg:text-xl lg:font-normal font-light text-sm line-clamp-2"
-                style={{
-                  color: "#BEC1DD",
-                  margin: "1vh 0",
-                }}
-              >
-                {item.des}
-              </p>
-
-              <div className="flex items-center justify-between mt-7 mb-3">
-                <div className="flex items-center">
-                  {item.iconLists.map((icon, index) => (
-                    <div
-                      key={index}
-                      className="border border-white/[.2] rounded-full bg-black lg:w-10 lg:h-10 w-8 h-8 flex justify-center items-center"
-                      style={{
-                        transform: `translateX(-${5 * index + 2}px)`,
-                      }}
-                    >
-                      <Image
-                        src={icon}
-                        alt="icon5"
-                        width={20}
-                        height={20}
-                        className="p-2"
-                      />
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flex justify-center items-center">
-                  <p className="flex lg:text-xl md:text-xs text-sm text-purple">
-                    Check Live Site
-                  </p>
-                  <FaLocationArrow className="ms-3" color="#CBACF9" />
-                </div>
-              </div>
-            </PinContainer>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+const portfolioUrl = "https://www.arnobmahmud.com/";
+const technologyNames: Record<string, string> = {
+  "/re.svg": "React",
+  "/tail.svg": "Tailwind CSS",
+  "/ts.svg": "TypeScript",
+  "/three.svg": "Three.js",
+  "/fm.svg": "Framer Motion",
+  "/next.svg": "Next.js",
+  "/stream.svg": "Stream",
+  "/c.svg": "Clerk",
+  "/gsap.svg": "GSAP",
 };
+
+/** Project covers, readable technology badges, and an accessible portfolio link. */
+const RecentProjects = () => (
+  <section id="projects" className="py-20">
+    <ScrollReveal>
+      <h1 className="heading">
+        A small selection of <span className="text-purple">recent projects</span>
+      </h1>
+    </ScrollReveal>
+    <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-10">
+      {projects.map((item) => (
+        <article
+          key={item.id}
+          className="flex min-w-0 flex-col rounded-2xl border border-white/10 bg-[#04071d] p-4 transition-[transform,box-shadow,border-color] duration-300 hover:border-purple/40 hover:shadow-[0_8px_32px_rgba(203,172,249,0.12)] motion-safe:hover:[transform:perspective(1000px)_rotateX(2deg)] sm:p-5"
+        >
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#13162D]">
+            <Image src="/bg.png" alt="" fill sizes="(max-width: 640px) 90vw, 480px" className="object-cover" />
+            <Image src={item.img} alt="" fill sizes="(max-width: 640px) 90vw, 480px" className="object-contain p-3 sm:p-4" />
+          </div>
+          <h2 className="mt-5 text-lg font-bold md:text-xl lg:text-2xl">{item.title}</h2>
+          <p className="mt-2 flex-1 text-sm text-[#BEC1DD] md:text-base">{item.des}</p>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap gap-1.5" aria-label="Project technologies">
+              {item.iconLists.map((icon) => (
+                <span key={icon} className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black">
+                  <Image src={icon} alt={technologyNames[icon] ?? "Technology"} width={22} height={22} className="h-[22px] w-[22px] object-contain" />
+                </span>
+              ))}
+            </div>
+            <a href={portfolioUrl} target="_blank" rel="noopener noreferrer" aria-label={`Check ${item.title} on Arnob Mahmud's portfolio (opens in a new tab)`} className="inline-flex items-center gap-2 text-sm font-medium text-purple underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple md:text-base">
+              Check Live Site <FaLocationArrow aria-hidden="true" />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+);
 
 export default RecentProjects;
