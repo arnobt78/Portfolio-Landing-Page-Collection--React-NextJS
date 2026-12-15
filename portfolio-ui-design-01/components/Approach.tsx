@@ -1,5 +1,6 @@
 "use client";
 
+import { ScrollReveal } from "./ui/ScrollReveal";
 import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -11,9 +12,11 @@ import { CanvasRevealEffect } from "./ui/CanvasRevealEffect";
 const Approach = () => {
   return (
     <section className="w-full py-20">
-      <h1 className="heading">
+      <ScrollReveal>
+        <h1 className="heading">
         My <span className="text-purple">approach</span>
       </h1>
+      </ScrollReveal>
       {/* remove bg-white dark:bg-black */}
       <div className="my-20 flex flex-col lg:flex-row items-center justify-center w-full gap-4">
         {/* add des prop */}
