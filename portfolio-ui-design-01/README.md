@@ -1,15 +1,21 @@
 # Portfolio Landing Page 1 – Next.js, React, TypeScript, Tailwind CSS, Framer Motion, Three.js, 3D Globe, Frontend Project
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-18-blue)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.3-38B2AC)](https://tailwindcss.com/)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-11-FF69B4)](https://www.framer.com/motion/)
+[![Next.js 16.4.6](https://img.shields.io/badge/Next.js-16.4.6-black)](https://nextjs.org/)
+[![React 19.3.1](https://img.shields.io/badge/React-19.3.1-149eca)](https://react.dev/)
+[![TypeScript 5.9.3](https://img.shields.io/badge/TypeScript-5.9.3-3178c6)](https://www.typescriptlang.org/)
+[![Tailwind CSS 3.4.19](https://img.shields.io/badge/Tailwind_CSS-3.4.19-06b6d4)](https://tailwindcss.com/)
+[![Framer Motion 14.14.0](https://img.shields.io/badge/Framer_Motion-14.14.0-ff69b4)](https://motion.dev/)
 
-A modern, single-page portfolio template built with **Next.js 14**, **React 18**, and **TypeScript**. It showcases a full landing experience with a hero, bento grid, projects, testimonials, experience, approach, and contact—with smooth animations, a 3D globe, and reusable UI components. Ideal for learning Next.js App Router, Framer Motion, Three.js/React Three Fiber, and Tailwind CSS.
+A single-page developer portfolio for learning how to combine Next.js, React, TypeScript, responsive cards, WebGL, and scroll animation. The content is sample data that you can replace with your own projects and experience.
 
-**Live Demo:** [https://portfolio-ui-1.vercel.app/](https://portfolio-ui-1.vercel.app/)
+**Live Demo:** [portfolio-ui-1.vercel.app](https://portfolio-ui-1.vercel.app/)
+
+---
+
+## Screenshots
+
+These original screenshot links are preserved from the earlier project. GitHub returned 404 when they were checked, so they may not display until the attachments are restored. They were captured before later design updates; the current live page may differ.
 
 ![Screenshot 2026-03-07 at 11 13 18](https://github.com/user-attachments/assets/afee8403-1f15-4d76-b2f9-62b650c35732)
 ![Screenshot 2026-03-07 at 11 13 41](https://github.com/user-attachments/assets/7d8063d4-59ce-466a-ad29-5c093cf440a2)
@@ -18,437 +24,292 @@ A modern, single-page portfolio template built with **Next.js 14**, **React 18**
 ![Screenshot 2026-03-07 at 11 14 58](https://github.com/user-attachments/assets/b250193b-38f8-415b-aef9-dde7a3d23e69)
 ![Screenshot 2026-03-07 at 11 15 14](https://github.com/user-attachments/assets/2d681947-e476-428a-b929-17f5e0c7a792)
 
-## Table of Contents
+---
 
-- [Project Overview](#project-overview)
-- [Features & Functionalities](#features--functionalities)
-- [Technology Stack](#technology-stack)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [Environment Variables](#environment-variables)
-- [Available Scripts](#available-scripts)
-- [Routes & Pages](#routes--pages)
-- [Components Overview](#components-overview)
-- [Data & Content](#data--content)
-- [API & Backend](#api--backend)
-- [Reusing Components](#reusing-components)
+## Table of contents
+
+- [What the project does](#what-the-project-does)
+- [Technology stack](#technology-stack)
+- [Project structure](#project-structure)
+- [Run locally](#run-locally)
+- [Environment variables](#environment-variables)
+- [Scripts](#scripts)
+- [Routes, data, and backend](#routes-data-and-backend)
+- [How the page works](#how-the-page-works)
+- [Customize the portfolio](#customize-the-portfolio)
+- [Reuse components](#reuse-components)
+- [Deploy on Vercel](#deploy-on-vercel)
+- [Troubleshooting](#troubleshooting)
+- [Security](#security)
 - [Keywords](#keywords)
-- [Conclusion](#conclusion)
 - [License](#license)
 
 ---
 
-## Project Overview
+## What the project does
 
-This repository is a **frontend-only** portfolio template. It has no custom backend or API—all content is driven by static data in `data/index.ts`. The app is a single scrollable page with section IDs for in-page navigation (#about, #projects, #testimonials, #contact). It uses the **Next.js App Router** (`app/`), **client components** where interactivity is needed, and **server-rendered** layout and metadata for SEO. The UI is built from modular components (Hero, Bento Grid, Projects, Testimonials, Experience, Approach, Footer) that you can reuse or remove in your own projects.
+The page introduces a fictional developer and demonstrates common portfolio sections:
 
----
+- A hero with a headline, background effects, and a “Show my work” link to the About section.
+- A bento grid with a globe, technology badges, and an email-copy button.
+- Four sample project cards, technology icons, and links to the maintainer’s portfolio.
+- A scrolling testimonial strip, company logos, work-experience cards, and approach cards.
+- A contact section that opens the visitor’s email application.
 
-## Features & Functionalities
-
-| Feature                | Description                                                                                                                                 |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hero**               | Spotlight backgrounds, grid overlay, animated headline (word-by-word), tagline, and CTA button linking to #about.                           |
-| **Floating Nav**       | Fixed top navigation that hides on scroll-down and reappears on scroll-up or near top; links to #about, #projects, #testimonials, #contact. |
-| **Bento Grid (About)** | Responsive grid of cards: images, 3D globe (Three.js), tech stack labels, and a “Copy email” cell with Lottie confetti.                     |
-| **Recent Projects**    | Project cards with 3D tilt on hover (Pin component), cover image, title, description, tech icons, and “Check Live Site” link.               |
-| **Testimonials**       | Horizontally scrolling infinite carousel of client quotes plus a row of company logos.                                                      |
-| **Experience**         | Grid of work experience cards with animated gradient borders (MovingBorders).                                                               |
-| **Approach**           | Three phase cards; on hover, a canvas dot-matrix effect (WebGL shader) reveals and shows phase title + description.                         |
-| **Footer**             | CTA heading, email button, copyright, and social icons.                                                                                     |
-| **Theme**              | Dark/light/system via `next-themes` (ThemeProvider in `app/provider.tsx`).                                                                  |
-| **SEO**                | Metadata (title, description, Open Graph, Twitter, keywords, favicon) in `app/layout.tsx`.                                                  |
+The named projects, testimonials, companies, and work history are demonstration content. Project-card actions currently open [Arnob Mahmud’s portfolio](https://www.arnobmahmud.com/), not four separate project demos. The footer opens `contact@jsmastery.pro`; the copy button copies `hsu@jsmastery.pro`. Replace both addresses before personal use.
 
 ---
 
-## Technology Stack
+## Technology stack
 
-- **Framework:** Next.js 16 (App Router)
-- **UI:** React 19, TypeScript 5.x
-- **Styling:** Tailwind CSS 3.x, custom theme (e.g. `black-100`, `purple`, `white-100`)
-- **Animation:** Framer Motion 14
-- **3D / Globe:** Three.js, three-globe, @react-three/fiber, @react-three/drei
-- **Effects:** Custom GLSL shader (CanvasRevealEffect), Lottie (react-lottie), SVG spotlights
-- **Utilities:** clsx, tailwind-merge (`lib/utils.ts` – `cn()`), next-themes
-- **Icons:** react-icons, lucide-react, @tabler/icons-react
-- **Deployment:** Vercel Git integration (optional)
+The versions below are the resolved versions in `package-lock.json`. The ranges in `package.json` may permit other compatible versions after a deliberate update.
+
+| Technology | Version | Purpose |
+| --- | --- | --- |
+| [Next.js](https://nextjs.org/docs) | 16.4.6 | App Router, page rendering, metadata, and local images |
+| [React](https://react.dev/learn) | 19.3.1 | Components and client-side interaction |
+| [TypeScript](https://www.typescriptlang.org/docs/) | 5.9.3 | Type checking for components and data |
+| [Tailwind CSS](https://v3.tailwindcss.com/docs) | 3.4.19 | Responsive utility classes and custom animations |
+| [Framer Motion](https://motion.dev/docs/react) | 14.14.0 | Motion values and animated interface components |
+| [Three.js](https://threejs.org/docs/) | 0.187.0 | 3D rendering for the globe and visual effects |
+| [React Three Fiber](https://r3f.docs.pmnd.rs/) | 9.8.2 | React integration for Three.js scenes |
+| [three-globe](https://github.com/vasturiano/three-globe) | 2.45.6 | Globe geometry, arcs, points, and rings |
+| [next-themes](https://github.com/pacocoursey/next-themes) | 0.4.6 | Theme provider configured for dark and system themes |
+
+`ScrollReveal` also uses the browser’s Intersection Observer and Web Animations APIs. `react-lottie` renders the copy-button confetti; React Icons supplies interface icons.
 
 ---
 
-## Project Structure
+## Project structure
 
-```bash
-portfolio-ui-1/
-├── app/
-│   ├── layout.tsx          # Root layout: font, metadata, ThemeProvider, favicon
-│   ├── page.tsx             # Home page: composes all sections (client)
-│   ├── globals.css          # Tailwind + base styles, :root/.dark vars, .heading
-│   ├── provider.tsx         # next-themes ThemeProvider (client)
-│   └── global-error.jsx     # Root error boundary (own <html>/<body>)
-├── components/
-│   ├── Hero.tsx             # Hero section
-│   ├── Grid.tsx             # About / bento grid section
-│   ├── RecentProjects.tsx   # Projects section
-│   ├── Clients.tsx          # Testimonials + company logos
-│   ├── Experience.tsx       # Work experience cards
-│   ├── Approach.tsx         # Three phase cards + canvas reveal
-│   ├── Footer.tsx           # Contact + CTA + social
-│   ├── MagicButton.tsx      # Button with conic-gradient border
-│   └── ui/
-│       ├── FloatingNavbar.tsx   # Scroll-aware fixed nav
-│       ├── BentoGrid.tsx        # Bento layout + BentoGridItem (globe, copy-email, etc.)
-│       ├── Spotlight.tsx        # SVG spotlight for hero
-│       ├── TextGenerateEffect.tsx # Staggered word animation
-│       ├── InfiniteCards.tsx     # Infinite horizontal testimonial scroll
-│       ├── MovingBorders.tsx     # Animated border wrapper (Button + MovingBorder)
-│       ├── Pin.tsx               # 3D tilt card (PinContainer, PinPerspective)
-│       ├── GridGlobe.tsx         # Wrapper for Globe (dynamic import, no SSR)
-│       ├── Globe.tsx             # Three-globe: arcs, points, rings
-│       ├── GradientBg.tsx        # Animated gradient background
-│       ├── CanvasRevealEffect.tsx # WebGL dot-matrix reveal
-│       ├── HoverBorder.tsx       # Gradient border on hover/rotate
-│       └── LayoutGrid.tsx        # Optional grid with expandable cards
-├── data/
-│   ├── index.ts             # navItems, gridItems, projects, testimonials, companies, workExperience, socialMedia
-│   ├── globe.json           # GeoJSON for globe countries
-│   └── confetti.json        # Lottie animation for copy-email
-├── lib/
-│   └── utils.ts             # cn() – class name merger (clsx + tailwind-merge)
-├── public/                  # Static assets (images, SVGs, favicon)
-├── .env.example             # Sentry and optional env vars
-├── next.config.mjs          # Images, webpack (canvas external, .mjs)
-├── tailwind.config.ts       # Theme, keyframes, bg-grid/bg-dot plugins
-├── tsconfig.json
-└── package.json
+```text
+portfolio-ui-design-01/
+├── app/                    # App Router layout, page, styles, and error boundary
+├── components/             # Page sections and shared UI components
+│   └── ui/                 # Globe, reveal, cards, navigation, and effects
+├── data/                   # Sample content, globe geometry, and confetti data
+├── lib/utils.ts            # Shared class-name utility
+├── public/                 # Local images, SVGs, and other static assets
+├── docs/                   # Project engineering and deployment guidance
+├── .env.example            # Optional Sentry placeholders; not active configuration
+├── next.config.mjs         # Next.js image and webpack settings
+├── package.json            # Dependencies, Node requirement, and scripts
+└── package-lock.json       # Resolved dependency versions for npm ci
 ```
 
+The repository contains 21 independent applications. Run commands for this application from `portfolio-ui-design-01`, not the collection root.
+
 ---
 
-## Getting Started
+## Run locally
 
-### Prerequisites
+You need Git, Node.js 26.x, npm, and an internet connection for the initial dependency installation. A WebGL-capable browser is useful for the globe and canvas effects.
 
-- **Node.js** 18.x or 20.x (LTS recommended)
-- **npm** (or yarn/pnpm)
-
-### Clone & Install
-
-```bash
-git clone https://github.com/your-username/portfolio-ui-1.git
-cd portfolio-ui-1
-npm install
-```
-
-### Environment setup
-
-1. Copy the example env file:
+1. Clone the collection and enter Project 01:
 
    ```bash
-   cp .env.example .env.local
+   git clone https://github.com/arnobt78/Portfolio-Landing-Page-Collection--React-NextJS.git
+   cd Portfolio-Landing-Page-Collection--React-NextJS/portfolio-ui-design-01
    ```
 
-2. Edit `.env.local` and add any required values (see [Environment Variables](#environment-variables)). The app runs without env vars; Sentry is optional.
+2. Select Node 26 using your Node version manager, then install the locked dependencies:
 
-### Run locally
+   ```bash
+   node --version
+   npm ci
+   ```
 
-```bash
-npm run dev
-```
+3. Start the development server:
 
-Open [http://localhost:3000](http://localhost:3000). The single page loads with all sections; use the top nav to jump to #about, #projects, #testimonials, #contact.
+   ```bash
+   npm run dev
+   ```
 
-### Build for production
+4. Open [http://localhost:3000](http://localhost:3000). Next.js prints the actual address if it uses another port.
 
-```bash
-npm run build
-npm run start
-```
-
----
-
-## Environment Variables
-
-The project can run with **no environment variables**. All content is static. The following are **optional** and mainly for error monitoring (Sentry).
-
-| Variable                 | Required | Description                                                                                                                             |
-| ------------------------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `SENTRY_AUTH_TOKEN`      | No       | Sentry auth token for uploading source maps. Get it from [Sentry API Auth Tokens](https://sentry.io/settings/account/api/auth-tokens/). |
-| `SENTRY_ORG`             | No       | Your Sentry organization slug (from dashboard URL).                                                                                     |
-| `SENTRY_PROJECT`         | No       | Your Sentry project slug.                                                                                                               |
-| `NEXT_PUBLIC_SENTRY_DSN` | No       | Sentry DSN for client-side error reporting. From [Project Keys](https://sentry.io/settings/[your-org]/projects/[your-project]/keys/).   |
-| `NODE_ENV`               | No       | Usually set by Next.js (`development` / `production`).                                                                                  |
-
-**How to get Sentry variables (optional):**
-
-1. Create an account at [sentry.io](https://sentry.io).
-2. Create a project (e.g. Next.js).
-3. **Auth token:** Settings → Account → API → Auth Tokens → Create. Use for `SENTRY_AUTH_TOKEN`.
-4. **Org & project:** From the URL `https://sentry.io/organizations/[org]/projects/[project]/` copy `org` and `project` into `SENTRY_ORG` and `SENTRY_PROJECT`.
-5. **DSN:** Project → Settings → Client Keys (DSN). Copy into `NEXT_PUBLIC_SENTRY_DSN` if you want client-side reporting.
-
-**Example `.env.local` (minimal – app works without these):**
-
-```env
-# Optional: Sentry (only if you integrate Sentry in the app)
-# SENTRY_AUTH_TOKEN=your-token
-# SENTRY_ORG=your-org
-# SENTRY_PROJECT=your-project
-# NEXT_PUBLIC_SENTRY_DSN=https://xxx@sentry.io/xxx
-```
+To check a production build locally, run `npm run build` followed by `npm run start`. Stop a running server with `Ctrl+C`.
 
 ---
 
-## Available Scripts
+## Environment variables
 
-| Script     | Command          | Purpose                                        |
-| ---------- | ---------------- | ---------------------------------------------- |
-| **dev**    | `npm run dev`    | Start Next.js dev server (default port 3000).  |
-| **build**  | `npm run build`  | Production build.                              |
-| **start**  | `npm run start`  | Run production server (after `build`).         |
-| **lint**   | `npm run lint`   | Run ESLint.                                    |
+**No environment variables are required to run the current demo.** You do not need to create `.env.local` for the default site.
 
-To deploy, connect the collection repository to a separate Vercel project and set its Root Directory to `portfolio-ui-design-01`. Vercel then builds this app from the connected Git branch. No local Vercel CLI is required; see the [Vercel monorepo guide](https://vercel.com/docs/monorepos).
+The repository includes `.env.example` with Sentry placeholders. Although `@sentry/nextjs` is installed, this project does not currently initialize Sentry or configure its build integration. Setting these values alone will not enable monitoring or source-map uploads.
 
----
+| Placeholder | Purpose if you later integrate Sentry |
+| --- | --- |
+| `SENTRY_AUTH_TOKEN` | Private token for authorized build-time operations, such as source-map upload |
+| `SENTRY_ORG` | Sentry organization slug |
+| `SENTRY_PROJECT` | Sentry project slug |
+| `NEXT_PUBLIC_SENTRY_DSN` | Public client DSN, if your integration explicitly reads it |
 
-## Routes & Pages
+To add monitoring, create a Sentry account and Next.js project, then follow [Sentry’s Next.js setup guide](https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/). Obtain the DSN from the project’s client keys and an appropriately scoped token from Sentry’s token settings. Configure the SDK and build integration as described there; these are additional implementation steps.
 
-This app has **one route**: the root `/` (home). There are no `/api/*` or other route segments.
-
-- **`/`** – Renders `app/page.tsx`, which is a client component that stacks:
-  - `FloatingNav` (fixed)
-  - `Hero`
-  - `Grid` (id="about")
-  - `RecentProjects`
-  - `Clients` (id="testimonials")
-  - `Experience`
-  - `Approach`
-  - `Footer` (id="contact")
-
-Navigation is in-page via hash links (`#about`, `#projects`, `#testimonials`, `#contact`). The layout and metadata are in `app/layout.tsx` (server); the single page is client-rendered for interactivity.
+If you add configuration, store local values in `.env.local` and production values in your hosting provider’s environment settings. Never commit an auth token. Values prefixed with `NEXT_PUBLIC_` can be included in browser code and are not secret.
 
 ---
 
-## Components Overview
+## Scripts
 
-| Component              | Role                                                                                                 | Key deps                                         |
-| ---------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| **Hero**               | Tagline, spotlight SVGs, grid bg, TextGenerateEffect headline, CTA.                                  | Spotlight, TextGenerateEffect, MagicButton       |
-| **Grid**               | Bento section; maps `gridItems` to BentoGridItem.                                                    | BentoGrid, BentoGridItem, data/gridItems         |
-| **BentoGridItem**      | Single cell: optional images, globe (id=2), tech list (id=3), gradient + copy-email + Lottie (id=6). | GridGlobe, GradientBg, Lottie, MagicButton       |
-| **RecentProjects**     | Project cards with PinContainer (3D tilt), image, title, description, tech icons.                    | Pin, data/projects                               |
-| **Clients**            | Heading + InfiniteMovingCards (testimonials) + company logos.                                        | InfiniteCards, data/testimonials, data/companies |
-| **Experience**         | Work cards with MovingBorders and thumbnail.                                                         | MovingBorders/Button, data/workExperience        |
-| **Approach**           | Three cards; hover shows CanvasRevealEffect and phase text.                                          | CanvasRevealEffect, Framer Motion                |
-| **Footer**             | CTA, email button, copyright, social icons.                                                          | MagicButton, data/socialMedia                    |
-| **FloatingNav**        | Fixed nav; visibility from scroll direction (useScroll, useMotionValueEvent).                        | Framer Motion, Link                              |
-| **MagicButton**        | Conic-gradient border button; optional icon left/right.                                              | —                                                |
-| **Spotlight**          | SVG ellipse + blur for hero background.                                                              | cn                                               |
-| **TextGenerateEffect** | Splits text into words; stagger animation; optional purple for words after 4th.                      | Framer Motion useAnimate                         |
-| **InfiniteCards**      | Duplicates list for seamless horizontal scroll; direction/speed via CSS vars.                        | —                                                |
-| **MovingBorders**      | Button + MovingBorder: gradient blob along path (useAnimationFrame).                                 | Framer Motion                                    |
-| **Pin**                | PinContainer: 3D tilt on hover; PinPerspective: link + glow.                                         | Framer Motion                                    |
-| **GridGlobe**          | Client-only Globe wrapper; sample arcs + config.                                                     | Globe (dynamic), Framer Motion                   |
-| **Globe**              | Three-globe: hex polygons, arcs, points, rings.                                                      | Three, three-globe, R3F                          |
-| **GradientBg**         | Animated radial blobs; optional pointer-follow.                                                      | —                                                |
-| **CanvasRevealEffect** | Full-screen dot matrix via custom GLSL (R3F + ShaderMaterial).                                       | @react-three/fiber, Three                        |
-| **HoverBorder**        | Wrapper with rotating gradient border when not hovered.                                              | Framer Motion                                    |
-| **LayoutGrid**         | Grid of cards with expand-on-click overlay (optional reuse).                                         | MovingBorders, Framer Motion                     |
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the Next.js development server using webpack |
+| `npm run build` | Creates the production build using webpack and runs Next.js type checks |
+| `npm run start` | Serves an existing production build |
+| `npm run lint` | Runs ESLint over the project |
+
+There is no test script in this project’s `package.json`.
 
 ---
 
-## Data & Content
+## Routes, data, and backend
 
-All content is in **`data/index.ts`** (no CMS or backend):
+`/` is the portfolio page. The navigation scrolls to the `#about`, `#projects`, `#testimonials`, and `#contact` anchors on that page. `app/global-error.jsx` provides a root error boundary; it is not a separate user route.
 
-- **navItems** – `{ name, link }[]` for FloatingNav.
-- **gridItems** – Bento cells: `id`, `title`, `description`, `className`, `img`, `imgClassName`, `titleClassName`, `spareImg`.
-- **projects** – `id`, `title`, `des`, `img`, `iconLists[]`, `link`.
-- **testimonials** – `quote`, `name`, `title`.
-- **companies** – `id`, `name`, `img`, `nameImg`.
-- **workExperience** – `id`, `title`, `desc`, `className`, `thumbnail`.
-- **socialMedia** – `id`, `img` (footer icons).
+The project has no application API endpoints, database, authentication system, or mail server. Its displayed content comes from `data/index.ts`, `data/globe.json`, `data/confetti.json`, and files in `public/`. The `mailto:` link relies on the visitor’s mail application; it does not send mail from this project.
 
-To customize the site, edit these arrays. For images/SVGs, place files in `public/` and reference as `/filename.svg`.
+Next.js handles the framework’s page and asset requests. The application does not implement a custom API, and its image configuration does not permit arbitrary remote image sources.
 
 ---
 
-## API & Backend
+## How the page works
 
-This project has **no custom API or backend**. It is a static frontend:
-
-- No `app/api/` routes.
-- No server-side data fetching from external APIs (beyond what Next.js does for its own features).
-- No database; content is in `data/index.ts` and static assets in `public/`.
-
-To add a backend later, you could create Route Handlers under `app/api/` and call them from client components with `fetch` or a data library.
+1. `app/layout.tsx` sets metadata, the font, and the theme provider. `app/page.tsx` composes the section components.
+2. `FloatingNav` links to section IDs and changes its visibility with scroll direction. The hero’s button links to `#about`.
+3. `Grid` maps `gridItems` into `BentoGridItem` cards. The globe card loads `GridGlobe` on the client and renders a Three.js scene.
+4. `RecentProjects` maps the project data into cards. The current action URL is defined in that component.
+5. `Clients` renders sample quotes with `InfiniteMovingCards`. Duplicate visual cards are hidden from assistive technology; the strip can be manually scrolled when reduced motion is enabled.
+6. `Experience` renders sample work cards. `Approach` uses canvas effects on hover and makes its text visible on touch devices and keyboard focus.
+7. `ScrollReveal` observes viewport entry and animates marked text. Its startup watchdog restores text if initialization stalls; reduced-motion and no-JavaScript visitors can read the content without the reveal.
+8. The bento copy action uses the browser Clipboard API and shows success or failure feedback. `Footer` provides a `mailto:` action.
 
 ---
 
-## Reusing Components
+## Customize the portfolio
 
-You can copy individual components into another Next.js (or React) project and wire them to your own data and styles.
+1. Edit `data/index.ts` for navigation, bento cards, project titles, testimonials, company names, work history, and social icon data.
+2. Update the hero text in `components/Hero.tsx` and the metadata base and Open Graph URL in `app/layout.tsx`.
+3. Add images to `public/` and reference them with paths such as `/my-project.svg`. Keep attribution for any third-party assets you retain.
+4. Update the project-action URL in `components/RecentProjects.tsx`. The sample `link` values in `data/index.ts` are not currently used by those actions.
+5. Replace the copy address in `components/ui/BentoGrid.tsx` and the `mailto:` address in `components/Footer.tsx`. The footer’s social icons are currently displayed as icons, not configured social links.
+6. Review colors, sizing, and breakpoints in `app/globals.css`, `tailwind.config.ts`, and the components before deploying.
 
-### 1. MagicButton (conic border button)
+---
 
-Use anywhere you need a primary CTA with optional icon.
+## Reuse components
+
+Copy a component together with its imports, styles, assets, and dependencies. Components using hooks or browser APIs need a client-component boundary in a Next.js App Router project. The `@/` import alias comes from this project’s TypeScript configuration.
+
+### Reveal text
+
+`ScrollReveal` marks a scope; `data-reveal-item` identifies non-interactive content, and `WaveText` preserves words and spaces for the wave effect:
 
 ```tsx
-import MagicButton from "@/components/MagicButton";
-import { FaLocationArrow } from "react-icons/fa6";
+import { ScrollReveal, WaveText } from "@/components/ui/ScrollReveal";
 
-<MagicButton
-  title="Show my work"
-  icon={<FaLocationArrow />}
-  position="right"
-  handleClick={() => console.log("clicked")}
-  otherClasses="custom-class"
-/>;
+export function Tagline() {
+  return (
+    <ScrollReveal>
+      <p data-reveal-item>
+        <WaveText text="Build accessible interfaces" />
+      </p>
+    </ScrollReveal>
+  );
+}
 ```
 
-Ensure `lib/utils.ts` with `cn()` exists and Tailwind is set up (including any custom classes like `bg-slate-950`).
+When copying this effect, also review the reveal styles in `app/globals.css` and the startup fallback in `app/layout.tsx`. Keep controls outside hidden reveal targets and respect reduced-motion preferences.
 
----
+### Navigation and cards
 
-### 2. FloatingNav (scroll-aware nav)
+- `FloatingNav` accepts `navItems`, an array of `{ name, link }` objects. Match each hash link to a section ID.
+- `BentoGrid` and `BentoGridItem` provide the grid. IDs 2, 3, and 6 have project-specific globe, badge, and copy-button behavior, so adapt those cases when reusing the component.
+- `InfiniteMovingCards` accepts quote, name, and title data plus direction, speed, and pause settings. Copy the related Tailwind scroll animation and profile asset.
+- `MovingBorders` exports a `Button` wrapper with a moving border. `GridGlobe`, `Globe`, and `CanvasRevealEffect` also require Three.js, React Three Fiber, and their referenced data or shader assets.
+- `MagicButton` accepts `title`, `icon`, `position`, and an optional `handleClick`. Use a client component when passing an event handler.
 
-Requires Framer Motion and nav items in the shape `{ name: string; link: string }[]`.
+For example, this client component uses `MagicButton` to navigate to a section:
+
+```tsx
+"use client";
+
+import MagicButton from "@/components/MagicButton";
+
+export function AboutButton() {
+  return (
+    <MagicButton
+      title="Show my work"
+      icon={<span aria-hidden="true">→</span>}
+      position="right"
+      handleClick={() => { window.location.hash = "about"; }}
+    />
+  );
+}
+```
+
+To reuse the floating navigation, pass section names and matching anchor links:
 
 ```tsx
 import { FloatingNav } from "@/components/ui/FloatingNavbar";
-import Link from "next/link";
 
-const items = [
-  { name: "About", link: "#about" },
-  { name: "Contact", link: "#contact" },
-];
-<FloatingNav navItems={items} />;
+export function PortfolioNavigation() {
+  return <FloatingNav navItems={[
+    { name: "About", link: "#about" },
+    { name: "Contact", link: "#contact" },
+  ]} />;
+}
 ```
+
+`PinContainer` and `TextGenerateEffect` remain in the source as reusable examples, but the current project cards and hero use `RecentProjects` and `ScrollReveal` instead.
 
 ---
 
-### 3. InfiniteMovingCards (testimonials)
+## Deploy on Vercel
 
-Pass an array of `{ quote, name, title }` and optional `direction` / `speed` / `pauseOnHover`.
+Import the [collection repository](https://github.com/arnobt78/Portfolio-Landing-Page-Collection--React-NextJS) into Vercel and select **Import single project** for Project 01. Set **Root Directory** to `portfolio-ui-design-01`, retain the detected Next.js settings, and deploy. No local Vercel CLI is required for this Git-based workflow.
 
-```tsx
-import { InfiniteMovingCards } from "@/components/ui/InfiniteCards";
-
-const testimonials = [{ quote: "Great work!", name: "Jane", title: "CEO" }];
-<InfiniteMovingCards
-  items={testimonials}
-  direction="right"
-  speed="slow"
-  pauseOnHover={true}
-/>;
-```
-
-Include the `scroll` keyframe and `--animation-duration` / `--animation-direction` in your CSS (see `tailwind.config.ts`).
+Each application needs its own Vercel project and root directory. Consult [Vercel’s monorepo guide](https://vercel.com/docs/monorepos) and [current limits](https://vercel.com/docs/limits) before connecting the entire collection.
 
 ---
 
-### 4. BentoGrid + BentoGridItem
+## Troubleshooting
 
-Use for a responsive bento layout. Each item can have `id`, `title`, `description`, `className`, `img`, `imgClassName`, `titleClassName`, `spareImg`. Special behavior is keyed by `id` (e.g. 2 = globe, 3 = tech list, 6 = gradient + copy-email). For a new project, you can simplify BentoGridItem and remove globe/Lottie or adapt to your data.
-
-```tsx
-import { BentoGrid, BentoGridItem } from "@/components/ui/BentoGrid";
-
-<BentoGrid className="w-full py-20">
-  {gridItems.map((item, i) => (
-    <BentoGridItem key={i} {...item} />
-  ))}
-</BentoGrid>;
-```
+- **Install or build fails:** confirm Node 26.x, run commands inside this folder, and reinstall with `npm ci` using the committed lockfile.
+- **Globe or canvas is missing:** check WebGL support and browser graphics settings. The rest of the page does not require the globe to display its text.
+- **Copy fails:** the Clipboard API requires a secure context and may be denied by browser permissions. The page shows an error when copying fails.
+- **No Sentry events arrive:** environment placeholders alone do not initialize the SDK. Complete Sentry setup first.
+- **Three.js clock warning:** the current React Three Fiber dependency emits a `THREE.Clock` deprecation warning. The warning is distinct from a runtime error.
+- **An image is missing:** check the file path and letter case in `public/`; remote images require an intentional Next.js configuration change.
 
 ---
 
-### 5. PinContainer (3D tilt card)
+## Security
 
-Wrap any card content for a 3D tilt and optional bottom link.
-
-```tsx
-import { PinContainer } from "@/components/ui/Pin";
-
-<PinContainer title="Visit" href="https://example.com">
-  <div className="p-4">
-    <h2>Card title</h2>
-    <p>Card body</p>
-  </div>
-</PinContainer>;
-```
-
----
-
-### 6. MovingBorders (animated border cards)
-
-Use the exported `Button` as a wrapper for cards that should have the moving gradient border.
-
-```tsx
-import { Button } from "@/components/ui/MovingBorders";
-
-<Button duration={10000} borderRadius="1.75rem" className="...">
-  <div>Card content</div>
-</Button>;
-```
-
----
-
-### 7. TextGenerateEffect (staggered words)
-
-For a headline that reveals word-by-word.
-
-```tsx
-import { TextGenerateEffect } from "@/components/ui/TextGenerateEffect";
-
-<TextGenerateEffect
-  words="Your headline here"
-  className="text-center text-4xl"
-/>;
-```
-
----
-
-### 8. Theme (next-themes)
-
-Wrap the app so dark/light/system works:
-
-```tsx
-import { ThemeProvider } from "@/app/provider";
-
-<ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-  {children}
-</ThemeProvider>;
-```
+Report suspected vulnerabilities privately using the collection’s [security policy](../SECURITY.md). Do not post credentials or exploit details in public issues.
 
 ---
 
 ## Keywords
 
-Portfolio, Next.js, React, TypeScript, App Router, Tailwind CSS, Framer Motion, Three.js, three-globe, React Three Fiber, bento grid, 3D globe, testimonials carousel, single-page application, landing page, SEO metadata, next-themes, dark mode, Vercel, frontend template, reusable components, educational project.
+Portfolio, Next.js App Router, React, TypeScript, Tailwind CSS, WebGL, Three.js, React Three Fiber, 3D globe, bento grid, scroll animation, accessibility, responsive design, frontend learning, Vercel.
 
 ---
 
 ## Conclusion
 
-This repo is a **frontend-only** portfolio template with a single page, static data, and no backend or API. It demonstrates the Next.js 14 App Router, client/server components, Framer Motion, Three.js-based globe, custom WebGL effects, and Tailwind-based layout and theming. You can run it with zero environment variables, customize content via `data/index.ts`, and reuse individual components (MagicButton, FloatingNav, InfiniteCards, BentoGrid, Pin, MovingBorders, TextGenerateEffect, etc.) in other projects by copying the component files and their dependencies (Framer Motion, R3F, Tailwind, `cn` utility). Use the structure and comments in the codebase as a learning reference for building similar landing pages.
+Project 01 is a frontend portfolio demo with local sample content. Use its sections, components, and browser effects as examples, then replace the demo content and contact details for your own site.
 
 ---
 
 ## License
 
-This project is licensed under the [MIT License](https://opensource.org/licenses/MIT). You may use, modify, and distribute the code in accordance with the license terms.
+This project is licensed under the [MIT License](https://opensource.org/licenses/MIT). Feel free to use, modify, and distribute the code as per the terms of the license.
 
 ---
 
 ## Happy Coding! 🎉
 
-This is an **open-source project** — you are welcome to use, extend, and improve it.
+This is an **open-source project** - feel free to use, enhance, and extend this project further!
 
-If you have questions or want to share what you’ve built, you can open an issue or reach out via my portfolio: [https://www.arnobmahmud.com](https://www.arnobmahmud.com).
-
-**Enjoy building and learning!** 🚀
-
-Thank you! 😊
-
----
+If you have any questions or want to share your work, reach out via GitHub or my portfolio at [https://www.arnobmahmud.com](https://www.arnobmahmud.com/).
