@@ -4,7 +4,7 @@ import { FaLocationArrow } from "react-icons/fa6";
 import Image from "next/image";
 
 import { projects } from "@/data";
-import { ScrollReveal } from "./ui/ScrollReveal";
+import { ScrollReveal, WaveText } from "./ui/ScrollReveal";
 
 const portfolioUrl = "https://www.arnobmahmud.com/";
 const technologyNames: Record<string, string> = {
@@ -24,7 +24,7 @@ const RecentProjects = () => (
   <section id="projects" className="py-20">
     <ScrollReveal staggerItems>
       <h1 className="heading">
-        <span data-reveal-item className="inline-block">A small</span>{" "}<span data-reveal-item className="inline-block">selection of</span>{" "}<span data-reveal-item className="inline-block text-purple">recent projects</span>
+        <span data-reveal-item className="inline-block"><WaveText text="A small" /></span>{" "}<span data-reveal-item className="inline-block"><WaveText text="selection of" /></span>{" "}<span data-reveal-item className="inline-block text-purple"><WaveText text="recent projects" /></span>
       </h1>
     </ScrollReveal>
     <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-10">
@@ -37,8 +37,8 @@ const RecentProjects = () => (
             <Image src="/bg.png" alt="" fill sizes="(max-width: 640px) 90vw, 480px" className="object-cover" />
             <Image src={item.img} alt="" fill sizes="(max-width: 640px) 90vw, 480px" className="object-contain p-3 sm:p-4" />
           </div>
-          <h2 data-reveal-item className="mt-5 text-lg font-bold md:text-xl lg:text-2xl">{item.title}</h2>
-          <p data-reveal-item className="mt-2 flex-1 text-sm text-[#BEC1DD] md:text-base">{item.des}</p>
+          <h2 data-reveal-item className="mt-5 text-lg font-bold md:text-xl lg:text-2xl"><WaveText text={item.title} /></h2>
+          <p data-reveal-item className="mt-2 flex-1 text-sm text-[#BEC1DD] md:text-base"><WaveText text={item.des} /></p>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap gap-1.5" aria-label="Project technologies">
               {item.iconLists.map((icon) => (

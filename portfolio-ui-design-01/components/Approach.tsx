@@ -1,6 +1,6 @@
 "use client";
 
-import { ScrollReveal } from "./ui/ScrollReveal";
+import { ScrollReveal, WaveText } from "./ui/ScrollReveal";
 import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -14,7 +14,7 @@ const Approach = () => {
     <section className="w-full py-20">
       <ScrollReveal staggerItems>
         <h1 className="heading">
-        <span data-reveal-item className="inline-block">My</span>{" "}<span data-reveal-item className="inline-block text-purple">approach</span>
+        <span data-reveal-item className="inline-block"><WaveText text="My" /></span>{" "}<span data-reveal-item className="inline-block text-purple"><WaveText text="approach" /></span>
       </h1>
       </ScrollReveal>
       {/* remove bg-white dark:bg-black */}
@@ -143,7 +143,7 @@ const Card = ({
          relative z-10 text-black mt-4  font-bold group-hover/canvas-card:text-white 
          group-hover/canvas-card:-translate-y-2 transition duration-200"
         >
-          {title}
+          <span data-reveal-item className="block"><WaveText text={title} /></span>
         </h2>
         {/* add this one for the description */}
         <p
@@ -152,7 +152,7 @@ const Card = ({
          group-hover/canvas-card:-translate-y-2 transition duration-200"
           style={{ color: "#E4ECFF" }}
         >
-          {des}
+          <span data-reveal-item className="block"><WaveText text={des} /></span>
         </p>
       </div>
     </div>
@@ -161,7 +161,7 @@ const Card = ({
 /** Phase label pill (e.g. "Phase 1") with conic-gradient border. */
 const AceternityIcon = ({ order }: { order: string }) => {
   return (
-    <div data-reveal-item>
+    <div>
       {/* this btn is from https://ui.aceternity.com/components/tailwindcss-buttons border magic */}
       {/* change rounded-lg, text-purple px-5 py-2 */}
       {/* remove focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50 cuz we don't need to focus */}

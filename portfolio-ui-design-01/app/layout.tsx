@@ -76,6 +76,8 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* If hydration fails, the watchdog releases any text still waiting to initialize. */}
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.setAttribute('data-wave-boot','');setTimeout(function(){document.documentElement.removeAttribute('data-wave-boot')},2000)}}catch(e){document.documentElement.removeAttribute('data-wave-boot')}})();` }} />
         <link rel="icon" href="/favicon.ico" sizes="any" />
       </head>
       <body className={inter.className}>

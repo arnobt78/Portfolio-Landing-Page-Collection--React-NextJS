@@ -1,4 +1,4 @@
-import { ScrollReveal } from "./ui/ScrollReveal";
+import { ScrollReveal, WaveText } from "./ui/ScrollReveal";
 import React from "react";
 import Image from "next/image";
 
@@ -13,7 +13,7 @@ const Experience = () => {
     <div className="py-20 w-full">
       <ScrollReveal staggerItems>
         <h1 className="heading">
-        <span data-reveal-item className="inline-block">My</span>{" "}<span data-reveal-item className="inline-block text-purple">work experience</span>
+        <span data-reveal-item className="inline-block"><WaveText text="My" /></span>{" "}<span data-reveal-item className="inline-block text-purple"><WaveText text="work experience" /></span>
       </h1>
       </ScrollReveal>
 
@@ -47,10 +47,10 @@ const Experience = () => {
               />
               <div className="lg:ms-5">
                 <h1 data-reveal-item className="text-start text-xl md:text-2xl font-bold">
-                  {card.title}
+                  <WaveText text={card.title} />
                 </h1>
                 <p data-reveal-item className="text-start text-white-100 mt-3 font-semibold">
-                  {card.desc}
+                  <WaveText text={card.desc} />
                 </p>
               </div>
             </div>

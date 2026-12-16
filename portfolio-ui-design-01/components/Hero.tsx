@@ -3,7 +3,7 @@ import { FaLocationArrow } from "react-icons/fa6";
 
 import MagicButton from "./MagicButton";
 import { Spotlight } from "./ui/Spotlight";
-import { ScrollReveal } from "./ui/ScrollReveal";
+import { ScrollReveal, WaveText } from "./ui/ScrollReveal";
 
 /**
  * Hero section: spotlights, grid background, tagline, animated headline,
@@ -48,8 +48,8 @@ const Hero = () => {
       <div className="flex justify-center relative my-20 z-10">
         <div className="max-w-[89vw] md:max-w-2xl lg:max-w-[60vw] flex flex-col items-center justify-center">
           <ScrollReveal>
-            <p className="uppercase tracking-widest text-xs text-center text-blue-100 max-w-80">
-              Dynamic Web Magic with Next.js
+            <p data-reveal-item className="uppercase tracking-widest text-xs text-center text-blue-100 max-w-80">
+              <WaveText text="Dynamic Web Magic with Next.js" />
             </p>
           </ScrollReveal>
           <ScrollReveal delay={0.08} staggerItems>
@@ -62,8 +62,8 @@ const Hero = () => {
             </h1>
           </ScrollReveal>
           <ScrollReveal delay={0.16}>
-            <p className="text-center md:tracking-wider mb-4 text-sm md:text-lg lg:text-2xl">
-              Hi! I&apos;m John Doe, a Next.js Developer based in Moon.
+            <p data-reveal-item className="text-center md:tracking-wider mb-4 text-sm md:text-lg lg:text-2xl">
+              <WaveText text="Hi! I'm John Doe, a Next.js Developer based in Moon." />
             </p>
           </ScrollReveal>
 

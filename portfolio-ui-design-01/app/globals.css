@@ -86,3 +86,12 @@
     @apply font-bold text-4xl md:text-5xl text-center;
   }
 }
+
+/* Only a successful bootstrap arms unrevealed text; no-JS and reduced-motion stay visible. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-wave-boot] [data-wave-scope]:not([data-wave-managed]) [data-reveal-item],
+  [data-wave-scope][data-wave-pending] [data-reveal-item] {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
