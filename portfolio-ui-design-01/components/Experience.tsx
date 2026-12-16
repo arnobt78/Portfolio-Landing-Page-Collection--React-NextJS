@@ -11,16 +11,17 @@ import { Button } from "./ui/MovingBorders";
 const Experience = () => {
   return (
     <div className="py-20 w-full">
-      <ScrollReveal>
+      <ScrollReveal staggerItems>
         <h1 className="heading">
-        My <span className="text-purple">work experience</span>
+        <span data-reveal-item className="inline-block">My</span>{" "}<span data-reveal-item className="inline-block text-purple">work experience</span>
       </h1>
       </ScrollReveal>
 
       <div className="w-full mt-12 grid lg:grid-cols-4 grid-cols-1 gap-10">
         {workExperience.map((card, index) => (
+          <ScrollReveal key={card.id} staggerItems delay={(index % 4) * 0.05} className="h-full md:col-span-2">
           <Button
-            key={card.id}
+            containerClassName="h-full w-full"
             // Keep staggered durations stable across server and client renders.
             duration={10000 + (index * 2500) % 10000}
             borderRadius="1.75rem"
@@ -45,15 +46,16 @@ const Experience = () => {
                 className="lg:w-32 md:w-20 w-16"
               />
               <div className="lg:ms-5">
-                <h1 className="text-start text-xl md:text-2xl font-bold">
+                <h1 data-reveal-item className="text-start text-xl md:text-2xl font-bold">
                   {card.title}
                 </h1>
-                <p className="text-start text-white-100 mt-3 font-semibold">
+                <p data-reveal-item className="text-start text-white-100 mt-3 font-semibold">
                   {card.desc}
                 </p>
               </div>
             </div>
           </Button>
+          </ScrollReveal>
         ))}
       </div>
     </div>

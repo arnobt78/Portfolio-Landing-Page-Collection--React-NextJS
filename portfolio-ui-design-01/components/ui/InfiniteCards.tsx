@@ -36,6 +36,8 @@ export const InfiniteMovingCards = ({
 
       const duplicates = scrollerContent.map((item) => {
         const duplicatedItem = item.cloneNode(true);
+        // The visual loop repeats the same quotes; expose each quote only once.
+        if (duplicatedItem instanceof HTMLElement) duplicatedItem.setAttribute("aria-hidden", "true");
         if (scrollerRef.current) {
           scrollerRef.current.appendChild(duplicatedItem);
         }
@@ -82,9 +84,12 @@ export const InfiniteMovingCards = ({
   return (
     <div
       ref={containerRef}
+      tabIndex={0}
+      role="region"
+      aria-label="Client testimonials"
       className={cn(
         // max-w-7xl to w-screen
-        "scroller relative z-20 w-screen overflow-hidden  [mask-image:linear-gradient(to_right,transparent,white_20%,white_80%,transparent)]",
+        "scroller relative z-20 w-screen overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_20%,white_80%,transparent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple motion-reduce:overflow-x-auto motion-reduce:[mask-image:none]",
         className,
       )}
     >
@@ -92,7 +97,7 @@ export const InfiniteMovingCards = ({
         ref={scrollerRef}
         className={cn(
           // change gap-16
-          " flex min-w-full shrink-0 gap-16 py-4 w-max flex-nowrap",
+          " flex min-w-full shrink-0 gap-16 py-4 w-max flex-nowrap motion-reduce:animate-none",
           start && "animate-scroll ",
           pauseOnHover && "hover:[animation-play-state:paused]",
         )}
@@ -120,10 +125,10 @@ export const InfiniteMovingCards = ({
                 className="user-select-none -z-1 pointer-events-none absolute -left-0.5 -top-0.5 h-[calc(100%_+_4px)] w-[calc(100%_+_4px)]"
               ></div>
               {/* change text color, text-lg */}
-              <span className=" relative z-20 text-sm md:text-lg leading-[1.6] text-white font-normal">
+              <span data-reveal-item className="relative z-20 block text-sm md:text-lg leading-[1.6] text-white font-normal">
                 {item.quote}
               </span>
-              <div className="relative z-20 mt-6 flex flex-row items-center">
+              <div data-reveal-item className="relative z-20 mt-6 flex flex-row items-center">
                 {/* add this div for the profile img */}
                 <div className="me-3">
                   <Image

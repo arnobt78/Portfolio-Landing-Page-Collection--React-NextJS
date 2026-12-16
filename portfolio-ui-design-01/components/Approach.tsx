@@ -12,14 +12,15 @@ import { CanvasRevealEffect } from "./ui/CanvasRevealEffect";
 const Approach = () => {
   return (
     <section className="w-full py-20">
-      <ScrollReveal>
+      <ScrollReveal staggerItems>
         <h1 className="heading">
-        My <span className="text-purple">approach</span>
+        <span data-reveal-item className="inline-block">My</span>{" "}<span data-reveal-item className="inline-block text-purple">approach</span>
       </h1>
       </ScrollReveal>
       {/* remove bg-white dark:bg-black */}
       <div className="my-20 flex flex-col lg:flex-row items-center justify-center w-full gap-4">
         {/* add des prop */}
+        <ScrollReveal className="w-full max-w-sm" staggerItems>
         <Card
           title="Planning & Strategy"
           icon={<AceternityIcon order="Phase 1" />}
@@ -33,6 +34,8 @@ const Approach = () => {
             containerClassName="bg-emerald-900 rounded-3xl overflow-hidden"
           />
         </Card>
+        </ScrollReveal>
+        <ScrollReveal className="w-full max-w-sm" staggerItems delay={0.06}>
         <Card
           title="Development & Progress Update"
           icon={<AceternityIcon order="Phase 2" />}
@@ -55,6 +58,8 @@ const Approach = () => {
           {/* remove this one */}
           {/* <div className="absolute inset-0 [mask-image:radial-gradient(400px_at_center,white,transparent)] bg-black/50 dark:bg-black/90" /> */}
         </Card>
+        </ScrollReveal>
+        <ScrollReveal className="w-full max-w-sm" staggerItems delay={0.12}>
         <Card
           title="Development & Launch"
           icon={<AceternityIcon order="Phase 3" />}
@@ -68,6 +73,7 @@ const Approach = () => {
             colors={[[125, 211, 252]]}
           />
         </Card>
+        </ScrollReveal>
       </div>
     </section>
   );
@@ -127,13 +133,13 @@ const Card = ({
           // add this for making it center
           // absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]
           className="text-center group-hover/canvas-card:-translate-y-4 absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] 
-        group-hover/canvas-card:opacity-0 transition duration-200 min-w-40 mx-auto flex items-center justify-center"
+        group-hover/canvas-card:opacity-0 group-focus-within/canvas-card:!opacity-100 group-focus-within/canvas-card:-translate-y-24 transition duration-200 min-w-40 mx-auto flex items-center justify-center [@media(hover:none)]:static [@media(hover:none)]:translate-x-0 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:mb-4 [@media(hover:none)]:opacity-100"
         >
           {icon}
         </div>
         <h2
           // change text-3xl, add text-center
-          className="dark:text-white text-center text-3xl opacity-0 group-hover/canvas-card:opacity-100
+          className="dark:text-white text-center text-3xl opacity-0 group-hover/canvas-card:opacity-100 group-focus-within/canvas-card:opacity-100 [@media(hover:none)]:opacity-100
          relative z-10 text-black mt-4  font-bold group-hover/canvas-card:text-white 
          group-hover/canvas-card:-translate-y-2 transition duration-200"
         >
@@ -141,7 +147,7 @@ const Card = ({
         </h2>
         {/* add this one for the description */}
         <p
-          className="text-sm opacity-0 group-hover/canvas-card:opacity-100
+          className="text-sm opacity-0 group-hover/canvas-card:opacity-100 group-focus-within/canvas-card:opacity-100 [@media(hover:none)]:opacity-100
          relative z-10 mt-4 group-hover/canvas-card:text-white text-center
          group-hover/canvas-card:-translate-y-2 transition duration-200"
           style={{ color: "#E4ECFF" }}
@@ -155,14 +161,14 @@ const Card = ({
 /** Phase label pill (e.g. "Phase 1") with conic-gradient border. */
 const AceternityIcon = ({ order }: { order: string }) => {
   return (
-    <div>
+    <div data-reveal-item>
       {/* this btn is from https://ui.aceternity.com/components/tailwindcss-buttons border magic */}
       {/* change rounded-lg, text-purple px-5 py-2 */}
       {/* remove focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50 cuz we don't need to focus */}
       {/* remove text-sm font-medium h-12 , add font-bold text-2xl */}
-      <button className="relative inline-flex overflow-hidden rounded-full p-[1px] ">
+      <button className="relative inline-flex overflow-hidden rounded-full p-[1px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple">
         <span
-          className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite]
+          className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] motion-reduce:animate-none
          bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"
         />
         <span

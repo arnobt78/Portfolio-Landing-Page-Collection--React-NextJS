@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { FaLocationArrow } from "react-icons/fa6";
 
 import MagicButton from "./MagicButton";
@@ -51,9 +52,13 @@ const Hero = () => {
               Dynamic Web Magic with Next.js
             </p>
           </ScrollReveal>
-          <ScrollReveal delay={0.08}>
+          <ScrollReveal delay={0.08} staggerItems>
             <h1 className="my-4 text-center text-[40px] md:text-5xl lg:text-6xl font-bold leading-snug tracking-wide">
-              Transforming Concepts into Seamless <span className="text-purple">User Experiences</span>
+              {["Transforming", "Concepts", "into", "Seamless", "User", "Experiences"].map((word, index) => (
+                <Fragment key={word}>
+                  <span data-reveal-item className={`inline-block ${index > 3 ? "text-purple" : ""}`}>{word}</span>{" "}
+                </Fragment>
+              ))}
             </h1>
           </ScrollReveal>
           <ScrollReveal delay={0.16}>
