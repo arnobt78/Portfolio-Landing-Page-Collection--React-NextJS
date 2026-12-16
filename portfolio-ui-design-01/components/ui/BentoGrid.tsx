@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 import { BackgroundGradientAnimation } from "./GradientBg";
 import GridGlobe from "./GridGlobe";
-import { ScrollReveal } from "./ScrollReveal";
+import { ScrollReveal, WaveText } from "./ScrollReveal";
 import animationData from "@/data/confetti.json";
 import MagicButton from "../MagicButton";
 
@@ -118,14 +118,14 @@ export const BentoGridItem = ({
       {id === 6 && <BackgroundGradientAnimation />}
 
       <ScrollReveal staggerItems className={cn("relative z-10 flex h-full flex-1 flex-col p-5 lg:p-8", titleClassName, id === 6 && "max-w-none items-center text-center")}>
-        <div data-reveal-item className="text-sm font-light text-[#C1C2D3] lg:text-base">{description}</div>
-        <div data-reveal-item className="max-w-96 text-lg font-bold lg:text-3xl">{title}</div>
+        <div data-reveal-item className="text-sm font-light text-[#C1C2D3] lg:text-base">{typeof description === "string" ? <WaveText text={description} /> : description}</div>
+        <div data-reveal-item className="max-w-96 text-lg font-bold lg:text-3xl">{typeof title === "string" ? <WaveText text={title} /> : title}</div>
         {id === 2 && <GridGlobe />}
         {id === 3 && (
           <div className="mt-4 grid w-full grid-cols-2 gap-2 sm:max-w-sm" aria-label="Technology stack">
             {[...leftLists, ...rightLists].map((item) => (
               <span key={item} data-reveal-item className="rounded-lg bg-[#10132E] px-3 py-2 text-center text-xs sm:text-sm lg:text-base">
-                {item}
+                <WaveText text={item} />
               </span>
             ))}
           </div>

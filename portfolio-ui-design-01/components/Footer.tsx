@@ -1,4 +1,4 @@
-import { ScrollReveal } from "./ui/ScrollReveal";
+import { ScrollReveal, WaveText } from "./ui/ScrollReveal";
 import { FaLocationArrow } from "react-icons/fa6";
 import Image from "next/image";
 
@@ -24,13 +24,12 @@ const Footer = () => {
       <div className="flex flex-col items-center">
         <ScrollReveal staggerItems>
         <h1 className="heading lg:max-w-[45vw]">
-          <span data-reveal-item className="inline-block">Ready to take</span>{" "}<span data-reveal-item className="inline-block text-purple">your</span>{" "}<span data-reveal-item className="inline-block">digital</span>{" "}<span data-reveal-item className="inline-block">presence</span>{" "}<span data-reveal-item className="inline-block">to the next</span>{" "}<span data-reveal-item className="inline-block">level?</span>
+          <span data-reveal-item className="inline-block"><WaveText text="Ready to take" /></span>{" "}<span data-reveal-item className="inline-block text-purple"><WaveText text="your" /></span>{" "}<span data-reveal-item className="inline-block"><WaveText text="digital" /></span>{" "}<span data-reveal-item className="inline-block"><WaveText text="presence" /></span>{" "}<span data-reveal-item className="inline-block"><WaveText text="to the next" /></span>{" "}<span data-reveal-item className="inline-block"><WaveText text="level?" /></span>
         </h1>
       </ScrollReveal>
         <ScrollReveal delay={0.06}>
-        <p className="text-white-200 md:mt-10 my-5 text-center">
-          Reach out to me today and let&apos;s discuss how I can help you
-          achieve your goals.
+        <p data-reveal-item className="text-white-200 md:mt-10 my-5 text-center">
+          <WaveText text="Reach out to me today and let's discuss how I can help you achieve your goals." />
         </p>
         </ScrollReveal>
         <a href="mailto:contact@jsmastery.pro">
@@ -43,8 +42,8 @@ const Footer = () => {
       </div>
       <div className="flex mt-16 md:flex-row flex-col justify-between items-center">
         <ScrollReveal>
-        <p className="md:text-base text-sm md:font-normal font-light">
-          Copyright © 2026 John Doe
+        <p data-reveal-item className="md:text-base text-sm md:font-normal font-light">
+          <WaveText text="Copyright © 2026 John Doe" />
         </p>
         </ScrollReveal>
 

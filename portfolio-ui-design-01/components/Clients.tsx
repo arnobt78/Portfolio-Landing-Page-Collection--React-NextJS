@@ -1,6 +1,6 @@
 "use client";
 
-import { ScrollReveal } from "./ui/ScrollReveal";
+import { ScrollReveal, WaveText } from "./ui/ScrollReveal";
 import React from "react";
 import Image from "next/image";
 
@@ -15,7 +15,7 @@ const Clients = () => {
     <section id="testimonials" className="py-20">
       <ScrollReveal staggerItems>
         <h1 className="heading">
-        <span data-reveal-item className="inline-block">Kind words from</span>{" "}<span data-reveal-item className="inline-block text-purple">satisfied clients</span>
+        <span data-reveal-item className="inline-block"><WaveText text="Kind words from" /></span>{" "}<span data-reveal-item className="inline-block text-purple"><WaveText text="satisfied clients" /></span>
       </h1>
       </ScrollReveal>
 
@@ -37,7 +37,7 @@ const Clients = () => {
           {companies.map((company) => (
             <React.Fragment key={company.id}>
               <ScrollReveal delay={(company.id % 5) * 0.05}>
-              <div className="flex md:max-w-60 max-w-32 gap-2">
+              <div data-reveal-item className="flex md:max-w-60 max-w-32 gap-2">
                 <Image
                   src={company.img}
                   alt={company.name}

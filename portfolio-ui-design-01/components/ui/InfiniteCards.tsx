@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { WaveText } from "./ScrollReveal";
 import { cn } from "@/lib/utils";
 import React, { useEffect, useState } from "react";
 
@@ -126,7 +127,7 @@ export const InfiniteMovingCards = ({
               ></div>
               {/* change text color, text-lg */}
               <span data-reveal-item className="relative z-20 block text-sm md:text-lg leading-[1.6] text-white font-normal">
-                {item.quote}
+                <WaveText text={item.quote} />
               </span>
               <div data-reveal-item className="relative z-20 mt-6 flex flex-row items-center">
                 {/* add this div for the profile img */}
@@ -141,11 +142,11 @@ export const InfiniteMovingCards = ({
                 <span className="flex flex-col gap-1">
                   {/* change text color, font-normal to font-bold, text-xl */}
                   <span className="text-xl font-bold leading-[1.6] text-white">
-                    {item.name}
+                    <WaveText text={item.name} />
                   </span>
                   {/* change text color */}
                   <span className=" text-sm leading-[1.6] text-white-200 font-normal">
-                    {item.title}
+                    <WaveText text={item.title} />
                   </span>
                 </span>
               </div>
