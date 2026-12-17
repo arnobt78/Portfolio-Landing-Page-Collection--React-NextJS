@@ -11,12 +11,6 @@ A single-page developer portfolio for learning how to combine Next.js, React, Ty
 
 **Live Demo:** [portfolio-ui-1.vercel.app](https://portfolio-ui-1.vercel.app/)
 
----
-
-## Screenshots
-
-These original screenshot links are preserved from the earlier project. GitHub returned 404 when they were checked, so they may not display until the attachments are restored. They were captured before later design updates; the current live page may differ.
-
 ![Screenshot 2026-03-07 at 11 13 18](https://github.com/user-attachments/assets/afee8403-1f15-4d76-b2f9-62b650c35732)
 ![Screenshot 2026-03-07 at 11 13 41](https://github.com/user-attachments/assets/7d8063d4-59ce-466a-ad29-5c093cf440a2)
 ![Screenshot 2026-03-07 at 11 13 59](https://github.com/user-attachments/assets/4c90e0f7-eb2f-447b-8f48-ab6207a4a6a5)
@@ -55,8 +49,6 @@ The page introduces a fictional developer and demonstrates common portfolio sect
 - Four sample project cards, technology icons, and links to the maintainer’s portfolio.
 - A scrolling testimonial strip, company logos, work-experience cards, and approach cards.
 - A contact section that opens the visitor’s email application.
-
-The named projects, testimonials, companies, and work history are demonstration content. Project-card actions currently open [Arnob Mahmud’s portfolio](https://www.arnobmahmud.com/), not four separate project demos. The footer opens `contact@jsmastery.pro`; the copy button copies `hsu@jsmastery.pro`. Replace both addresses before personal use.
 
 ---
 
@@ -192,7 +184,7 @@ Next.js handles the framework’s page and asset requests. The application does 
 2. Update the hero text in `components/Hero.tsx` and the metadata base and Open Graph URL in `app/layout.tsx`.
 3. Add images to `public/` and reference them with paths such as `/my-project.svg`. Keep attribution for any third-party assets you retain.
 4. Update the project-action URL in `components/RecentProjects.tsx`. The sample `link` values in `data/index.ts` are not currently used by those actions.
-5. Replace the copy address in `components/ui/BentoGrid.tsx` and the `mailto:` address in `components/Footer.tsx`. The footer’s social icons are currently displayed as icons, not configured social links.
+5. Update `contactEmail` in `data/index.ts` to change both the copy action and the `mailto:` link. The footer’s social icons are currently displayed as icons, not configured social links.
 6. Review colors, sizing, and breakpoints in `app/globals.css`, `tailwind.config.ts`, and the components before deploying.
 
 ---

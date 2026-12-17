@@ -1,3 +1,6 @@
+/** Shared contact address for the copy action and mail link. */
+export const contactEmail = "contact@arnobmahmud.com";
+
 /** Main nav links; used by FloatingNav for #about, #projects, #testimonials, #contact. */
 export const navItems = [
   { name: "About", link: "#about" },
@@ -186,7 +189,7 @@ export const workExperience = [
   },
   {
     id: 2,
-    title: "Mobile App Dev - JSM Tech",
+    title: "Mobile App Developer",
     desc: "Designed and developed mobile app for both iOS & Android platforms using React Native.",
     className: "md:col-span-2", // change to md:col-span-2
     thumbnail: "/exp2.svg",
