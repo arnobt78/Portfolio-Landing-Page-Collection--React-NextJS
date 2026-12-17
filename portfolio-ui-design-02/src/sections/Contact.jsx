@@ -51,7 +51,7 @@ const Contact = () => {
           from_name: formData.name,
           to_name: "John Doe",
           from_email: formData.email,
-          to_email: "johndoe@email.com",
+          to_email: "contact@arnobmahmud.com",
           message: formData.message,
         },
         publicKey,

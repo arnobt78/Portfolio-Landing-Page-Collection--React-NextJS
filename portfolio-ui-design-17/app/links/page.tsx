@@ -41,7 +41,7 @@ export default function LinksPage() {
             <Button href="/" variant="primary">
               View my full website
             </Button>
-            <Button href="mailto:braydon@coyer.net" variant="secondary">
+            <Button href="mailto:contact@arnobmahmud.com" variant="secondary">
               Email me
             </Button>
           </div>

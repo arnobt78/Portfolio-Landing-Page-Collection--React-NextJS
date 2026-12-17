@@ -20,7 +20,7 @@ export default function Footer() {
         </li>
         <li style={{ display: 'flex', flexDirection: 'column' }}>
           <h4 style={{ fontWeight: 600, fontSize: 12, lineHeight: '24px', textTransform: 'uppercase', color: 'rgba(255,255,255,0.4)', margin: '0 0 16px' }}>Email</h4>
-          <a href="mailto:contact@johndoe.com" style={{ fontSize: 18, lineHeight: '30px', color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>contact@johndoe.com</a>
+          <a href="mailto:contact@arnobmahmud.com" style={{ fontSize: 18, lineHeight: '30px', color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>contact@arnobmahmud.com</a>
         </li>
       </ul>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap' }}>

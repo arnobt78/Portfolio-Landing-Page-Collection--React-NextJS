@@ -46,7 +46,7 @@ const socialLinks: SocialLink[] = [
     icon: Linkedin,
   },
   { name: "WhatsApp", url: "https://wa.me/+1234567890", icon: FaWhatsapp },
-  { name: "Email", url: "mailto:john@doe.com", icon: Mail },
+  { name: "Email", url: "mailto:contact@arnobmahmud.com", icon: Mail },
 ];
 
 const actionButtons: ActionButton[] = [

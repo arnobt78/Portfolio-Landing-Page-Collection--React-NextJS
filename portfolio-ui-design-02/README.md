@@ -1,4 +1,4 @@
-# Portfolio Landing Page 2 - React, Vite, JavaScript, Three.js, TailwindCSS Frontend Project
+# Portfolio UI Design 2 - React, Vite, JavaScript, Three.js, TailwindCSS Frontend Project
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![React](https://img.shields.io/badge/React-19.0-blue)](https://react.dev/)
@@ -209,7 +209,7 @@ await emailjs.send(
     from_name: formData.name,
     to_name: "John Doe",
     from_email: formData.email,
-    to_email: "johndoe@email.com",
+    to_email: "contact@arnobmahmud.com",
     message: formData.message,
   },
   import.meta.env.VITE_EMAILJS_PUBLIC_KEY,

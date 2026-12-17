@@ -38,11 +38,7 @@ export function CalendarBento() {
     0,
   ).getDate();
 
-  const bookingLink = `https://cal.com/braydon-coyer-8ayx8q/30min?month=${currentYear}-${(
-    currentDate.getMonth() + 1
-  )
-    .toString()
-    .padStart(2, "0")}`;
+  const bookingLink = "mailto:contact@arnobmahmud.com?subject=Call%20request";
 
   const renderCalendarDays = () => {
     const days: React.ReactNode[] = [
@@ -68,7 +64,7 @@ export function CalendarBento() {
     <BentoCard height="h-[220px]" linkTo={bookingLink}>
       <div className="group grid h-full grid-cols-12 gap-5">
         <div className="col-span-5 text-balance md:col-span-5">
-          <h2 className="mb-4 text-base font-medium">Book a call with me</h2>
+          <h2 className="mb-4 text-base font-medium">Request a call by email</h2>
           <p className="mb-2 text-text-secondary">
             I&apos;d love to chat even if there&apos;s no agenda!
           </p>

@@ -12,7 +12,7 @@ export const USER_DETAILS = {
   names: "John Doe",
   title: "Full Stack Developer (MERN)",
   bio: "Aspiring MERN Stack Developer with a strong command of Data Structures, Algorithms, and Object-Oriented Programming concepts. Passionate about solving complex problems and building scalable, user-friendly web applications.",
-  email: "abhinavsingh280803@gmail.com",
+  email: "contact@arnobmahmud.com",
 
   profileImage: profileImg,
   socialMatches: [
@@ -36,7 +36,7 @@ export const USER_DETAILS = {
     },
     {
       id: "email",
-      link: "mailto:john@deo.com",
+      link: "mailto:contact@arnobmahmud.com",
       icon: FaEnvelope,
       label: "Email",
     },

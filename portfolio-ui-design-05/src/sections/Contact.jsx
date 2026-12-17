@@ -50,8 +50,8 @@ const Contact = () => {
             <div className="social-link">
               <h2>E-mail</h2>
               <div className="w-full h-px my-2 bg-white/30" />
-              <p className="text-xl tracking-wider lowercase md:text-2xl lg:text-3xl">
-                JohnDoe@gmail.com
+              <p className="text-base tracking-normal lowercase break-all sm:text-xl sm:tracking-wider md:text-2xl lg:text-3xl">
+                contact@arnobmahmud.com
               </p>
             </div>
             <div className="social-link">

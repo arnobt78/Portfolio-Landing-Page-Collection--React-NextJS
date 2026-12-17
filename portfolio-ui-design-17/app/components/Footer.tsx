@@ -34,8 +34,8 @@ const footerSections: FooterSection[] = [
       { href: "/toolbox", label: "Toolbox" },
       { href: "/speaking", label: "Speaking" },
       {
-        href: "https://braydoncoyer.lemonsqueezy.com/",
-        label: "Products",
+        href: "https://www.arnobmahmud.com/",
+        label: "Portfolio",
         isExternal: true,
       },
       { href: "/community-wall", label: "Community Wall" },

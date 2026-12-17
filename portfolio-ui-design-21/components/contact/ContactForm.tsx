@@ -98,8 +98,8 @@ const ContactForm = () => {
     {
       icon: Mail,
       title: "Primary Email",
-      value: "john@doe.com",
-      link: "mailto:john@doe.com",
+      value: "contact@arnobmahmud.com",
+      link: "mailto:contact@arnobmahmud.com",
     },
     {
       icon: Phone,
@@ -334,7 +334,7 @@ const ContactForm = () => {
                       size="lg"
                       className="w-full justify-start border-border-light hover:border-primary hover:bg-primary/10"
                     >
-                      <a href="mailto:john@doe.com">
+                      <a href="mailto:contact@arnobmahmud.com">
                         <Mail className="mr-3 w-5 h-5" />
                         Send Direct Email
                       </a>

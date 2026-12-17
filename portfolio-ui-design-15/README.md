@@ -1,4 +1,4 @@
-# Portfolio Landing Page 15 - React, Vite, JavaScript, TailwindCSS, Framer Motion Frontend Project
+# Portfolio UI Design 15 - React, Vite, JavaScript, TailwindCSS, Framer Motion Frontend Project
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![React](https://img.shields.io/badge/React-19.2-blue)](https://react.dev/)

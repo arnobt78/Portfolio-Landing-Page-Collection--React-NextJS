@@ -55,8 +55,8 @@ const Footer = () => {
       <div className="app__footer-cards">
         <div className="app__footer-card ">
           <img src={images.email} alt="email" />
-          <a href="mailto:john@doe.com" className="p-text">
-            john@doe.com
+          <a href="mailto:contact@arnobmahmud.com" className="p-text">
+            contact@arnobmahmud.com
           </a>
         </div>
         <div className="app__footer-card">

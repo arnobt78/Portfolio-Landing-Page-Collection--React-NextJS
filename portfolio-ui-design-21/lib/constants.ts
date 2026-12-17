@@ -15,14 +15,14 @@ import {
 
 /** Profile and contact info used across the site (footer, about, contact sections, etc.) */
 export const PERSONAL_INFO = {
-  name: "JohnDev",
-  fullName: "Landry Simo",
+  name: "John Doe",
+  fullName: "John Doe",
   title: "Développeur Full-Stack",
   subtitle: "Full-Stack Developer & UI/UX Enthusiast",
-  email: "john@doe.com",
-  github: "https://github.com/Johnkode",
-  linkedin: "https://www.linkedin.com/in/Johnkode/",
-  twitter: "https://x.com/Johnkode",
+  email: "contact@arnobmahmud.com",
+  github: "https://github.com/arnobt78",
+  linkedin: "https://www.linkedin.com/",
+  twitter: "https://x.com/",
   location: "Douala, Cameroun",
   bio: "Développeur passionné avec plus de 4 ans d'expérience dans la création d'applications web et mobiles performantes",
   tagline:
@@ -139,8 +139,8 @@ export const CONTACT_INFO = [
   {
     icon: Mail,
     title: "Email",
-    value: "contact@starland9.dev",
-    href: "mailto:contact@starland9.dev",
+    value: "contact@arnobmahmud.com",
+    href: "mailto:contact@arnobmahmud.com",
   },
   {
     icon: Phone,

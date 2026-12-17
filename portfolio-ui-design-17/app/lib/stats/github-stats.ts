@@ -7,8 +7,8 @@
 import { unstable_cache } from "next/cache";
 import type { GitHubStats, ContributionData } from "./types";
 
-const GITHUB_REPO = "braydoncoyer/braydoncoyer.dev";
-const GITHUB_USERNAME = "braydoncoyer";
+const GITHUB_REPO = "arnobt78/Portfolio-Landing-Page-Collection--React-NextJS";
+const GITHUB_USERNAME = "arnobt78";
 
 /** Fetches last 365 days of contribution calendar via GitHub GraphQL API. */
 async function fetchContributions(token: string): Promise<ContributionData | null> {
