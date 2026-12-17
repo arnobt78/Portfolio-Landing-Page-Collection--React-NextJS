@@ -1,4 +1,4 @@
-# Portfolio Landing Page 5 - React, Vite, TailwindCSS, GSAP, Three.js, JavaScript Frontend Project
+# Portfolio UI Design 5 - React, Vite, TailwindCSS, GSAP, Three.js, JavaScript Frontend Project
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![React](https://img.shields.io/badge/React-19.1.0-blue)](https://react.dev/)

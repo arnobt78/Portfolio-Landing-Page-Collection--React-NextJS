@@ -1,4 +1,4 @@
-# Portfolio Landing Page 3 - React, Vite, TailwindCSS, Three.js, React Three Fiber, Framer Motion, Javascript Frontend Project
+# Portfolio UI Design 3 - React, Vite, TailwindCSS, Three.js, React Three Fiber, Framer Motion, Javascript Frontend Project
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![React](https://img.shields.io/badge/React-18.2.0-blue)](https://react.dev/)

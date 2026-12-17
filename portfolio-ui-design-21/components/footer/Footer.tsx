@@ -48,7 +48,7 @@ const Footer = () => {
     },
     {
       name: "Email",
-      href: "mailto:john@doe.com",
+      href: "mailto:contact@arnobmahmud.com",
       icon: Mail,
       color: "hover:text-primary",
     },

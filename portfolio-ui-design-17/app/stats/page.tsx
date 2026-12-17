@@ -228,7 +228,7 @@ export default async function StatsPage() {
           <GridWrapper>
             <StatsSectionHeader
               title="Performance"
-              description="Lighthouse scores for site speed and accessibility"
+              description="Lighthouse scores for arnobmahmud.com speed and accessibility"
               delay={1.2}
             />
             <div className="grid grid-cols-1 gap-2 md:grid-cols-12">

@@ -14,7 +14,7 @@ const softwareData: SoftwareDataItem[] = [
   {
     title: "Raycast",
     imgSrc: "/raycast_logo.png",
-    link: "https://raycast.com/?via=braydon",
+    link: "https://raycast.com/",
   },
   {
     title: "Arc",

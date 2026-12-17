@@ -14,8 +14,8 @@ const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "john@doe.com",
-    href: "mailto:john@doe.com",
+    value: "contact@arnobmahmud.com",
+    href: "mailto:contact@arnobmahmud.com",
   },
   {
     icon: Phone,

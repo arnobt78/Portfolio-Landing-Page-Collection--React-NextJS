@@ -154,7 +154,7 @@ const dataportfolio = [{
 
 /** Contact page: display email/phone, blurb, and EmailJS IDs (service, template, user). Set these for real form delivery. */
 const contactConfig = {
-    YOUR_EMAIL: "name@domain.com",
+    YOUR_EMAIL: "contact@arnobmahmud.com",
     YOUR_FONE: "(555)123-4567",
     description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi vehicula eu nunc et sollicitudin. Cras pulvinar, nisi at imperdiet pharetra. ",
     // Create an emailjs.com account 

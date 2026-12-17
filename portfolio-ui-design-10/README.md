@@ -1,4 +1,4 @@
-# Portfolio Landing Page 10 - React, Vite, JavaScript, TailwindCSS Frontend Project
+# Portfolio UI Design 10 - React, Vite, JavaScript, TailwindCSS Frontend Project
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![React](https://img.shields.io/badge/React-19-blue)](https://react.dev/)

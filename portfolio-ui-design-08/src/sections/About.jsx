@@ -28,7 +28,7 @@ const About = () => {
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText('john@doe.com');
+      await navigator.clipboard.writeText('contact@arnobmahmud.com');
       setCopyStatus('Email copied.');
     } catch {
       setCopyStatus('Unable to copy. Please select the email address.');
@@ -116,7 +116,7 @@ const About = () => {
               <p className="grid-subtext text-center">Contact me</p>
               <button type="button" className="copy-container mx-auto" onClick={handleCopy} aria-label="Copy email address">
                 <img src={copyStatus === 'Email copied.' ? 'assets/tick.svg' : 'assets/copy.svg'} alt="" />
-                <span className="lg:text-2xl md:text-xl font-medium text-gray_gradient text-white">john@doe.com</span>
+                <span className="lg:text-2xl md:text-xl font-medium text-gray_gradient text-white">contact@arnobmahmud.com</span>
               </button>
               <p role="status" className="text-center text-white-600">{copyStatus}</p>
             </div>

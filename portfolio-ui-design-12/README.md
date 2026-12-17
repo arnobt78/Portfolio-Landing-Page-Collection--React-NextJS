@@ -1,4 +1,4 @@
-# Portfolio Landing Page 12 - React, Vite, JavaScript, Three.js Frontend Project
+# Portfolio UI Design 12 - React, Vite, JavaScript, Three.js Frontend Project
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF)](https://vite.dev/)

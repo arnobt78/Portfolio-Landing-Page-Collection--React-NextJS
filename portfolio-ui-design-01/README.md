@@ -1,4 +1,4 @@
-# Portfolio Landing Page 1 – Next.js, React, TypeScript, Tailwind CSS, Framer Motion, Three.js, 3D Globe, Frontend Project
+# Portfolio UI Design 1 – Next.js, React, TypeScript, Tailwind CSS, Framer Motion, Three.js, 3D Globe, Frontend Project
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Next.js 16.4.6](https://img.shields.io/badge/Next.js-16.4.6-black)](https://nextjs.org/)
@@ -56,17 +56,17 @@ The page introduces a fictional developer and demonstrates common portfolio sect
 
 The versions below are the resolved versions in `package-lock.json`. The ranges in `package.json` may permit other compatible versions after a deliberate update.
 
-| Technology | Version | Purpose |
-| --- | --- | --- |
-| [Next.js](https://nextjs.org/docs) | 16.4.6 | App Router, page rendering, metadata, and local images |
-| [React](https://react.dev/learn) | 19.3.1 | Components and client-side interaction |
-| [TypeScript](https://www.typescriptlang.org/docs/) | 5.9.3 | Type checking for components and data |
-| [Tailwind CSS](https://v3.tailwindcss.com/docs) | 3.4.19 | Responsive utility classes and custom animations |
-| [Framer Motion](https://motion.dev/docs/react) | 14.14.0 | Motion values and animated interface components |
-| [Three.js](https://threejs.org/docs/) | 0.187.0 | 3D rendering for the globe and visual effects |
-| [React Three Fiber](https://r3f.docs.pmnd.rs/) | 9.8.2 | React integration for Three.js scenes |
-| [three-globe](https://github.com/vasturiano/three-globe) | 2.45.6 | Globe geometry, arcs, points, and rings |
-| [next-themes](https://github.com/pacocoursey/next-themes) | 0.4.6 | Theme provider configured for dark and system themes |
+| Technology                                                | Version | Purpose                                                |
+| --------------------------------------------------------- | ------- | ------------------------------------------------------ |
+| [Next.js](https://nextjs.org/docs)                        | 16.4.6  | App Router, page rendering, metadata, and local images |
+| [React](https://react.dev/learn)                          | 19.3.1  | Components and client-side interaction                 |
+| [TypeScript](https://www.typescriptlang.org/docs/)        | 5.9.3   | Type checking for components and data                  |
+| [Tailwind CSS](https://v3.tailwindcss.com/docs)           | 3.4.19  | Responsive utility classes and custom animations       |
+| [Framer Motion](https://motion.dev/docs/react)            | 14.14.0 | Motion values and animated interface components        |
+| [Three.js](https://threejs.org/docs/)                     | 0.187.0 | 3D rendering for the globe and visual effects          |
+| [React Three Fiber](https://r3f.docs.pmnd.rs/)            | 9.8.2   | React integration for Three.js scenes                  |
+| [three-globe](https://github.com/vasturiano/three-globe)  | 2.45.6  | Globe geometry, arcs, points, and rings                |
+| [next-themes](https://github.com/pacocoursey/next-themes) | 0.4.6   | Theme provider configured for dark and system themes   |
 
 `ScrollReveal` also uses the browser’s Intersection Observer and Web Animations APIs. `react-lottie` renders the copy-button confetti; React Icons supplies interface icons.
 
@@ -129,12 +129,12 @@ To check a production build locally, run `npm run build` followed by `npm run st
 
 The repository includes `.env.example` with Sentry placeholders. Although `@sentry/nextjs` is installed, this project does not currently initialize Sentry or configure its build integration. Setting these values alone will not enable monitoring or source-map uploads.
 
-| Placeholder | Purpose if you later integrate Sentry |
-| --- | --- |
-| `SENTRY_AUTH_TOKEN` | Private token for authorized build-time operations, such as source-map upload |
-| `SENTRY_ORG` | Sentry organization slug |
-| `SENTRY_PROJECT` | Sentry project slug |
-| `NEXT_PUBLIC_SENTRY_DSN` | Public client DSN, if your integration explicitly reads it |
+| Placeholder              | Purpose if you later integrate Sentry                                         |
+| ------------------------ | ----------------------------------------------------------------------------- |
+| `SENTRY_AUTH_TOKEN`      | Private token for authorized build-time operations, such as source-map upload |
+| `SENTRY_ORG`             | Sentry organization slug                                                      |
+| `SENTRY_PROJECT`         | Sentry project slug                                                           |
+| `NEXT_PUBLIC_SENTRY_DSN` | Public client DSN, if your integration explicitly reads it                    |
 
 To add monitoring, create a Sentry account and Next.js project, then follow [Sentry’s Next.js setup guide](https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/). Obtain the DSN from the project’s client keys and an appropriately scoped token from Sentry’s token settings. Configure the SDK and build integration as described there; these are additional implementation steps.
 
@@ -144,12 +144,12 @@ If you add configuration, store local values in `.env.local` and production valu
 
 ## Scripts
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Starts the Next.js development server using webpack |
+| Command         | What it does                                                            |
+| --------------- | ----------------------------------------------------------------------- |
+| `npm run dev`   | Starts the Next.js development server using webpack                     |
 | `npm run build` | Creates the production build using webpack and runs Next.js type checks |
-| `npm run start` | Serves an existing production build |
-| `npm run lint` | Runs ESLint over the project |
+| `npm run start` | Serves an existing production build                                     |
+| `npm run lint`  | Runs ESLint over the project                                            |
 
 There is no test script in this project’s `package.json`.
 
@@ -234,7 +234,9 @@ export function AboutButton() {
       title="Show my work"
       icon={<span aria-hidden="true">→</span>}
       position="right"
-      handleClick={() => { window.location.hash = "about"; }}
+      handleClick={() => {
+        window.location.hash = "about";
+      }}
     />
   );
 }
@@ -246,10 +248,14 @@ To reuse the floating navigation, pass section names and matching anchor links:
 import { FloatingNav } from "@/components/ui/FloatingNavbar";
 
 export function PortfolioNavigation() {
-  return <FloatingNav navItems={[
-    { name: "About", link: "#about" },
-    { name: "Contact", link: "#contact" },
-  ]} />;
+  return (
+    <FloatingNav
+      navItems={[
+        { name: "About", link: "#about" },
+        { name: "Contact", link: "#contact" },
+      ]}
+    />
+  );
 }
 ```
 

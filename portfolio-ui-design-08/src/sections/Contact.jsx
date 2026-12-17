@@ -37,7 +37,7 @@ const Contact = () => {
         from_name: form.name,
         to_name: 'John Doe',
         from_email: form.email,
-        to_email: 'john@doe.com',
+        to_email: 'contact@arnobmahmud.com',
         message: form.message,
       }, publicKey);
       setForm({ name: '', email: '', message: '' });

@@ -1,4 +1,4 @@
-# Portfolio Landing Page 18 - Next.js, TypeScript, TailwindCSS, Framer Motion Frontend Project
+# Portfolio UI Design 18 - Next.js, TypeScript, TailwindCSS, Framer Motion Frontend Project
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Next.js](https://img.shields.io/badge/Next.js-16.4.6-black)](https://nextjs.org/)

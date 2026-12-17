@@ -31,7 +31,7 @@ export default function Form() {
 
   const onSubmit = () => {
     toast.info(
-      "Form submissions are demo-only here. Please check out the final code repo to enable it. If you want to connect you can reach out to me via john@doe.com.",
+      "Form submissions are demo-only here. Please check out the final code repo to enable it. If you want to connect you can reach out to me via contact@arnobmahmud.com.",
     );
   };
 
@@ -41,7 +41,7 @@ export default function Form() {
       {/* Prevent native GET submission from exposing a draft in the URL without JavaScript. */}
       <noscript>
         <style>{'.js-contact-form { display: none !important; }'}</style>
-        <p className="text-center">This demo form requires JavaScript. You can email <a href="mailto:john@doe.com">john@doe.com</a> instead.</p>
+        <p className="text-center">This demo form requires JavaScript. You can email <a href="mailto:contact@arnobmahmud.com">contact@arnobmahmud.com</a> instead.</p>
       </noscript>
       {/* Framer Motion variants for staggered field appearance */}
       <motion.form

@@ -84,7 +84,7 @@ export const portfolioData: PortfolioData = {
     },
     {
       platform: "Email",
-      url: "mailto:john@doe",
+      url: "mailto:contact@arnobmahmud.com",
       icon: "Mail",
     },
   ],

@@ -163,8 +163,8 @@ const Navbar = () => {
         >
           <div className="font-light">
             <p className="tracking-wider text-white/50">E-mail</p>
-            <p className="text-xl tracking-widest lowercase text-pretty">
-              JohnDoe@gmail.com
+            <p className="text-base tracking-normal lowercase break-all sm:text-xl sm:tracking-widest">
+              contact@arnobmahmud.com
             </p>
           </div>
           <div className="font-light">

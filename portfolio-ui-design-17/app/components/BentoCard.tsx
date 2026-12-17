@@ -69,8 +69,8 @@ export function BentoCard({
     ) : (
       <a
         href={linkTo}
-        target="_blank"
-        rel="noopener noreferrer"
+        target={linkTo.startsWith("mailto:") ? undefined : "_blank"}
+        rel={linkTo.startsWith("mailto:") ? undefined : "noopener noreferrer"}
         className="block"
       >
         {cardContent}

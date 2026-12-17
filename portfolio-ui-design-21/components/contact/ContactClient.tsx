@@ -105,8 +105,8 @@ const ContactClient = () => {
     {
       icon: Mail,
       title: "Email Principal",
-      value: "john@doe.com",
-      link: "mailto:john@doe.com",
+      value: "contact@arnobmahmud.com",
+      link: "mailto:contact@arnobmahmud.com",
     },
     {
       icon: Phone,
@@ -159,7 +159,7 @@ const ContactClient = () => {
               {/* A native GET submission would put the contact draft in the URL. */}
               <noscript>
                 <style>{".contact-form-js-only { display: none !important; }"}</style>
-                <p>JavaScript is required for this form. You can email <a href="mailto:john@doe.com">john@doe.com</a> instead.</p>
+                <p>JavaScript is required for this form. You can email <a href="mailto:contact@arnobmahmud.com">contact@arnobmahmud.com</a> instead.</p>
               </noscript>
               <AppearOnScroll>
                 <form onSubmit={handleSubmit} className="contact-form-js-only space-y-6">
