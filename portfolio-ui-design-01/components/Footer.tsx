@@ -2,7 +2,7 @@ import { ScrollReveal, WaveText } from "./ui/ScrollReveal";
 import { FaLocationArrow } from "react-icons/fa6";
 import Image from "next/image";
 
-import { socialMedia } from "@/data";
+import { contactEmail, socialMedia } from "@/data";
 import MagicButton from "./MagicButton";
 
 /**
@@ -32,7 +32,7 @@ const Footer = () => {
           <WaveText text="Reach out to me today and let's discuss how I can help you achieve your goals." />
         </p>
         </ScrollReveal>
-        <a href="mailto:contact@jsmastery.pro">
+        <a href={`mailto:${contactEmail}`}>
           <MagicButton
             title="Let's get in touch"
             icon={<FaLocationArrow />}

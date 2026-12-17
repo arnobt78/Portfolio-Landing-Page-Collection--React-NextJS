@@ -59,7 +59,7 @@ portfolio-landing-page-collection/
 └── README.md                 # Collection index
 ```
 
-Individual project READMEs include screenshot links. Start with [Project 01’s walkthrough and screenshots](portfolio-ui-design-01/README.md#screenshots); its preserved attachment URLs returned 404 when checked.
+Individual project READMEs include screenshot links. Start with [Project 01’s walkthrough and screenshots](portfolio-ui-design-01/README.md).
 
 ---
 

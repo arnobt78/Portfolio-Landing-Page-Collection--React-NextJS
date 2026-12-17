@@ -6,6 +6,7 @@ import { IoCopyOutline } from "react-icons/io5";
 import Lottie from "react-lottie";
 
 import { cn } from "@/lib/utils";
+import { contactEmail } from "@/data";
 
 import { BackgroundGradientAnimation } from "./GradientBg";
 import GridGlobe from "./GridGlobe";
@@ -77,7 +78,7 @@ export const BentoGridItem = ({
   const handleCopy = async () => {
     setCopyError(false);
     try {
-      await navigator.clipboard.writeText("hsu@jsmastery.pro");
+      await navigator.clipboard.writeText(contactEmail);
       setCopied(true);
     } catch {
       setCopied(false);
