@@ -45,12 +45,12 @@ export default function Testimonial() {
       <p className="mt-3 text-neutral-400">Illustrative feedback shown as part of this demo.</p>
       <div data-reveal="rise" className="relative flex flex-col items-center justify-center w-full mt-12 overflow-hidden">
         {/* First row scrolls left; second row scrolls right (reverse) */}
-        <Marquee pauseOnHover tabIndex={0} aria-label="Sample testimonials, first row" className="[--duration:20s]">
+        <Marquee pauseOnHover role="region" tabIndex={0} aria-label="Sample testimonials, first row" className="[--duration:20s]">
           {firstRow.map((review) => (
             <ReviewCard key={review.username} {...review} />
           ))}
         </Marquee>
-        <Marquee reverse pauseOnHover tabIndex={0} aria-label="Sample testimonials, second row" className="[--duration:20s]">
+        <Marquee reverse pauseOnHover role="region" tabIndex={0} aria-label="Sample testimonials, second row" className="[--duration:20s]">
           {secondRow.map((review) => (
             <ReviewCard key={review.username} {...review} />
           ))}

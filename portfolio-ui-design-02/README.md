@@ -162,7 +162,8 @@ import { FlipWords } from "./components/FlipWords";
 1. Import the collection's GitHub repository as a **separate Vercel project**.
 2. Select **`portfolio-ui-design-02`** as the root directory and choose the **Vite** preset.
 3. Use Node 26, the default `npm run build` build command and `dist` output directory. Leave the optional EmailJS variables unset for demo mode.
-4. Deploy, test the published page, and assign the desired `portfolio-ui-2.vercel.app` domain if Vercel confirms it is available.
+4. Once Vercel confirms your domain, update the canonical, Open Graph and Twitter URLs in `index.html` to that domain, including the preview image URLs. Use `portfolio-ui-2.vercel.app` only if it is available to your project.
+5. Deploy and test the published page and social metadata.
 
 A successful local build does not confirm the Vercel account settings, domain ownership or live deployment.
 

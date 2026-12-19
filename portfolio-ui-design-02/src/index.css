@@ -151,6 +151,11 @@ body {
   .demo-marquee { overflow-x: auto; }
   .demo-marquee-track { animation: none !important; }
   .demo-marquee-track + .demo-marquee-track { display: none; }
+  .animate-orbit {
+    animation: none !important;
+    transform: rotate(calc(var(--angle) * 1deg))
+      translateY(calc(var(--radius) * 1px)) rotate(calc(var(--angle) * -1deg));
+  }
   *, *::before, *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
