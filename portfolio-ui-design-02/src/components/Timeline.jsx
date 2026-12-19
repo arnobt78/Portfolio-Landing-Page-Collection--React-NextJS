@@ -3,7 +3,7 @@
  * Uses useScroll + useTransform to animate gradient line height based on scroll position.
  */
 "use client";
-import { useScroll, useTransform, motion } from "framer-motion";
+import { useScroll, useTransform, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 export const Timeline = ({ data }) => {
@@ -29,11 +29,14 @@ export const Timeline = ({ data }) => {
 
   return (
     <div className="c-space section-spacing" ref={containerRef}>
-      <h2 className="text-heading">My Work Experience</h2>
+      <h2 data-reveal="up" className="text-heading">Sample Experience</h2>
+      <p className="mt-3 text-neutral-400">Illustrative experience for this portfolio demo.</p>
       <div ref={ref} className="relative pb-20">
         {data.map((item, index) => (
           <div
             key={index}
+            data-reveal={index % 2 ? "right" : "left"}
+            data-reveal-delay={(index % 3) * 70}
             className="flex justify-start pt-10 md:pt-40 md:gap-10"
           >
             <div className="sticky z-40 flex flex-col items-center self-start max-w-xs md:flex-row top-40 lg:max-w-sm md:w-full">

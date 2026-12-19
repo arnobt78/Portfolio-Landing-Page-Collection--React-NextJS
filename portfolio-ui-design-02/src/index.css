@@ -143,3 +143,18 @@ body {
 .field-input-focus {
   @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20;
 }
+
+.demo-marquee { width: 100%; min-width: 0; }
+
+/* Keep content and controls still for visitors who request reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .demo-marquee { overflow-x: auto; }
+  .demo-marquee-track { animation: none !important; }
+  .demo-marquee-track + .demo-marquee-track { display: none; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

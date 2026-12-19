@@ -1,36 +1,28 @@
+import useReducedMotion from "../hooks/useReducedMotion";
 /**
  * FlipWords - cycles through words with blur/scale exit animation.
  * Each word animates in; after duration, exits with blur and next word appears.
  */
 "use client";
-import { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { twMerge } from "tailwind-merge";
 
 export const FlipWords = ({ words, duration = 3000, className }) => {
+  const reducedMotion = useReducedMotion();
   const [currentWord, setCurrentWord] = useState(words[0]);
-  const [isAnimating, setIsAnimating] = useState(false);
-
-  // thanks for the fix Julian - https://github.com/Julian-AT
-  const startAnimation = useCallback(() => {
-    const word = words[words.indexOf(currentWord) + 1] || words[0];
-    setCurrentWord(word);
-    setIsAnimating(true);
-  }, [currentWord, words]);
-
   useEffect(() => {
-    if (!isAnimating)
-      setTimeout(() => {
-        startAnimation();
-      }, duration);
-  }, [isAnimating, duration, startAnimation]);
+    if (reducedMotion) return;
+    const timer = setInterval(() => {
+      setCurrentWord((word) => words[(words.indexOf(word) + 1) % words.length]);
+    }, duration);
+    return () => clearInterval(timer);
+  }, [duration, words, reducedMotion]);
+
+  if (reducedMotion) return <span className={className}>{words[0]}</span>;
 
   return (
-    <AnimatePresence
-      onExitComplete={() => {
-        setIsAnimating(false);
-      }}
-    >
+    <AnimatePresence mode="wait">
       <motion.div
         initial={{
           opacity: 0,

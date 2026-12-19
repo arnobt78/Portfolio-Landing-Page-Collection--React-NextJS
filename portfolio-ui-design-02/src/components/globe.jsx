@@ -1,3 +1,4 @@
+import useReducedMotion from "../hooks/useReducedMotion";
 "use client";
 
 /**
@@ -41,6 +42,7 @@ const GLOBE_CONFIG = {
 };
 
 export function Globe({ className, config = GLOBE_CONFIG }) {
+  const reducedMotion = useReducedMotion();
   const phiRef = useRef(0);
   const widthRef = useRef(0);
   const canvasRef = useRef(null);
@@ -87,19 +89,21 @@ export function Globe({ className, config = GLOBE_CONFIG }) {
       width: widthRef.current * 2,
       height: widthRef.current * 2,
       onRender: (state) => {
-        if (!pointerInteracting.current) phiRef.current += 0.005;
+        if (!reducedMotion && pointerInteracting.current === null) phiRef.current += 0.005;
         state.phi = phiRef.current + rs.get();
         state.width = widthRef.current * 2;
         state.height = widthRef.current * 2;
       },
     });
 
-    setTimeout(() => (canvasRef.current.style.opacity = "1"), 0);
+    const canvas = canvasRef.current;
+    const timer = setTimeout(() => { canvas.style.opacity = "1"; }, 0);
     return () => {
+      clearTimeout(timer);
       globe.destroy();
       window.removeEventListener("resize", onResize);
     };
-  }, [rs, config]);
+  }, [rs, config, reducedMotion]);
 
   return (
     <div

@@ -20,7 +20,7 @@ const Footer = () => {
           </a>
         ))}
       </div>
-      <p>© 2025 John Doe. All rights reserved.</p>
+      <p data-reveal="rise">© {new Date().getFullYear()} John Doe. All rights reserved.</p>
     </section>
   );
 };

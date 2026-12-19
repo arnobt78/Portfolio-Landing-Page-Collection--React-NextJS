@@ -41,15 +41,16 @@ const ReviewCard = ({ img, name, username, body }) => {
 export default function Testimonial() {
   return (
     <div className="items-start mt-25 md:mt-35 c-space">
-      <h2 className="text-heading">Hear From My Clients</h2>
-      <div className="relative flex flex-col items-center justify-center w-full mt-12 overflow-hidden">
+      <h2 data-reveal="up" className="text-heading">Sample Testimonials</h2>
+      <p className="mt-3 text-neutral-400">Illustrative feedback shown as part of this demo.</p>
+      <div data-reveal="rise" className="relative flex flex-col items-center justify-center w-full mt-12 overflow-hidden">
         {/* First row scrolls left; second row scrolls right (reverse) */}
-        <Marquee pauseOnHover className="[--duration:20s]">
+        <Marquee pauseOnHover tabIndex={0} aria-label="Sample testimonials, first row" className="[--duration:20s]">
           {firstRow.map((review) => (
             <ReviewCard key={review.username} {...review} />
           ))}
         </Marquee>
-        <Marquee reverse pauseOnHover className="[--duration:20s]">
+        <Marquee reverse pauseOnHover tabIndex={0} aria-label="Sample testimonials, second row" className="[--duration:20s]">
           {secondRow.map((review) => (
             <ReviewCard key={review.username} {...review} />
           ))}

@@ -1,5 +1,7 @@
 # State: collection consolidation
 
+- Latest cycle (2026-12-19): PR #29 was squash-merged as 99b90fe; the prior preview branch was deleted at the user’s request. The approved Project 02 animation and deployment-readiness changes are implemented locally on the recreated `preview-branch`. Node 26 lint, build and audit passed; desktop/mobile Chromium checks covered contact, copy, dialogs, model failure, reduced motion and keyboard scrolling. Independent source review found no remaining material defects. Live Vercel deployment and real email delivery remain unverified. The user authorized final verification, security review, a preview-branch pull request and squash merge, followed by branch cleanup.
+
 - Cycle: C1; stage: project-by-project follow-up; status: project 04 modernization and project 01 remediation validated with open CLI advisories; Human Gate 2 is not ready.
 - Active requirements: REQ-0001 through REQ-0009 in REQUIREMENTS.md.
 - The 21 applications share a root repository; the 21 nested Git directories were removed after approval and verified backup. The user authorized publishing the baseline through a reusable `preview-branch` pull request into `main`.

@@ -6,26 +6,26 @@ import { useState } from "react";
 import { motion } from "motion/react";
 
 /** Reusable nav links - shared between desktop and mobile views */
-function Navigation() {
+function Navigation({ onNavigate }) {
   return (
     <ul className="nav-ul">
       <li className="nav-li">
-        <a className="nav-link" href="#home">
+        <a className="nav-link" onClick={onNavigate} href="#home">
           Home
         </a>
       </li>
       <li className="nav-li">
-        <a className="nav-link" href="#about">
+        <a className="nav-link" onClick={onNavigate} href="#about">
           About
         </a>
       </li>
       <li className="nav-li">
-        <a className="nav-link" href="#work">
+        <a className="nav-link" onClick={onNavigate} href="#work">
           Work
         </a>
       </li>
       <li className="nav-li">
-        <a className="nav-link" href="#contact">
+        <a className="nav-link" onClick={onNavigate} href="#contact">
           Contact
         </a>
       </li>
@@ -46,8 +46,12 @@ const Navbar = () => {
             John Doe
           </a>
           <button
+            type="button"
+            aria-label={isOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={isOpen}
+            aria-controls={isOpen ? "mobile-navigation" : undefined}
             onClick={() => setIsOpen(!isOpen)}
-            className="flex cursor-pointer text-neutral-400 hover:text-white focus:outline-none sm:hidden"
+            className="flex cursor-pointer text-neutral-400 hover:text-white rounded focus-visible:outline-2 focus-visible:outline-lavender sm:hidden"
           >
             <img
               src={isOpen ? "assets/close.svg" : "assets/menu.svg"}
@@ -69,8 +73,8 @@ const Navbar = () => {
           style={{ maxHeight: "100vh" }}
           transition={{ duration: 1 }}
         >
-          <nav className="pb-5">
-            <Navigation />
+          <nav id="mobile-navigation" className="pb-5">
+            <Navigation onNavigate={() => setIsOpen(false)} />
           </nav>
         </motion.div>
       )}

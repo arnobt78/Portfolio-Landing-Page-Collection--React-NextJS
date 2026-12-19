@@ -1,3 +1,4 @@
+import useReducedMotion from "../hooks/useReducedMotion";
 /**
  * ParallaxBackground - layered background with scroll-based parallax effect.
  * Each layer (sky, mountains, planets) moves at different speeds based on scroll progress.
@@ -5,6 +6,7 @@
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 
 const ParallaxBackground = () => {
+  const reducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const x = useSpring(scrollYProgress, { damping: 50 });
   // Map scroll 0–0.5 to different Y offsets for depth illusion
@@ -32,7 +34,7 @@ const ParallaxBackground = () => {
             backgroundImage: "url(/assets/mountain-3.png)",
             backgroundPosition: "bottom",
             backgroundSize: "cover",
-            y: mountain3Y,
+            y: reducedMotion ? 0 : mountain3Y,
           }}
         />
         {/* Planets */}
@@ -42,7 +44,7 @@ const ParallaxBackground = () => {
             backgroundImage: "url(/assets/planets.png)",
             backgroundPosition: "bottom",
             backgroundSize: "cover",
-            x: planetsX,
+            x: reducedMotion ? 0 : planetsX,
           }}
         />
         {/* Mountain Layer 2 */}
@@ -52,7 +54,7 @@ const ParallaxBackground = () => {
             backgroundImage: "url(/assets/mountain-2.png)",
             backgroundPosition: "bottom",
             backgroundSize: "cover",
-            y: mountain2Y,
+            y: reducedMotion ? 0 : mountain2Y,
           }}
         />
         {/* Mountaine Layer 1 */}
@@ -62,7 +64,7 @@ const ParallaxBackground = () => {
             backgroundImage: "url(/assets/mountain-1.png)",
             backgroundPosition: "bottom",
             backgroundSize: "cover",
-            y: mountain1Y,
+            y: reducedMotion ? 0 : mountain1Y,
           }}
         />
       </div>
