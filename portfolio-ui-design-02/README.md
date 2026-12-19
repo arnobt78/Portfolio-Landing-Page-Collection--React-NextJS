@@ -10,7 +10,7 @@
 
 A single-page demo portfolio for learning React, Vite, 3D graphics and scroll animation. It combines an astronaut scene with a project gallery, sample experience and testimonials, and a contact form. Replace the illustrative content before using it as a personal portfolio.
 
-**Live Demo:** [portfolio-ui-2.vercel.app](https://portfolio-ui-2.vercel.app/) (planned; deployment and domain availability have not been verified).
+**Live Demo:** [portfolio-ui-02.vercel.app](https://portfolio-ui-02.vercel.app/)
 
 ![Screenshot 2026-03-07 at 11 20 22](https://github.com/user-attachments/assets/0792a384-54c9-4826-ab2e-4caf0bda7db2)
 ![Screenshot 2026-03-07 at 11 20 46](https://github.com/user-attachments/assets/e9793218-c98e-4285-a650-acfd4d2c4552)
@@ -162,7 +162,7 @@ import { FlipWords } from "./components/FlipWords";
 1. Import the collection's GitHub repository as a **separate Vercel project**.
 2. Select **`portfolio-ui-design-02`** as the root directory and choose the **Vite** preset.
 3. Use Node 26, the default `npm run build` build command and `dist` output directory. Leave the optional EmailJS variables unset for demo mode.
-4. Once Vercel confirms your domain, update the canonical, Open Graph and Twitter URLs in `index.html` to that domain, including the preview image URLs. Use `portfolio-ui-2.vercel.app` only if it is available to your project.
+4. The canonical and social metadata in `index.html` use `portfolio-ui-02.vercel.app`. Update them if you deploy under a different domain.
 5. Deploy and test the published page and social metadata.
 
 A successful local build does not confirm the Vercel account settings, domain ownership or live deployment.
