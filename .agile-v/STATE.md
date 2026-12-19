@@ -1,5 +1,7 @@
 # State: collection consolidation
 
+- Latest update (2026-12-19): PR #31 was squash-merged as d2e6b87 and deployed to Project 02. The user authorized a follow-up to animate the hero word slot to each word’s actual width, verify it, and publish through a preview-branch PR and squash merge before branch cleanup.
+
 - Latest update (2026-12-19): PR #30 was squash-merged as 62bfe03. The user reports Project 02 deployed at `https://portfolio-ui-02.vercel.app/`. The user approved verification and publication of the local preview-branch update to domain references and rotating hero words through a pull request and squash merge, followed by preview-branch cleanup.
 
 - Latest cycle (2026-12-19): PR #29 was squash-merged as 99b90fe; the prior preview branch was deleted at the user’s request. The approved Project 02 animation and deployment-readiness changes are implemented locally on the recreated `preview-branch`. Node 26 lint, build and audit passed; desktop/mobile Chromium checks covered contact, copy, dialogs, model failure, reduced motion and keyboard scrolling. Independent source review found no remaining material defects. Live Vercel deployment and real email delivery remain unverified. The user authorized final verification, security review, a preview-branch pull request and squash merge, followed by branch cleanup.
