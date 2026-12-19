@@ -1,15 +1,16 @@
 # Portfolio UI Design 2 - React, Vite, JavaScript, Three.js, TailwindCSS Frontend Project
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![React](https://img.shields.io/badge/React-19.0-blue)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-6.2-green)](https://vite.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.1-blueviolet)](https://tailwindcss.com/)
-[![Three.js](https://img.shields.io/badge/Three.js-0.173-black)](https://threejs.org/)
-[![Motion](https://img.shields.io/badge/Motion-12.4-purple)](https://motion.dev/)
+[![React 19.3.1](https://img.shields.io/badge/React-19.3.1-149eca)](https://react.dev/)
+[![Vite 8.3.8](https://img.shields.io/badge/Vite-8.3.8-646cff)](https://vite.dev/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES_modules-f7df1e)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![Tailwind CSS 4.3.5](https://img.shields.io/badge/Tailwind_CSS-4.3.5-06b6d4)](https://tailwindcss.com/)
+[![Three.js 0.187.0](https://img.shields.io/badge/Three.js-0.187.0-black)](https://threejs.org/)
+[![Motion 14.14.0](https://img.shields.io/badge/Motion-14.14.0-purple)](https://motion.dev/)
 
-A modern, immersive portfolio template built with React and Vite. Features a 3D astronaut hero, parallax scrolling, interactive globe, animated testimonials, and a contact form powered by EmailJS—all without a backend. Ideal for developers, designers, or anyone looking to showcase their work with a standout single-page site.
+A single-page demo portfolio for learning React, Vite, 3D graphics and scroll animation. It combines an astronaut scene with a project gallery, sample experience and testimonials, and a contact form. Replace the illustrative content before using it as a personal portfolio.
 
-- **Live Demo:** [https://portfolio-ui-2-3d.vercel.app/](https://portfolio-ui-2-3d.vercel.app/)
+**Live Demo:** [portfolio-ui-2.vercel.app](https://portfolio-ui-2.vercel.app/) (planned; deployment and domain availability have not been verified).
 
 ![Screenshot 2026-03-07 at 11 20 22](https://github.com/user-attachments/assets/0792a384-54c9-4826-ab2e-4caf0bda7db2)
 ![Screenshot 2026-03-07 at 11 20 46](https://github.com/user-attachments/assets/e9793218-c98e-4285-a650-acfd4d2c4552)
@@ -18,176 +19,108 @@ A modern, immersive portfolio template built with React and Vite. Features a 3D 
 ![Screenshot 2026-03-07 at 11 21 34](https://github.com/user-attachments/assets/92043c20-11ef-4f87-9ebf-ee6548873db5)
 ![Screenshot 2026-03-07 at 11 22 13](https://github.com/user-attachments/assets/e602e1e1-16f1-4a67-bb7b-1e17e8a6d4d9)
 
-## Table of Contents
+---
 
-- [Overview](#overview)
-- [Features & Functionalities](#features--functionalities)
-- [Technology Stack](#technology-stack)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [Environment Variables](#environment-variables)
-- [Project Walkthrough](#project-walkthrough)
-- [Components Guide](#components-guide)
-- [Reusing Components](#reusing-components)
-- [API & Backend](#api--backend)
+## Contents
+
+- [Features and walkthrough](#features-and-walkthrough)
+- [Technology stack](#technology-stack)
+- [Project structure](#project-structure)
+- [Run locally](#run-locally)
+- [Environment variables and EmailJS](#environment-variables-and-emailjs)
+- [Routes, data and backend](#routes-data-and-backend)
+- [Customize and reuse](#customize-and-reuse)
+- [Deploy on Vercel](#deploy-on-vercel)
+- [Troubleshooting](#troubleshooting)
+- [Security](#security)
 - [Keywords](#keywords)
-- [Conclusion](#conclusion)
 - [License](#license)
 
 ---
 
-## Overview
+## Features and walkthrough
 
-This is a **single-page portfolio** built with React, Vite, and Tailwind CSS. It showcases a developer's projects, experience, testimonials, and contact form with a modern, immersive design featuring **3D graphics** (Three.js), **parallax scrolling**, **animated text**, and **interactive elements**. The project is fully frontend—no backend server required—and uses **EmailJS** for contact form submissions.
+- **Hero:** a Three.js astronaut rendered with React Three Fiber, layered parallax scenery and rotating headline words. If the decorative scene fails, the rest of the portfolio remains available.
+- **About:** responsive cards, draggable labels, an interactive globe, orbiting skills and a button that copies the contact address. The email link remains available when clipboard access fails.
+- **Projects:** sample project rows show a cursor-following preview on hover. “Read More” opens a keyboard-dismissible dialog with details. Empty demo URLs do not produce a live-project link.
+- **Experience and testimonials:** a scroll-linked timeline and two marquee rows present illustrative content, not verified employment or client endorsements.
+- **Contact:** a controlled form uses a demo response by default. With all three optional EmailJS identifiers configured, it sends the entered fields to the configured EmailJS template.
+- **Animation and accessibility:** viewport reveals repeat when sections re-enter view. Reduced-motion preferences disable or simplify movement; testimonial rows remain keyboard-scrollable. Content remains visible if the reveal enhancement is unavailable.
 
----
-
-## Features & Functionalities
-
-| Feature                  | Description                                                                               |
-| ------------------------ | ----------------------------------------------------------------------------------------- |
-| **3D Hero**              | Animated astronaut model (GLB) with mouse-follow camera and floating effect               |
-| **Parallax Background**  | Multi-layer scroll-based parallax (sky, mountains, planets)                               |
-| **FlipWords**            | Cycling headline words with blur/scale animation (e.g., "Secure" → "Modern" → "Scalable") |
-| **Interactive Globe**    | COBE-based 3D globe with drag-to-rotate and city markers                                  |
-| **Orbiting Tech Stack**  | Frameworks displayed in circular orbits (clockwise + counter-clockwise)                   |
-| **Draggable Cards**      | About section cards (SOLID, Design Patterns, etc.) with drag constraints                  |
-| **Project Preview**      | Hover over projects to see floating image that follows cursor                             |
-| **Project Modal**        | "Read More" opens full project details (image, description, tags)                         |
-| **Timeline**             | Scroll-linked work experience timeline with animated progress line                        |
-| **Testimonial Marquee**  | Dual-row infinite scroll of client reviews (pause on hover)                               |
-| **Contact Form**         | EmailJS integration—sends emails without backend                                          |
-| **Particles Background** | Canvas particles with mouse magnetism in Contact section                                  |
-| **Responsive Navbar**    | Fixed header with mobile hamburger menu and smooth animations                             |
+The header links to `#home`, `#about`, `#work` and `#contact`. Mobile navigation closes after choosing a link.
 
 ---
 
-## Technology Stack
+## Technology stack
 
-| Technology            | Purpose                                     |
-| --------------------- | ------------------------------------------- |
-| **React 19**          | UI library                                  |
-| **Vite 6**            | Build tool, dev server, HMR                 |
-| **Tailwind CSS 4**    | Utility-first styling, theme variables      |
-| **Three.js**          | 3D rendering                                |
-| **React Three Fiber** | React renderer for Three.js                 |
-| **@react-three/drei** | Helpers (Float, Html, useProgress, useGLTF) |
-| **Motion**            | Animations (successor to Framer Motion)     |
-| **COBE**              | Lightweight 3D globe (canvas-based)         |
-| **EmailJS**           | Client-side email sending (no backend)      |
-| **Maath**             | Math utilities (easing for 3D)              |
-| **react-responsive**  | Media queries for responsive logic          |
-| **tailwind-merge**    | Merge Tailwind classes without conflicts    |
+Versions are resolved by `package-lock.json`; `package.json` defines compatible ranges.
+
+| Technology | Version | Purpose |
+| --- | --- | --- |
+| React / React DOM | 19.3.1 | Component rendering and state |
+| Vite | 8.3.8 | Development server and production bundling |
+| Tailwind CSS | 4.3.5 | Responsive styling and animation utilities |
+| Three.js | 0.187.0 | WebGL graphics |
+| React Three Fiber / Drei | 9.8.2 / 10.7.9 | React scene integration and 3D helpers |
+| Motion | 14.14.0 | Transitions, springs and scroll-linked effects |
+| COBE | 0.6.5 | Interactive globe |
+| EmailJS browser SDK | 5.0.3 | Optional client-side form delivery |
+
+Intersection Observer and the Web Animations API power viewport reveals. Google Fonts supplies Funnel Display, and Robohash supplies sample testimonial avatars; these resources require network access.
 
 ---
 
-## Project Structure
+## Project structure
 
-```bash
-portfolio-ui-2/
-├── public/
-│   ├── assets/           # SVGs, logos, social icons
-│   ├── models/           # 3D GLB files (astronaut)
-│   ├── vite.svg          # Favicon
-│   └── (sky.jpg, mountain-*.png, planets.png)  # Parallax images
-├── src/
-│   ├── components/      # Reusable UI components
-│   │   ├── Alert.jsx
-│   │   ├── Astronaut.jsx
-│   │   ├── Card.jsx
-│   │   ├── CopyEmailButton.jsx
-│   │   ├── FlipWords.jsx
-│   │   ├── Frameworks.jsx
-│   │   ├── globe.jsx
-│   │   ├── HeroText.jsx
-│   │   ├── Loader.jsx
-│   │   ├── Marquee.jsx
-│   │   ├── OrbitingCircles.jsx
-│   │   ├── parallaxBackground.jsx
-│   │   ├── Particles.jsx
-│   │   ├── Project.jsx
-│   │   └── ProjectDetails.jsx
-│   │   └── Timeline.jsx
-│   ├── sections/        # Page sections
-│   │   ├── About.jsx
-│   │   ├── Contact.jsx
-│   │   ├── Experiences.jsx
-│   │   ├── Footer.jsx
-│   │   ├── Hero.jsx
-│   │   ├── Navbar.jsx
-│   │   ├── Projects.jsx
-│   │   └── Testimonial.jsx
-│   ├── constants/
-│   │   └── index.js     # Projects, socials, experiences, reviews
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css
-├── index.html
-├── vite.config.js
-├── tailwind.config.js
-├── package.json
-└── README.md
+```text
+portfolio-ui-design-02/
+├── public/assets/          # Backgrounds, images, icons and project assets
+├── public/models/          # Astronaut GLB
+├── src/components/         # Reusable UI, animations, globe and 3D scene
+├── src/hooks/              # Reduced-motion preference hook
+├── src/sections/           # Hero, about, projects, experience, reviews and contact
+├── src/constants/index.js  # Sample projects, social links, experience and reviews
+├── src/App.jsx             # Composes the single page
+├── src/main.jsx            # React entry point
+├── src/index.css           # Tailwind theme and global styles
+├── index.html              # Vite HTML entry point
+├── vite.config.js          # React, Tailwind and bundle configuration
+├── package.json            # Scripts and dependency ranges
+└── package-lock.json       # Reproducible npm dependency versions
 ```
 
+The astronaut model is credited to its original creator in `src/components/Astronaut.jsx` and is distributed under CC BY 4.0; retain its attribution when reusing it. The project code's MIT license does not replace third-party asset licenses.
+
 ---
 
-## Getting Started
+## Run locally
 
-### Prerequisites
-
-- **Node.js** 18+ (recommended: 20+)
-- **npm** or **yarn**
-
-### Installation
+Install Node.js **26.x** and npm, then:
 
 ```bash
-# Clone the repository
-git clone <your-repo-url>
-cd portfolio-ui-2
-
-# Install dependencies
-npm install
-
-# Start development server
+git clone https://github.com/arnobt78/Portfolio-Landing-Page-Collection--React-NextJS.git
+cd Portfolio-Landing-Page-Collection--React-NextJS/portfolio-ui-design-02
+npm ci
 npm run dev
 ```
 
-The app runs at `http://localhost:5173` (or the next available port).
+Open the local address printed by Vite, usually `http://localhost:5173/`.
 
-### Build for Production
-
-```bash
-npm run build
-```
-
-Output is in the `dist/` folder. Preview with:
-
-```bash
-npm run preview
-```
-
-### Lint
-
-```bash
-npm run lint
-```
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Create the production site in `dist/` |
+| `npm run preview` | Serve the built site locally |
+| `npm audit` | Check the current dependency advisory database |
 
 ---
 
-## Environment Variables
+## Environment variables and EmailJS
 
-The **Contact form** uses **EmailJS** to send emails. For production, store credentials in environment variables.
+**No environment variables are needed to run or deploy the demo.** Without all three values below, the form says that the message was not sent or stored.
 
-### Step 1: Create EmailJS Account
-
-1. Sign up at [https://www.emailjs.com/](https://www.emailjs.com/)
-2. Create an **Email Service** (e.g., Gmail)
-3. Create an **Email Template** with variables: `{{from_name}}`, `{{from_email}}`, `{{message}}`, etc.
-4. Note your **Service ID**, **Template ID**, and **Public Key**
-
-### Step 2: Create `.env` File
-
-Create `.env` in the project root:
+To enable optional delivery, create an [EmailJS](https://www.emailjs.com/) account, connect an email service, create a template and obtain its service ID, template ID and public key from the EmailJS dashboard. Configure the template to use `from_name`, `from_email`, `to_name`, `to_email` and `message` as appropriate, including its recipient settings. Add these values to a local `.env.local` file or the Vercel project's environment settings:
 
 ```env
 VITE_EMAILJS_SERVICE_ID=your_service_id
@@ -195,274 +128,71 @@ VITE_EMAILJS_TEMPLATE_ID=your_template_id
 VITE_EMAILJS_PUBLIC_KEY=your_public_key
 ```
 
-> **Note:** Vite only exposes variables prefixed with `VITE_` to the client.
-
-### Step 3: Use in Code
-
-In `src/sections/Contact.jsx`, replace hardcoded values:
-
-```jsx
-await emailjs.send(
-  import.meta.env.VITE_EMAILJS_SERVICE_ID,
-  import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-  {
-    from_name: formData.name,
-    to_name: "John Doe",
-    from_email: formData.email,
-    to_email: "contact@arnobmahmud.com",
-    message: formData.message,
-  },
-  import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
-);
-```
-
-### `.env.example` (Optional)
-
-Create `.env.example` for documentation (do not commit secrets):
-
-```env
-VITE_EMAILJS_SERVICE_ID=
-VITE_EMAILJS_TEMPLATE_ID=
-VITE_EMAILJS_PUBLIC_KEY=
-```
+Restart the local development server after changes, or redeploy on Vercel. All `VITE_` values are included in browser code and are **public**, so never place secrets there. Configure provider-side restrictions and verify the template and delivery yourself before enabling a real inbox. The demo currently supplies `contact@arnobmahmud.com` as `to_email`; update the form and template together when personalizing it.
 
 ---
 
-## Project Walkthrough
+## Routes, data and backend
 
-### 1. Entry Point
+This is a Vite single-page application. `/` serves the page; section navigation uses URL fragments rather than separate page routes. There is no application database, server-side API, authentication system or CRUD backend. Project details are opened locally in a dialog.
 
-`main.jsx` mounts the app with React 18+ `createRoot` and `StrictMode`:
-
-```jsx
-createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
-```
-
-### 2. App Layout
-
-`App.jsx` composes all sections in order. Navigation uses anchor links (`#home`, `#about`, `#work`, `#contact`) for smooth scrolling.
-
-### 3. Hero Section
-
-- **HeroText**: Staggered Motion animations + FlipWords for cycling adjectives
-- **ParallaxBackground**: `useScroll` + `useTransform` for layer movement
-- **Canvas**: Three.js scene with Astronaut (Float), Rig (camera follows mouse), Loader (progress)
-
-### 4. About Section
-
-- **Grid 1**: Intro + profile image
-- **Grid 2**: "CODE IS CRAFT" with draggable Card components (text + tech logos)
-- **Grid 3**: Time zone + Globe
-- **Grid 4**: CTA + CopyEmailButton
-- **Grid 5**: Tech stack + Frameworks (OrbitingCircles)
-
-### 5. Projects Section
-
-- `handleMouseMove` updates `x`, `y` motion values
-- Spring values drive floating preview image position
-- Each Project row calls `setPreview(image)` on hover
-- "Read More" opens ProjectDetails modal
-
-### 6. Experiences Section
-
-- Timeline receives `experiences` from constants
-- `useScroll` + `useTransform` animate gradient line height with scroll
-
-### 7. Testimonial Section
-
-- Reviews split into `firstRow` and `secondRow`
-- Two Marquee components: one normal, one `reverse`
-- `pauseOnHover` pauses animation for readability
-
-### 8. Contact Section
-
-- Particles canvas background
-- Form state: `formData`, `isLoading`, `showAlert`
-- `handleSubmit` calls EmailJS; Alert shows success/error
+Sample projects, social links, experience and review data are defined in `src/constants/index.js`. The existing project URLs are empty and social destinations are placeholders; customize and test them before sharing. Google Fonts, Robohash and, when configured, EmailJS are external services. EmailJS delivery is not verified by a local demo submission.
 
 ---
 
-## Components Guide
+## Customize and reuse
 
-### FlipWords
-
-Cycles through words with blur/scale exit animation.
-
-**Props:** `words` (array), `duration` (ms), `className`
+1. Replace demo text, skills, projects, testimonials and experience with accurate information in `src/constants/index.js` and the relevant section components. Change the contact address in `CopyEmailButton.jsx` and `Contact.jsx` together.
+2. Replace images under `public/assets/`, preserving the referenced paths or updating their consumers. Check licenses and credits for any assets you use.
+3. Edit theme colors and responsive styles in `src/index.css`. Keep reduced-motion and keyboard behavior when changing animations.
+4. Copy a component with its imports, styles and dependencies when reusing it. For example, `FlipWords` also needs the reduced-motion hook and Motion:
 
 ```jsx
-<FlipWords
-  words={["Secure", "Modern", "Scalable"]}
-  duration={3000}
-  className="font-black text-8xl"
-/>
+import { FlipWords } from "./components/FlipWords";
+
+<FlipWords words={["Thoughtful", "Modern", "Responsive"]} duration={3000} />
 ```
+
+`ScrollChoreography` observes elements marked with `data-reveal`. `Marquee` relies on the theme's marquee keyframes; `Card` needs a container ref for drag boundaries; `ProjectDetails` expects project data and a close callback. Review each component's imports and any CSS or assets before copying it into another app.
 
 ---
 
-### Marquee
+## Deploy on Vercel
 
-Infinite horizontal or vertical scroll.
+1. Import the collection's GitHub repository as a **separate Vercel project**.
+2. Select **`portfolio-ui-design-02`** as the root directory and choose the **Vite** preset.
+3. Use Node 26, the default `npm run build` build command and `dist` output directory. Leave the optional EmailJS variables unset for demo mode.
+4. Once Vercel confirms your domain, update the canonical, Open Graph and Twitter URLs in `index.html` to that domain, including the preview image URLs. Use `portfolio-ui-2.vercel.app` only if it is available to your project.
+5. Deploy and test the published page and social metadata.
 
-**Props:** `reverse`, `pauseOnHover`, `vertical`, `repeat`, `className`
-
-```jsx
-<Marquee pauseOnHover reverse className="[--duration:20s]">
-  {items.map((item) => (
-    <Card key={item.id} {...item} />
-  ))}
-</Marquee>
-```
+A successful local build does not confirm the Vercel account settings, domain ownership or live deployment.
 
 ---
 
-### OrbitingCircles
+## Troubleshooting
 
-Places children in orbit around center.
-
-**Props:** `reverse`, `duration`, `radius`, `path`, `iconSize`, `speed`
-
-```jsx
-<OrbitingCircles iconSize={40} radius={160} duration={20}>
-  {icons.map((icon, i) => (
-    <img key={i} src={icon} />
-  ))}
-</OrbitingCircles>
-```
+- **3D scene is missing:** check WebGL support, browser console and the model request. The text and other sections should still be usable if the scene fails.
+- **Form says demo only:** all three EmailJS values must be present at build time to enable delivery. Check the template and provider dashboard if an enabled submission fails.
+- **Animations do not move:** check the device's reduced-motion preference. The portfolio remains usable with motion reduced.
+- **Images or fonts fail to load:** verify local asset paths and network access to the external avatar and font providers.
 
 ---
 
-### Card (Draggable)
+## Security
 
-Text or image card with drag constraints.
-
-**Props:** `style`, `text`, `image`, `containerRef`
-
-```jsx
-const containerRef = useRef();
-<Card
-  style={{ rotate: "45deg", top: "50%", left: "50%" }}
-  text="SOLID"
-  containerRef={containerRef}
-/>;
-```
-
----
-
-### Globe
-
-Interactive 3D globe (COBE).
-
-**Props:** `className`, `config` (optional overrides)
-
-```jsx
-<Globe className="w-full max-w-[400px]" />
-```
-
----
-
-### Particles
-
-Canvas particle background with mouse magnetism.
-
-**Props:** `quantity`, `ease`, `color`, `refresh`, `className`
-
-```jsx
-<Particles quantity={100} ease={80} color="#ffffff" refresh />
-```
-
----
-
-### Alert
-
-Toast notification for success/error.
-
-**Props:** `type` ("success" | "danger"), `text`
-
-```jsx
-<Alert type="success" text="Message sent!" />
-```
-
----
-
-### Timeline
-
-Scroll-linked work experience timeline.
-
-**Props:** `data` (array of `{ title, job, date, contents }`)
-
-```jsx
-<Timeline data={experiences} />
-```
-
----
-
-## Reusing Components
-
-### In Another React Project
-
-1. **Copy the component file** (e.g., `FlipWords.jsx`, `Marquee.jsx`)
-2. **Install dependencies** if needed:
-
-   ```bash
-   npm install motion tailwind-merge
-   ```
-
-3. **Copy related CSS** from `index.css` (e.g., `@keyframes marquee`, `--animate-orbit`)
-4. **Import and use**:
-
-   ```jsx
-   import { FlipWords } from "./components/FlipWords";
-   <FlipWords words={["Fast", "Reliable"]} />;
-   ```
-
-### Standalone Usage Example
-
-```jsx
-// Marquee in a marketing site
-<Marquee repeat={6} pauseOnHover>
-  {partners.map(p => <img key={p.id} src={p.logo} alt={p.name} />)}
-</Marquee>
-
-// OrbitingCircles for skills
-<OrbitingCircles iconSize={32} radius={120} reverse speed={1.5}>
-  {skills.map(s => <SkillBadge key={s} name={s} />)}
-</OrbitingCircles>
-```
-
----
-
-## API & Backend
-
-This project has **no backend**. It is a static SPA.
-
-| Service      | Usage                                                        |
-| ------------ | ------------------------------------------------------------ |
-| **EmailJS**  | Client-side email sending via their API. No server required. |
-| **Robohash** | Used for testimonial avatars (`https://robohash.org/{name}`) |
-
-### EmailJS Flow
-
-1. User submits form → `emailjs.send()` called
-2. EmailJS API receives request with template variables
-3. Email sent to configured inbox
-4. Success/error handled in `try/catch`
+Report vulnerabilities privately using the repository's [security policy](../SECURITY.md) or email [contact@arnobmahmud.com](mailto:contact@arnobmahmud.com). Avoid putting private keys in browser environment variables.
 
 ---
 
 ## Keywords
 
-`portfolio`, `React`, `Vite`, `Tailwind CSS`, `Three.js`, `3D`, `WebGL`, `parallax`, `animation`, `Motion`, `EmailJS`, `frontend`, `SPA`, `responsive`, `globe`, `marquee`, `timeline`, `contact form`, `open source`, `educational`, `developer portfolio`
+`React`, `Vite`, `JavaScript`, `Tailwind CSS`, `Three.js`, `React Three Fiber`, `WebGL`, `Motion`, `parallax`, `scroll animation`, `accessibility`, `COBE`, `EmailJS`, `portfolio`, `single-page application`
 
 ---
 
 ## Conclusion
 
-This portfolio demonstrates modern frontend techniques: **3D with Three.js**, **scroll-based animations**, **reusable components**, and **no-backend contact forms**. The structure is modular—sections and components can be reused or replaced. Customize content via `src/constants/index.js` and styling via `src/index.css` and Tailwind theme variables.
+This demo shows how reusable React components can combine interactive 3D, responsive layouts and accessible motion. Adapt its sample data and integrations to your own work before publication.
 
 ---
 
@@ -470,12 +200,10 @@ This portfolio demonstrates modern frontend techniques: **3D with Three.js**, **
 
 This project is licensed under the [MIT License](https://opensource.org/licenses/MIT). Feel free to use, modify, and distribute the code as per the terms of the license.
 
+---
+
 ## Happy Coding! 🎉
 
 This is an **open-source project** - feel free to use, enhance, and extend this project further!
 
 If you have any questions or want to share your work, reach out via GitHub or my portfolio at [https://www.arnobmahmud.com](https://www.arnobmahmud.com).
-
-**Enjoy building and learning!** 🚀
-
-Thank you! 😊

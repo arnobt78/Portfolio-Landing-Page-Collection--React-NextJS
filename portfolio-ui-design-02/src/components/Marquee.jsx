@@ -17,7 +17,7 @@ export default function Marquee({
     <div
       {...props}
       className={twMerge(
-        `group flex overflow-hidden p-2 [--duration:40s] [--gap:1rem] [gap:var(--gap)] ${
+        `demo-marquee group flex overflow-hidden p-2 [--duration:40s] [--gap:1rem] [gap:var(--gap)] ${
           vertical ? "flex-col" : "flex-row"
         }`,
         className
@@ -29,8 +29,9 @@ export default function Marquee({
         .map((_, i) => (
           <div
             key={i}
+            aria-hidden={i > 0 ? true : undefined}
             className={twMerge(
-              "flex shrink-0 justify-around [gap:var(--gap)]",
+              "demo-marquee-track flex shrink-0 justify-around [gap:var(--gap)]",
               vertical
                 ? "animate-marquee-vertical flex-col"
                 : "animate-marquee flex-row",

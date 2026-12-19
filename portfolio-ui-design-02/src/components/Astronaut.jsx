@@ -12,7 +12,7 @@ import { useMotionValue, useSpring } from "motion/react";
 import { useFrame } from "@react-three/fiber";
 
 /** 3D astronaut model - loads GLB, plays animation, uses spring for floating Y position */
-export function Astronaut(props) {
+export function Astronaut({ reducedMotion, ...props }) {
   const group = useRef();
   const { nodes, materials, animations } = useGLTF(
     "/models/tenhun_falling_spaceman_fanart.glb"
@@ -20,19 +20,19 @@ export function Astronaut(props) {
   const { actions } = useAnimations(animations, group);
   // Play first animation on load (e.g., falling/float motion)
   useEffect(() => {
-    if (animations.length > 0) {
-      actions[animations[0].name]?.play();
-    }
-  }, [actions, animations]);
+    const action = actions[animations[0]?.name];
+    if (!reducedMotion) action?.play();
+    return () => action?.stop();
+  }, [actions, animations, reducedMotion]);
 
   // Spring-driven Y position for smooth floating animation
   const yPosition = useMotionValue(5);
   const ySpring = useSpring(yPosition, { damping: 30 });
   useEffect(() => {
     ySpring.set(-1);
-  }, [ySpring]);
+  }, [ySpring, reducedMotion]);
   useFrame(() => {
-    group.current.position.y = ySpring.get();
+    group.current.position.y = reducedMotion ? -1 : ySpring.get();
   });
   return (
     <group

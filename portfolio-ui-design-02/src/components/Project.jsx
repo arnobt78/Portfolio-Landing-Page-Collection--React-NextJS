@@ -13,12 +13,15 @@ const Project = ({
   image,
   tags,
   setPreview,
+  revealDelay,
 }) => {
   // isHidden: when true, modal opens; false closes it
   const [isHidden, setIsHidden] = useState(false);
   return (
     <>
       <div
+        data-reveal="up"
+        data-reveal-delay={revealDelay}
         className="flex-wrap items-center justify-between py-10 space-y-14 sm:flex sm:space-y-0"
         onMouseEnter={() => setPreview(image)}
         onMouseLeave={() => setPreview(null)}

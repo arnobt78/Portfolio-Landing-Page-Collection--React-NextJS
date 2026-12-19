@@ -1,107 +1,24 @@
-/**
- * HeroText - animated hero headline with FlipWords for cycling adjectives.
- * Uses staggered Motion variants for sequential reveal on load.
- */
 import { FlipWords } from "./FlipWords";
-import { motion } from "motion/react";
 
-const HeroText = () => {
-  // Words that cycle in FlipWords component (e.g., "Secure" → "Modern" → "Scalable")
-  const words = ["Secure", "Modern", "Scalable"];
-  const variants = {
-    hidden: { opacity: 0, x: -50 },
-    visible: { opacity: 1, x: 0 },
-  };
+const words = ["Thoughtful", "Modern", "Responsive"];
+
+export default function HeroText() {
   return (
-    <div className="z-10 mt-20 text-center md:mt-40 md:text-left rounded-3xl bg-clip-text">
-      {/* Desktop View */}
-      <div className="flex-col hidden md:flex c-space">
-        <motion.h1
-          className="text-4xl font-medium"
-          variants={variants}
-          initial="hidden"
-          animate="visible"
-          transition={{ delay: 1 }}
-        >
-          Hi I&apos;m John Doe
-        </motion.h1>
-        <div className="flex flex-col items-start">
-          <motion.p
-            className="text-5xl font-medium text-neutral-300"
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.2 }}
-          >
-            A Developer <br /> Dedicated to Crafting
-          </motion.p>
-          <motion.div
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.5 }}
-          >
-            <FlipWords
-              words={words}
-              className="font-black text-white text-8xl"
-            />
-          </motion.div>
-          <motion.p
-            className="text-4xl font-medium text-neutral-300"
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.8 }}
-          >
-            Web Solutions
-          </motion.p>
-        </div>
+    <div className="relative z-10 mt-28 text-center md:mt-40 md:text-left c-space">
+      <p data-reveal="left" className="mb-4 text-sm font-medium tracking-[0.2em] uppercase text-neutral-300">
+        Hi, I&apos;m John Doe
+      </p>
+      <h1 className="max-w-3xl text-4xl font-medium leading-tight md:text-6xl">
+        <span data-reveal="left" className="inline-block">Building</span>{" "}
+        <span data-reveal="up" data-reveal-delay="80" className="inline-block">digital experiences</span>{" "}
+        <span data-reveal="right" data-reveal-delay="160" className="inline-block">with care.</span>
+      </h1>
+      <div data-reveal="up" data-reveal-delay="100" className="mt-5 text-2xl font-medium text-neutral-300 md:text-4xl">
+        <FlipWords words={words} className="font-bold text-white" /> web solutions
       </div>
-      {/* Mobile View */}
-      <div className="flex- flex-col space-y-6 md:hidden">
-        <motion.p
-          className="text-4xl font-medium"
-          variants={variants}
-          initial="hidden"
-          animate="visible"
-          transition={{ delay: 1 }}
-        >
-          Hi,I&apos;m John Doe
-        </motion.p>
-        <div>
-          <motion.p
-            className="text-5xl font-black text-neutral-300"
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.2 }}
-          >
-            Building
-          </motion.p>
-          <motion.div
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.5 }}
-          >
-            <FlipWords
-              words={words}
-              className="font-bold text-white text-7xl"
-            />
-          </motion.div>
-          <motion.p
-            className="text-4xl font-black text-neutral300"
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.8 }}
-          >
-            Web Applications
-          </motion.p>
-        </div>
-      </div>
+      <p data-reveal="rise" data-reveal-delay="160" className="max-w-xl mt-5 text-base text-neutral-300 md:text-lg">
+        Exploring design, code, and interaction through a collection of demo projects.
+      </p>
     </div>
   );
-};
-
-export default HeroText;
+}
