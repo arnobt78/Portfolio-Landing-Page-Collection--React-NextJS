@@ -1,12 +1,12 @@
 # Portfolio UI Design 3 - React, Vite, TailwindCSS, Three.js, React Three Fiber, Framer Motion, Javascript Frontend Project
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![React](https://img.shields.io/badge/React-18.2.0-blue)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-4.1.0-green)](https://vite.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.2.6-blueviolet)](https://tailwindcss.com/)
-[![Three.js](https://img.shields.io/badge/Three.js-0.149.0-red)](https://threejs.org/)
-[![React Three Fiber](https://img.shields.io/badge/React%20Three%20Fiber-8.11.1-blue)](https://github.com/pmndrs/react-three-fiber)
-[![Framer Motion](https://img.shields.io/badge/Framer%20Motion-9.0.7-purple)](https://www.framer.com/motion/)
+[![React](https://img.shields.io/badge/React-18.3.1-blue)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8.3.8-green)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4.19-blueviolet)](https://tailwindcss.com/)
+[![Three.js](https://img.shields.io/badge/Three.js-0.151.3-red)](https://threejs.org/)
+[![React Three Fiber](https://img.shields.io/badge/React%20Three%20Fiber-8.18.0-blue)](https://github.com/pmndrs/react-three-fiber)
+[![Framer Motion](https://img.shields.io/badge/Framer%20Motion-14.14.0-purple)](https://www.framer.com/motion/)
 
 A modern, single-page portfolio template built with React, Vite, and Tailwind CSS. It features 3D visuals (Three.js / React Three Fiber), smooth animations (Framer Motion), and a contact form powered by EmailJS. Use it as a learning reference, a starter for your own portfolio, or as a demo of a full-featured frontend stack.
 
@@ -126,18 +126,18 @@ portfolio-ui-3/
 
 ### Prerequisites
 
-- **Node.js** 16+ (recommended 18 or 20)
+- **Node.js** 26.x (as specified in `package.json`)
 - **npm** (or yarn / pnpm)
 
 ### Installation
 
 ```bash
 # Clone the repository (or download)
-git clone <your-repo-url>
-cd portfolio-ui-3
+git clone https://github.com/arnobt78/Portfolio-Landing-Page-Collection--React-NextJS.git
+cd Portfolio-Landing-Page-Collection--React-NextJS/portfolio-ui-design-03
 
 # Install dependencies
-npm install
+npm ci
 ```
 
 ### Run locally
@@ -162,11 +162,17 @@ npm run lint:fix    # Auto-fix where possible
 
 ---
 
+## Deploy to Vercel
+
+Import the collection repository as a separate project, set the root directory to `portfolio-ui-design-03`, and choose the Vite preset. Node 26 is specified in `package.json`; the default build command is `npm run build` and output is `dist`. No environment variables are required for demo mode. Verify the deployed page and any optional EmailJS configuration after deployment.
+
+---
+
 ## Environment Variables
 
-The **Contact** form uses [EmailJS](https://www.emailjs.com/) to send emails from the browser. You must create an EmailJS account and add these variables.
+The **Contact** form runs in demo mode without environment variables and does not send or store a message. To enable optional delivery through [EmailJS](https://www.emailjs.com/), create an account and configure the public client identifiers below. Vite exposes `VITE_` variables to visitors, so do not put secrets in them.
 
-### Required variables
+### Optional variables for email delivery
 
 Create a `.env` file in the project root (and optionally `.env.local` for local overrides). Vite only exposes variables prefixed with `VITE_`.
 
@@ -334,8 +340,8 @@ import { fadeIn, textVariant } from "./utils/motion";
 ## APIs & Backend
 
 - **No custom backend.** All content is static (constants + assets).
-- **EmailJS** is the only external service: the Contact form sends email via EmailJS from the client using `VITE_APP_EMAILJS_SERVICE_ID`, `VITE_APP_EMAILJS_TEMPLATE_ID`, and `VITE_APP_EMAILJS_PUBLIC_KEY`.
-- Testimonials use placeholder image URLs (e.g. `https://randomuser.me/...`); you can replace them in `constants/index.js` with your own URLs.
+- **EmailJS** is optional: when configured, the contact form sends from the browser using `VITE_APP_EMAILJS_SERVICE_ID`, `VITE_APP_EMAILJS_TEMPLATE_ID`, and `VITE_APP_EMAILJS_PUBLIC_KEY`. Without all three, it stays in demo mode.
+- Testimonial avatars use `randomuser.me`, and Poppins loads from Google Fonts; both require network access.
 
 ---
 
@@ -367,7 +373,7 @@ To change colors or fonts, edit `tailwind.config.cjs` and `index.css`; for secti
 
 ## Conclusion
 
-This repo is a **frontend portfolio template** with 3D visuals, animations, and a contact form. You can run it locally with `npm install` and `npm run dev`, configure EmailJS via `.env` for the contact form, and customize content in `src/constants` and assets. Use individual components or the full layout as a reference for building your own portfolio or learning the stack.
+This repo is a **frontend portfolio template** with 3D visuals, animations, and a contact form. You can run it locally with `npm ci` and `npm run dev`, configure EmailJS via `.env` for the contact form, and customize content in `src/constants` and assets. Use individual components or the full layout as a reference for building your own portfolio or learning the stack.
 
 ---
 

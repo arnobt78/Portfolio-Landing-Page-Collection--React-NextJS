@@ -21,6 +21,15 @@
   display: block;
 }
 
+/* The scroll hint stays still when reduced motion is requested. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-scroll-hint { animation: hero-scroll-hint 1.5s ease-in-out infinite; }
+  @keyframes hero-scroll-hint {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(24px); }
+  }
+}
+
 /* Used for mobile nav dropdown and card overlays. */
 .black-gradient {
   background: #000000; /* fallback for old browsers */
