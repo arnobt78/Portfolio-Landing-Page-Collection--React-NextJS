@@ -1,5 +1,7 @@
 # State: collection consolidation
 
+- Latest update (2026-12-20): PR #32 was squash-merged as 2903e2e. The user reports Project 03 deployed at `https://portfolio-ui-3.vercel.app/`. The approved Project 03 hero/nav motion and WebGL texture fix are implemented locally on `preview-branch`. Node 26 lint, build and audit passed; desktop/mobile Chromium verified navigation, demo contact, reduced motion and local 3D scenes, with no reported WebGL texture errors after replacing the SVG texture with a raster copy. Independent source review found no material defect. Real email delivery and physical GPU behavior remain unverified. The user authorized final verification and security review, then a preview-branch pull request and squash merge followed by branch cleanup.
+
 - Latest update (2026-12-19): PR #31 was squash-merged as d2e6b87 and deployed to Project 02. The user authorized a follow-up to animate the hero word slot to each word’s actual width, verify it, and publish through a preview-branch PR and squash merge before branch cleanup.
 
 - Latest update (2026-12-19): PR #30 was squash-merged as 62bfe03. The user reports Project 02 deployed at `https://portfolio-ui-02.vercel.app/`. The user approved verification and publication of the local preview-branch update to domain references and rotating hero words through a pull request and squash merge, followed by preview-branch cleanup.
