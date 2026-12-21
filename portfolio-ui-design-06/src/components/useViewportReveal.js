@@ -8,25 +8,60 @@ export function useViewportReveal() {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (typeof preference.addEventListener !== "function") return;
     const elements = Array.from(document.querySelectorAll(".reveal-on-scroll"));
+    const sources = new Map(elements.filter((element) => element.dataset.revealId).map((element) => [element.dataset.revealId, element]));
     const active = new Map();
     const visible = new Set();
+    const waiting = new Map();
     let observer;
 
-    const reveal = (element, index) => {
+    const release = (element) => {
+      const entry = waiting.get(element);
+      if (!entry) return;
+      waiting.delete(element);
+      window.clearTimeout(entry.timer);
+      entry.source.removeEventListener("load", entry.check);
+      entry.source.removeEventListener("error", entry.check);
+      active.delete(element);
+      entry.stage.cancel();
+      if (visible.has(element)) reveal(element, entry.index, true);
+    };
+
+    const releaseReady = (source) => {
+      waiting.forEach((entry, element) => {
+        if (entry.source === source && visible.has(source) && !active.has(source) && source.complete) release(element);
+      });
+    };
+
+    const reveal = (element, index, released = false) => {
       if (preference.matches || element.contains(document.activeElement)) return;
+      const source = sources.get(element.dataset.revealAfter);
+      if (source && !released) {
+        // Wait for the image entrance and load, but never block content indefinitely.
+        const stage = element.animate([{ opacity: 0 }, { opacity: 0 }], { duration: 2000, fill: "both" });
+        const check = () => releaseReady(source);
+        const timer = window.setTimeout(() => release(element), 2000);
+        waiting.set(element, { stage, source, check, timer, index });
+        active.set(element, stage);
+        source.addEventListener("load", check);
+        source.addEventListener("error", check);
+        check();
+        return;
+      }
       active.get(element)?.cancel();
       const delayValue = getComputedStyle(element).animationDelay.split(",")[0].trim();
-      const delay = Math.min(parseFloat(delayValue) * (delayValue.endsWith("ms") ? 1 : 1000) || 0, 320);
+      let delay = Math.min(parseFloat(delayValue) * (delayValue.endsWith("ms") ? 1 : 1000) || 0, 320);
+      if (source) delay = Number(element.dataset.revealAfterDelay || 0);
       const x = element.dataset.revealDirection === "left" ? -18
         : element.dataset.revealDirection === "right" ? 18
         : element.dataset.revealDirection === "alternate" ? (index % 2 ? 18 : -18) : 0;
       const animation = element.animate(
-        [{ opacity: 0.15, transform: `translate(${x}px, 22px)` }, { opacity: 1, transform: "translate(0, 0)" }],
+        [{ opacity: 0, transform: `translate(${x}px, 22px)` }, { opacity: 1, transform: "translate(0, 0)" }],
         { duration: 650, delay, fill: "backwards", easing: "cubic-bezier(0.45, 0, 0.2, 1)" },
       );
       active.set(element, animation);
       animation.onfinish = () => {
         active.delete(element);
+        if (element.dataset.revealId) releaseReady(element);
         // Recheck the settled element, including clipping by ancestor containers.
         observer?.unobserve(element);
         observer?.observe(element);
@@ -35,6 +70,12 @@ export function useViewportReveal() {
 
     const stop = () => {
       observer?.disconnect();
+      waiting.forEach((entry) => {
+        window.clearTimeout(entry.timer);
+        entry.source.removeEventListener("load", entry.check);
+        entry.source.removeEventListener("error", entry.check);
+      });
+      waiting.clear();
       active.forEach((animation) => animation.cancel());
       active.clear();
       visible.clear();

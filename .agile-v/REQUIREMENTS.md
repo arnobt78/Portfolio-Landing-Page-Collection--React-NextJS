@@ -18,3 +18,5 @@
 | REQ-0014 | Record Project 05's user-reported live URL and verify deployment readiness without changing existing deployment settings. | Review documentation and build configuration; run applicable Node 26 checks and report live-deployment limits. |
 | REQ-0015 | Refine Project 06 with coordinated, replayable viewport reveals and a borderless scrolled navbar while preserving reduced-motion behavior and existing interactions. | Verify desktop/mobile scrolling, re-entry, keyboard focus, reduced motion, navigation, carousel and contact. |
 | REQ-0016 | Document Project 06's user-reported live URL and actual no-configuration contact behavior. | Review the root and project READMEs against source and applicable deployment configuration. |
+| REQ-0017 | Refine Project 06's viewport fades and sequence the existing hero badges after the image entrance. | Verify re-entry, image/badge timing, focus visibility and reduced-motion/API fallbacks. |
+| REQ-0018 | Add accessible, pausable testimonial rotation and scroll-responsive experience timeline feedback. | Verify carousel controls, pause conditions, reduced motion, timeline progression and reverse scrolling. |

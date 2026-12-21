@@ -1,5 +1,5 @@
-import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
-import { useState } from "react";
+import { ChevronLeft, ChevronRight, Pause, Play, Quote } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 const testimonials = [
   {
@@ -39,18 +39,63 @@ const testimonials = [
 /** Carousel: activeIdx state, next/previous wrap with modulo so it cycles. Dots and arrows update activeIdx. */
 export const Testimonials = () => {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [manuallyPaused, setManuallyPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [touching, setTouching] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [pageVisible, setPageVisible] = useState(() => !document.hidden);
+  const [reducedMotion, setReducedMotion] = useState(() => {
+    if (!window.matchMedia) return true;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    return typeof preference.addEventListener !== "function" || preference.matches;
+  });
+  const [announcement, setAnnouncement] = useState("");
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    if (typeof window.IntersectionObserver !== "function") return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.1 });
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onVisibilityChange = () => setPageVisible(!document.hidden);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => document.removeEventListener("visibilitychange", onVisibilityChange);
+  }, []);
+
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (typeof preference.addEventListener !== "function") return;
+    const onChange = (event) => setReducedMotion(event.matches);
+    preference.addEventListener("change", onChange);
+    return () => preference.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion || manuallyPaused || hovered || focused || touching || !inView || !pageVisible) return;
+    const timer = window.setTimeout(() => setActiveIdx((index) => (index + 1) % testimonials.length), 7000);
+    return () => window.clearTimeout(timer);
+  }, [activeIdx, reducedMotion, manuallyPaused, hovered, focused, touching, inView, pageVisible]);
+
+  const selectTestimonial = (index) => {
+    const nextIndex = (index + testimonials.length) % testimonials.length;
+    setActiveIdx(nextIndex);
+    setAnnouncement(`Testimonial ${nextIndex + 1} of ${testimonials.length}: ${testimonials[nextIndex].author}`);
+  };
 
   const next = () => {
-    setActiveIdx((prev) => (prev + 1) % testimonials.length);
+    selectTestimonial(activeIdx + 1);
   };
 
   const previous = () => {
-    setActiveIdx(
-      (prev) => (prev - 1 + testimonials.length) % testimonials.length,
-    );
+    selectTestimonial(activeIdx - 1);
   };
   return (
-    <section id="testimonials" className="py-32 relative overflow-hidden">
+    <section ref={sectionRef} id="testimonials" className="py-32 relative overflow-hidden">
       <div
         className="absolute top-1/2 left-1/2
        w-[800px] h-[800px] bg-primary/5
@@ -88,7 +133,18 @@ export const Testimonials = () => {
         </div>
 
         {/* Testimonial Carousel */}
-        <div className="max-w-4xl mx-auto">
+        <div
+          className="max-w-4xl mx-auto"
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          onFocusCapture={() => setFocused(true)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+          }}
+          onTouchStart={() => setTouching(true)}
+          onTouchEnd={() => setTouching(false)}
+          onTouchCancel={() => setTouching(false)}
+        >
           <div className="relative">
             {/* Main Testimonial */}
             <div className="glass p-8 rounded-3xl md:p-12 glow-border reveal-on-scroll animation-delay-200">
@@ -96,6 +152,7 @@ export const Testimonials = () => {
                 <Quote className="w-6 h-6 text-primary-foreground" />
               </div>
 
+              <div key={activeIdx} className="testimonial-swap" aria-live="off">
               <blockquote className="text-xl md:text-2xl font-medium leading-relaxed mb-8 pt-4">
                 "{testimonials[activeIdx].quote}"
               </blockquote>
@@ -114,6 +171,7 @@ export const Testimonials = () => {
                     {testimonials[activeIdx].role}
                   </div>
                 </div>
+              </div>
               </div>
             </div>
 
@@ -135,13 +193,13 @@ export const Testimonials = () => {
                     type="button"
                     aria-label={`Show testimonial ${idx + 1}`}
                     aria-pressed={idx === activeIdx}
-                    onClick={() => setActiveIdx(idx)}
-                    className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                      idx === activeIdx
-                        ? "w-8 bg-primary"
-                        : "bg-muted-foreground/30 hover:bg-muted-foreground/50"
-                    }`}
-                  />
+                    onClick={() => selectTestimonial(idx)}
+                    className="min-w-6 h-6 flex items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-primary"
+                  >
+                    <span className={`h-2 rounded-full transition-all duration-300 ${
+                      idx === activeIdx ? "w-8 bg-primary" : "w-2 bg-muted-foreground/30 hover:bg-muted-foreground/50"
+                    }`} />
+                  </button>
                 ))}
               </div>
 
@@ -154,6 +212,19 @@ export const Testimonials = () => {
                 <ChevronRight />
               </button>
             </div>
+            <p className="sr-only" role="status">{announcement}</p>
+            {!reducedMotion && (
+              <div className="flex justify-center mt-4">
+                <button
+                  type="button"
+                  onClick={() => setManuallyPaused((paused) => !paused)}
+                  className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary"
+                >
+                  {manuallyPaused ? <Play size={16} /> : <Pause size={16} />}
+                  {manuallyPaused ? "Resume autoplay" : "Pause autoplay"}
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>
