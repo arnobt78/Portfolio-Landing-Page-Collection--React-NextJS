@@ -1,5 +1,16 @@
 # Prioritized tasks
 
+## Project 04 hero and 3D follow-up — approved C1-P04-HERO-20261220
+
+1. REQ-0010, REQ-0001: Preserve current section effects and add coordinated hero and navigation entrances. Respect reduced motion, avoid obscuring content, and preserve existing responsive behavior.
+2. REQ-0011, REQ-0001: Use the existing room orbit controls for slow horizontal automatic rotation; pause on hover and during touch/drag, resume safely after interaction, preserve manual control and zoom constraints, and avoid automatic motion under reduced-motion preference or when not visible.
+3. REQ-0012, REQ-0007: Trace the reported Three.js clock and shadow warnings. Use a supported shadow type where compatible and retain appearance; adopt a clock fix only if a stable compatible remedy exists. Do not mask warnings or force disruptive upgrades.
+4. REQ-0003, REQ-0009: Update the root collection entry to identify `https://portfolio-ui-4.vercel.app/` as user-reported live, and correct relevant Project 04 deployment details without removing its title or screenshots.
+5. REQ-0005, REQ-0008, REQ-0009: Run a clean Node 26 install, applicable lint, build and dependency audit; test desktop/mobile navigation, hero, room rotation and interaction, reduced motion, console/network behavior and failure handling. Seek independent review under the applicable verification gate and report device and live-deployment limits.
+6. REQ-0006: Record evidence and current state. Publication, remote branch operations and release acceptance require applicable authorization and gates; do not assume past project approvals apply to this cycle.
+
+## Historical tasks
+
 1. REQ-0001, REQ-0002: Completed model restoration, verified metadata backups, approved nested Git cleanup, and root Git initialization. Retain the private backup.
 2. REQ-0003, REQ-0004: Root documentation and ignore/configuration are in place. Before publication, review whether project 17's pre-existing ignored `.claude` and `.vscode` files should be included and choose an LFS policy for project 14.
 3. REQ-0005: Retry dependency installs and checks for projects 1, 2, 8, 10, 12–18, 20, and 21 when registry access is stable. Run the new workflow in GitHub after a repository exists; it has not been exercised remotely.
