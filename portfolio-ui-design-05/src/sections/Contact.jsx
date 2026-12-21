@@ -9,28 +9,31 @@ import { socials } from "../constants";
 import gsap from "gsap";
 
 const Contact = () => {
-  const text = `Got a question, how or project Idea?
-    WE’D love to hear from you and discus further!`;
+  const text = `Have a question or a project idea?
+    I’d love to hear from you and discuss it further.`;
   const items = [
-    "just imagin, I code",
-    "just imagin, I code",
-    "just imagin, I code",
-    "just imagin, I code",
-    "just imagin, I code",
+    "you imagine, I code",
+    "you imagine, I code",
+    "you imagine, I code",
+    "you imagine, I code",
+    "you imagine, I code",
   ];
   useGSAP(() => {
-    // All elements with class .social-link animate in with stagger when section is in view
-    gsap.from(".social-link", {
-      y: 100,
-      opacity: 0,
-      delay: 0.5,
-      duration: 1,
-      stagger: 0.3,
-      ease: "back.out",
-      scrollTrigger: {
-        trigger: ".social-link",
-      },
+    const motion = gsap.matchMedia();
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(".social-link", {
+        y: 24,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: "power2.inOut",
+        scrollTrigger: {
+          trigger: ".social-link",
+          start: "top 88%",
+        },
+      });
     });
+    return () => motion.revert();
   }, []);
   return (
     <section

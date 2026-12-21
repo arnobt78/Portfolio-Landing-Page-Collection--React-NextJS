@@ -1,11 +1,11 @@
 # Portfolio UI Design 5 - React, Vite, TailwindCSS, GSAP, Three.js, JavaScript Frontend Project
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![React](https://img.shields.io/badge/React-19.1.0-blue)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-6.3.5-green)](https://vite.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.1.7-blueviolet)](https://tailwindcss.com/)
-[![GSAP](https://img.shields.io/badge/GSAP-3.13.0-green)](https://gsap.com/)
-[![Three.js](https://img.shields.io/badge/Three.js-0.176.0-black)](https://threejs.org/)
+[![React](https://img.shields.io/badge/React-19-blue)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8-green)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-blueviolet)](https://tailwindcss.com/)
+[![GSAP](https://img.shields.io/badge/GSAP-3-green)](https://gsap.com/)
+[![Three.js](https://img.shields.io/badge/Three.js-r187-black)](https://threejs.org/)
 
 A modern, single-page portfolio landing page built with React, Vite, and Tailwind CSS. This project showcases a full-screen experience with smooth scrolling, 3D visuals (Three.js), scroll-triggered animations (GSAP), and a responsive layout—ideal for learning front-end architecture, animation patterns, and component reuse.
 
@@ -95,11 +95,11 @@ portfolio-ui-5/
 | Category       | Technology                                         |
 | -------------- | -------------------------------------------------- |
 | **Framework**  | React 19                                           |
-| **Build**      | Vite 6                                             |
+| **Build**      | Vite 8                                             |
 | **Styling**    | Tailwind CSS 4 (@tailwindcss/vite)                 |
 | **Animation**  | GSAP 3 (ScrollTrigger, Observer), @gsap/react      |
 | **3D**         | Three.js, @react-three/fiber, @react-three/drei    |
-| **Scroll**     | Lenis (smooth scroll), react-scroll (anchor links) |
+| **Scroll**     | Lenis (smooth scrolling), native anchor navigation |
 | **Icons**      | @iconify/react                                     |
 | **Responsive** | react-responsive                                   |
 
@@ -109,15 +109,15 @@ portfolio-ui-5/
 
 ### Prerequisites
 
-- **Node.js** 18+ (recommended: 20+)
+- **Node.js 26.x**, as specified in `package.json`
 - **npm** or **yarn**
 
 ### Install & Run
 
 ```bash
 # Clone the repository (or use your fork)
-git clone <your-repo-url>
-cd portfolio-ui-5
+git clone https://github.com/arnobt78/Portfolio-Landing-Page-Collection--React-NextJS.git
+cd Portfolio-Landing-Page-Collection--React-NextJS/portfolio-ui-design-05
 
 # Install dependencies
 npm install
@@ -181,7 +181,7 @@ If you add features later (e.g. contact form, analytics, feature flags), you can
 1. **Entry:** `index.html` loads `src/main.jsx`, which renders `<App />` inside React’s `createRoot`.
 2. **App.jsx:** Wraps the app in **Lenis** for smooth scrolling. Uses **@react-three/drei**’s `useProgress()` to wait for 3D assets to load, then shows a loading bar until `progress === 100`, then fades in the main content.
 3. **Sections order:** Navbar → Hero → ServiceSummary → Services → About → Works → ContactSummary → Contact.
-4. **Navigation:** The overlay **Navbar** uses **react-scroll** `Link` components with `to="home"`, `to="services"`, etc., matching section `id`s (`#home`, `#services`, `#about`, `#work`, `#contact`).
+4. **Navigation:** The overlay **Navbar** uses native links matching section `id`s (`#home`, `#services`, `#about`, `#work`, `#contact`). Scrolling respects the reduced-motion preference.
 5. **Data:** Sections read from `src/constants/index.js` (e.g. `servicesData`, `projects`, `socials`). No API calls.
 6. **Animations:** GSAP (with ScrollTrigger and Observer) drives scroll-based and hover animations; the **Marquee** component uses a custom GSAP horizontal loop.
 
@@ -312,7 +312,7 @@ To customize: edit this file and ensure images exist in `public/assets/` (or adj
 
 ## Routes & API
 
-- **Routes:** Single-page app. No client-side router; sections are reached via anchor links (`#home`, `#services`, `#about`, `#work`, `#contact`) handled by **react-scroll**.
+- **Routes:** Single-page app. No client-side router; sections are reached via anchor links (`#home`, `#services`, `#about`, `#work`, `#contact`).
 - **API / Backend:** None. No `.env`-based API URLs or server; all content is static. To add a contact form or analytics, introduce env vars and call your own backend or third-party services from the front end.
 
 ---

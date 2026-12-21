@@ -1,5 +1,7 @@
 # Approvals
 
+- 2026-12-21: User approved the Project 05 typography and motion plan under C1-P05-MOTION-20261221 (REQ-0013–0014). Publication remains separate.
+
 - 2026-12-20: User approved the Project 04 hero and 3D follow-up under C1-P04-HERO-20261220 (REQ-0010–0012). Remote publication and release acceptance remain separate.
 
 The user approved the listed Git metadata cleanup and execution of the complete plan, including dependency installation for validation, on 2026-11-20. On 2026-11-21 the user authorized creating the public GitHub repository, publishing the baseline through `preview-branch`, creating its PR and squash merging it into `main`. Deployment was not authorized.

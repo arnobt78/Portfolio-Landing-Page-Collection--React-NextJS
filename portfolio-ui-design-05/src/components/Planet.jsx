@@ -18,34 +18,38 @@ export function Planet(props) {
   const { nodes, materials } = useGLTF("/models/Planet.glb");
 
   useGSAP(() => {
-    const tl = gsap.timeline();
-    tl.from(shapeContainer.current.position, {
-      y: 5,
-      duration: 3,
-      ease: "circ.out",
+    const motion = gsap.matchMedia();
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
+      const tl = gsap.timeline();
+      tl.from(shapeContainer.current.position, {
+        y: 5,
+        duration: 3,
+        ease: "circ.out",
+      });
+      tl.from(
+        shperesContainer.current.rotation,
+        {
+          x: 0,
+          y: Math.PI,
+          z: -Math.PI,
+          duration: 10,
+          ease: "power1.inOut",
+        },
+        "-=25%"
+      );
+      tl.from(
+        ringContainer.current.rotation,
+        {
+          x: 0.8,
+          y: 0,
+          z: 0,
+          duration: 10,
+          ease: "power1.inOut",
+        },
+        "<"
+      );
     });
-    tl.from(
-      shperesContainer.current.rotation,
-      {
-        x: 0,
-        y: Math.PI,
-        z: -Math.PI,
-        duration: 10,
-        ease: "power1.inOut",
-      },
-      "-=25%"
-    );
-    tl.from(
-      ringContainer.current.rotation,
-      {
-        x: 0.8,
-        y: 0,
-        z: 0,
-        duration: 10,
-        ease: "power1.inOut",
-      },
-      "<"
-    );
+    return () => motion.revert();
   }, []);
 
   return (

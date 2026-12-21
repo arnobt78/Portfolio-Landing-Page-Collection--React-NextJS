@@ -13,17 +13,19 @@ import Works from "./sections/Works";
 import ContactSummary from "./sections/ContactSummary";
 import Contact from "./sections/Contact";
 import { useProgress } from "@react-three/drei";
+import { useMediaQuery } from "react-responsive";
 
 const App = () => {
   // useProgress() comes from React Three Fiber/Drei; tracks loading of 3D assets (used in Hero)
   const { progress, errors } = useProgress();
   const [sceneFailed, setSceneFailed] = useState(false);
+  const reducedMotion = useMediaQuery({ query: "(prefers-reduced-motion: reduce)" });
   // A failed decorative model must not prevent visitors from using the portfolio.
   const isReady = progress === 100 || errors.length > 0 || sceneFailed;
 
   return (
     // Lenis provides smooth, momentum-based scrolling; root makes it the scroll container
-    <ReactLenis root className="relative w-screen min-h-screen overflow-x-auto">
+    <ReactLenis root options={{ smoothWheel: !reducedMotion }} className="relative w-screen min-h-screen overflow-x-auto">
       {/* Decorative assets must never block the page, even on a stalled connection. */}
       {!isReady && (
         <div role="status" className="pointer-events-none fixed bottom-4 right-4 z-[999] flex flex-col items-center rounded bg-black/80 p-4 text-white font-light">

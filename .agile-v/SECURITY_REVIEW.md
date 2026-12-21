@@ -1,5 +1,7 @@
 # C1 security review
 
+- Project 05 follow-up (2026-12-21): independent security review found no concrete new security issue in the client-side changes. Node 26 dependency audit after removal of react-scroll reported zero findings. Existing social links are demo placeholders; live hosting controls were not independently checked.
+
 - Project 04 follow-up (2026-12-21): independent security review found no new concrete security defect in the client-side motion and fallback changes. A fresh Node 26 lockfile audit reported zero advisories. Optional EmailJS identifiers are browser-visible; configured provider delivery and external provider controls were not tested.
 
 Project 11 contact requests now use bounded input validation, plain-text mail and generic errors; the sender is configured server-side. Clean Node 26 audit reported zero advisories. `CORS_ALLOWED_ORIGINS` can restrict browser origins but defaults to wildcard for compatibility and does not prevent direct requests; no shared/provider rate limit is implemented, so a publicly exposed configured SMTP endpoint needs upstream abuse controls. Mailchimp uses JSONP and its configured HTTPS endpoint must be trusted. Tests used synthetic data and transports, not real services or Vercel settings.

@@ -119,17 +119,26 @@ body {
   font-family: var(--font-amiamie);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html, body {
+    scroll-behavior: auto;
+  }
+}
+
 /* Custom utilities: clip-path (hidden state for reveal animations), responsive text sizes */
 @utility clip-path {
   clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
 }
 
 @utility banner-text-responsive {
-  @apply text-[68px] sm:text-[118px] md:text-[126px] lg:text-[152px] leading-9 sm:leading-16 lg:leading-20;
+  font-size: clamp(3.2rem, 8.5vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
 }
 
 @utility value-text-responsive {
-  @apply text-2xl md:text-[26px] lg:text-[32px];
+  font-size: clamp(1.1rem, 2vw, 1.65rem);
+  line-height: 1.4;
 }
 
 @utility marquee-text-responsive {
@@ -137,6 +146,10 @@ body {
 }
 
 @utility contact-text-responsive {
-  @apply text-[42px] sm:text-[52px] md:text-[62px] lg:text-[100px];
+  font-size: clamp(2.15rem, 6vw, 5rem);
+  line-height: 1.12;
 }
 
+.service-summary {
+  font-size: clamp(1.35rem, 4.5vw, 4rem);
+}

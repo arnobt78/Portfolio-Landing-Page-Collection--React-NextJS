@@ -12,19 +12,22 @@ export const AnimatedTextLines = ({ text, className }) => {
   const lineRefs = useRef([]);
   const lines = text.split("\n").filter((line) => line.trim() !== "");
   useGSAP(() => {
-    if (lineRefs.current.length > 0) {
+    const motion = gsap.matchMedia();
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.from(lineRefs.current, {
-        y: 100,
+        y: 24,
         opacity: 0,
-        duration: 1,
-        stagger: 0.3,
-        ease: "back.out",
+        duration: 0.7,
+        stagger: 0.1,
+        ease: "power2.inOut",
         scrollTrigger: {
           trigger: containerRef.current,
+          start: "top 88%",
         },
       });
-    }
-  });
+    });
+    return () => motion.revert();
+  }, { scope: containerRef, dependencies: [text] });
 
   return (
     <div ref={containerRef} className={className}>
