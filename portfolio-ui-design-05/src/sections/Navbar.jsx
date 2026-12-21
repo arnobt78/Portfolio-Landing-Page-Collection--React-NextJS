@@ -1,5 +1,5 @@
 /**
- * Full-screen overlay navigation. Slide-in panel with section links (react-scroll)
+ * Full-screen overlay navigation. Slide-in panel with section links
  * and contact/social info. Burger icon toggles open/close with GSAP timelines;
  * burger visibility can change on scroll direction.
  */
@@ -7,7 +7,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { socials } from "../constants";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { Link } from "react-scroll";
+import { useMediaQuery } from "react-responsive";
 
 const Navbar = () => {
   const navRef = useRef(null);
@@ -19,6 +19,7 @@ const Navbar = () => {
   const iconTl = useRef(null);
   const [isOpen, setIsOpen] = useState(false);
   const [showBurger, setShowBurger] = useState(true);
+  const reducedMotion = useMediaQuery({ query: "(prefers-reduced-motion: reduce)" });
   // GSAP: initial state = panel off-screen (xPercent 100), links/contact hidden; timeline reveals on open
   useGSAP(() => {
     gsap.set(navRef.current, { xPercent: 100 });
@@ -96,7 +97,10 @@ const Navbar = () => {
 
   // Play timelines forward to open, reverse to close
   const setMenuOpen = (open) => {
-    if (!open) {
+    if (reducedMotion) {
+      tl.current.progress(open ? 1 : 0).pause();
+      iconTl.current.progress(open ? 1 : 0).pause();
+    } else if (!open) {
       tl.current.reverse();
       iconTl.current.reverse();
     } else {
@@ -137,22 +141,25 @@ const Navbar = () => {
         inert={!isOpen}
         className="fixed z-50 flex flex-col justify-between w-full h-full px-10 uppercase bg-black text-white/80 py-28 gap-y-10 md:w-1/2 md:left-1/2"
       >
-        {/* Section IDs must match: home → #home, services → #services, etc. for react-scroll */}
+        {/* Section IDs match the anchor links and support keyboard navigation. */}
         <div className="flex flex-col text-5xl gap-y-2 md:text-6xl lg:text-8xl">
           {["home", "services", "about", "work", "contact"].map(
             (section, index) => (
               <div key={index} ref={(el) => (linksRef.current[index] = el)}>
-                <Link
+                <a
                   className="transition-all duration-300 cursor-pointer hover:text-white"
-                  to={`${section}`}
-                  smooth
-                  offset={0}
-                  duration={600}
                   href={`#${section}`}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={(event) => {
+                    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
+                    document.getElementById(section)?.scrollIntoView({
+                      behavior: reducedMotion ? "instant" : "smooth",
+                    });
+                    setMenuOpen(false);
+                  }}
                 >
                   {section}
-                </Link>
+                </a>
               </div>
             )
           )}

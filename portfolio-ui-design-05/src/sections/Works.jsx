@@ -34,18 +34,19 @@ const Works = () => {
       ease: "power3.out",
     });
 
-    // Project rows animate in on scroll
-    gsap.from("#project", {
-      y: 100,
-      opacity: 0,
-      delay: 0.5,
-      duration: 1,
-      stagger: 0.3,
-      ease: "back.out",
-      scrollTrigger: {
-        trigger: "#project",
-      },
+    const motion = gsap.matchMedia();
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.utils.toArray(".project-row").forEach((row) => {
+        gsap.from(row, {
+          y: 24,
+          opacity: 0,
+          duration: 0.7,
+          ease: "power2.inOut",
+          scrollTrigger: { trigger: row, start: "top 90%" },
+        });
+      });
     });
+    return () => motion.revert();
   }, []);
 
   // Desktop: reveal overlay and show floating preview image for this project
@@ -124,8 +125,7 @@ const Works = () => {
         {projects.map((project, index) => (
           <div
             key={project.id}
-            id="project"
-            className="relative flex flex-col gap-1 py-5 cursor-pointer group md:gap-0"
+            className="project-row relative flex flex-col gap-1 py-5 cursor-pointer group md:gap-0"
             onMouseEnter={() => handleMouseEnter(index)}
             onMouseLeave={() => handleMouseLeave(index)}
           >

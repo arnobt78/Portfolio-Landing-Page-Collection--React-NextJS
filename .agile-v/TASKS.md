@@ -1,5 +1,12 @@
 # Prioritized tasks
 
+## Project 05 typography and motion — approved C1-P05-MOTION-20261221
+
+1. REQ-0013: Refine responsive typography and reuse existing GSAP animation components for coordinated, accessible section and content reveals; preserve interactions and current design.
+2. REQ-0013: Respect reduced motion, avoid conflicting animations and preserve visible content and the 3D loading fallback.
+3. REQ-0014: Update the collection's Project 05 URL status and correct relevant Project 05 setup and deployment documentation.
+4. REQ-0005, REQ-0008, REQ-0009: Run Node 26 lint, build and dependency audit; test desktop/mobile navigation, scrolling, motion preferences and 3D failures. Record evidence and independent-review scope.
+
 ## Project 04 hero and 3D follow-up — approved C1-P04-HERO-20261220
 
 1. REQ-0010, REQ-0001: Preserve current section effects and add coordinated hero and navigation entrances. Respect reduced motion, avoid obscuring content, and preserve existing responsive behavior.

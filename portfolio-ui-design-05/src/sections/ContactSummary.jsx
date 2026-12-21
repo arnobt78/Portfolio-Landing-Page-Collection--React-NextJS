@@ -25,18 +25,28 @@ const ContactSummary = () => {
   ];
 
   useGSAP(() => {
-    // Pin this section for ~800px of scroll (start when center hits viewport center)
-    gsap.to(containerRef.current, {
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "center center",
-        end: "+=800 center",
-        scrub: 0.5,
-        pin: true,
-        pinSpacing: true,
-        markers: false,
-      },
+    const motion = gsap.matchMedia();
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(".contact-summary-copy", {
+        y: 24,
+        opacity: 0,
+        duration: 0.7,
+        ease: "power2.inOut",
+        scrollTrigger: { trigger: containerRef.current, start: "top 85%" },
+      });
+      gsap.to(containerRef.current, {
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "center center",
+          end: "+=800 center",
+          scrub: 0.5,
+          pin: true,
+          pinSpacing: true,
+          markers: false,
+        },
+      });
     });
+    return () => motion.revert();
   }, []);
   return (
     <section
@@ -44,7 +54,7 @@ const ContactSummary = () => {
       className="flex flex-col items-center justify-between min-h-screen gap-12 mt-16"
     >
       <Marquee items={items} />
-      <div className="overflow-hidden font-light text-center contact-text-responsive">
+      <div className="contact-summary-copy overflow-hidden font-light text-center contact-text-responsive">
         <p>
           “ Let’s build a <br />
           <span className="font-normal">memorable</span> &{" "}

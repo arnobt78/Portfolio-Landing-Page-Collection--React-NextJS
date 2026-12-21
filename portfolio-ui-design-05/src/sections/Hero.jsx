@@ -28,13 +28,14 @@ class SceneBoundary extends Component {
 
 const Hero = ({ onSceneError }) => {
   const isMobile = useMediaQuery({ maxWidth: 853 });
-  const text = `I help growing brands and startups gain an
-unfair advantage through premium
-results driven webs/apps`;
+  const reducedMotion = useMediaQuery({ query: "(prefers-reduced-motion: reduce)" });
+  const text = `Thoughtful interfaces and interactive experiences
+built with care, curiosity and
+attention to detail`;
   return (
     <section id="home" className="flex flex-col justify-end min-h-screen">
       <AnimatedHeaderSection
-        subTitle={"404 No Bugs Found"}
+        subTitle={"Creative development · Portfolio"}
         title={"John Doe"}
         text={text}
         textColor={"text-black"}
@@ -47,12 +48,12 @@ results driven webs/apps`;
         <Suspense fallback={null}>
           <SceneBoundary onError={onSceneError}>
             <Canvas
-              shadows
+              shadows="percentage"
               camera={{ position: [0, 0, -10], fov: 17.5, near: 1, far: 20 }}
             >
               <ambientLight intensity={0.5} />
               {/* Float gives subtle floating animation; smaller scale on mobile for performance/layout */}
-              <Float speed={0.5}>
+              <Float speed={reducedMotion ? 0 : 0.5}>
                 <Planet scale={isMobile ? 0.7 : 1} />
               </Float>
               <Environment resolution={256}>
