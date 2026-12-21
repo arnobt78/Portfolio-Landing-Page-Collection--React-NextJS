@@ -57,29 +57,29 @@ export const Testimonials = () => {
         rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"
       />
       <div
-        className="container mx-auto 
+        className="container mx-auto
       px-6 relative z-10"
       >
         {/* Section Header */}
         <div
-          className="text-center max-w-3xl 
+          className="text-center max-w-3xl
         mx-auto mb-16"
         >
           <span
-            className="text-secondary-foreground 
-          text-sm font-medium tracking-wider 
-          uppercase animate-fade-in"
+            className="text-secondary-foreground
+          text-sm font-medium tracking-wider
+          uppercase reveal-on-scroll"
           >
             What People Say
           </span>
           <h2
-            className="text-4xl md:text-5xl 
-          font-bold mt-4 mb-6 animate-fade-in 
+            className="text-4xl md:text-5xl
+          font-bold mt-4 mb-6 reveal-on-scroll
           animation-delay-100 text-secondary-foreground"
           >
             Kind words from{" "}
             <span
-              className="font-serif italic 
+              className="font-serif italic
             font-normal text-white"
             >
               amazing people.
@@ -91,7 +91,7 @@ export const Testimonials = () => {
         <div className="max-w-4xl mx-auto">
           <div className="relative">
             {/* Main Testimonial */}
-            <div className="glass p-8 rounded-3xl md:p-12 glow-border animate-fade-in animation-delay-200">
+            <div className="glass p-8 rounded-3xl md:p-12 glow-border reveal-on-scroll animation-delay-200">
               <div className="absolute -top-4 left-8 w-12 h-12 rounded-full bg-primary flex items-center justify-center">
                 <Quote className="w-6 h-6 text-primary-foreground" />
               </div>

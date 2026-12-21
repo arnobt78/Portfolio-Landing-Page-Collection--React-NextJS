@@ -34,3 +34,4 @@ This checkpoint approves the specified metadata cleanup and the project 04 and 0
 | Collection final local evaluation | APPROVED | C1-COLLECTION-20261206 | User requested removal of the remaining causes and previously authorized combined PR and squash merge; see APPROVALS.md. |
 | Project 04 hero and 3D follow-up | APPROVED | C1-P04-HERO-20261220 | User approved implementation of the scoped plan; branch creation was separately approved. |
 | Project 05 typography and motion follow-up | APPROVED | C1-P05-MOTION-20261221 | User approved implementation of the scoped Project 05 plan. |
+| Project 06 navbar and motion follow-up | APPROVED | C1-P06-MOTION-20261221 | User approved implementation of the scoped Project 06 plan. |

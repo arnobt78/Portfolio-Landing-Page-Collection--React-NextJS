@@ -1,5 +1,7 @@
 # Approvals
 
+- 2026-12-21: User approved the Project 06 navbar and motion plan under C1-P06-MOTION-20261221 (REQ-0015–0016). Publication remains separate.
+
 - 2026-12-21: User approved the Project 05 typography and motion plan under C1-P05-MOTION-20261221 (REQ-0013–0014). Publication remains separate.
 
 - 2026-12-20: User approved the Project 04 hero and 3D follow-up under C1-P04-HERO-20261220 (REQ-0010–0012). Remote publication and release acceptance remain separate.
