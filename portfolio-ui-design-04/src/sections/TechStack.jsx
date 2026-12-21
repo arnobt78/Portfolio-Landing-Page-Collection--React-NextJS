@@ -8,6 +8,7 @@ import gsap from "gsap";
 
 import TitleHeader from "../components/TitleHeader";
 import TechIconCardExperience from "../components/models/tech_logos/TechIconCardExperience";
+import SceneBoundary from "../components/models/SceneBoundary";
 import { techStackIcons } from "../constants";
 // import { techStackImgs } from "../constants";
 
@@ -64,7 +65,7 @@ const TechStack = () => {
                 {/* The tech-icon-wrapper div contains the TechIconCardExperience component, 
                     which renders the 3D model of the tech stack icon. */}
                 <div className="tech-icon-wrapper">
-                  <TechIconCardExperience model={techStackIcon} />
+                  <SceneBoundary><TechIconCardExperience model={techStackIcon} /></SceneBoundary>
                 </div>
                 {/* The padding-x and w-full classes are used to add horizontal padding to the 
                     text and make it take up the full width of the component. */}

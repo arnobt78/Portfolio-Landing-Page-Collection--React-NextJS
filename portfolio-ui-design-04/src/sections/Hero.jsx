@@ -1,7 +1,7 @@
 /**
  * Hero — Top section: headline with rotating words (from constants), intro text,
  * CTA button (scrolls to #counter), 3D HeroExperience, and AnimatedCounter stats.
- * useGSAP runs once on mount to animate .hero-text h1 lines (staggered fade-in from below).
+ * Hero copy enters in a short sequence while the existing word slider remains intact.
  */
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
@@ -12,13 +12,19 @@ import { words } from "../constants";
 import HeroExperience from "../components/models/hero_models/HeroExperience";
 
 const Hero = () => {
-  // Entrance animation: headline lines slide up and fade in with stagger
+  // Keep the content visible when reduced motion disables the entrance effect.
   useGSAP(() => {
-    gsap.fromTo(
-      ".hero-text h1",
-      { y: 50, opacity: 0 },
-      { y: 0, opacity: 1, stagger: 0.2, duration: 1, ease: "power2.inOut" },
-    );
+    const motion = gsap.matchMedia();
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(".hero-entrance", {
+        y: 24,
+        opacity: 0,
+        stagger: 0.12,
+        duration: 0.7,
+        ease: "power2.out",
+      });
+    });
+    return () => motion.revert();
   });
 
   return (
@@ -32,7 +38,7 @@ const Hero = () => {
         <header className="flex flex-col justify-center md:w-full w-screen md:px-20 px-5">
           <div className="flex flex-col gap-7">
             <div className="hero-text">
-              <h1>
+              <h1 className="hero-entrance">
                 Shaping
                 <span className="slide">
                   <span className="wrapper">
@@ -52,18 +58,18 @@ const Hero = () => {
                   </span>
                 </span>
               </h1>
-              <h1>into Real Projects</h1>
-              <h1>that Deliver Results</h1>
+              <h1 className="hero-entrance">into Real Projects</h1>
+              <h1 className="hero-entrance">that Deliver Results</h1>
             </div>
 
-            <p className="text-white-50 md:text-xl relative z-10 pointer-events-none">
+            <p className="hero-entrance text-white-50 md:text-xl relative z-10 pointer-events-none">
               Hi, I’m John Doe, a developer based in Mars with a passion for
               code.
             </p>
 
             <Button
               text="See My Work"
-              className="md:w-80 md:h-16 w-60 h-12"
+              className="hero-entrance md:w-80 md:h-16 w-60 h-12"
               id="counter"
             />
           </div>

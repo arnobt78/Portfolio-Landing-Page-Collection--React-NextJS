@@ -6,6 +6,7 @@ import { Environment, Float, OrbitControls, useGLTF } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { useEffect } from "react";
 import * as THREE from "three";
+import { SceneFallback } from "../SceneBoundary";
 
 const TechIconCardExperience = ({ model }) => {
   const scene = useGLTF(model.modelPath, "/draco/");
@@ -24,7 +25,7 @@ const TechIconCardExperience = ({ model }) => {
   }, [scene, model.name]);
 
   return (
-    <Canvas>
+    <Canvas fallback={<SceneFallback />}>
       <ambientLight intensity={0.3} />
       <directionalLight position={[5, 5, 5]} intensity={1} />
       <spotLight

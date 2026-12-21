@@ -1,24 +1,24 @@
 ---
-eval_run_id: ER-C1-COLLECTION-20261206
-eval_timestamp: 2026-12-06T02:23:24Z
+eval_run_id: ER-C1-P04-HERO-20261221
+eval_timestamp: 2026-12-21T12:28:59Z
 policy_version_ref: N/A
 eval_gate_status: PASS
 eval_gate_rationale: >-
-  The approved collection remediation passed its local evaluation: all 21
-  frontend projects completed clean Node 26 installs and their available
-  lint, test, type-check and build scripts; fresh full lockfile audits reported
-  zero findings for those projects and the separate Studio. Independent
-  verification of the final Project 01 and Studio changes passed. This status
-  does not assert that GitHub Actions, live deployment or physical-device
-  checks have passed.
+  The Project 04 hero and 3D follow-up passed scoped local evaluation with
+  warnings. An independent reviewer inspected the implementation and reran
+  lint; browser and dependency evidence was supplied by the implementing
+  agent. This status does not assert live deployment or physical-device tests.
 thresholds:
-  full_dependency_audits: zero findings
-  available_project_scripts: all pass
-  independent_final_change_review: required
-  studio_schema_validation: zero errors and warnings
+  project_04_dependency_audit: zero findings
+  project_04_lint_and_build: pass
+  independent_final_change_review: pass with warnings
 ---
 
 # Evaluation results
+
+Project 04, 2026-12-21: **PASS WITH WARNINGS** (gate PASS). Independent reviewer inspected the changes and reran lint; the primary agent's Chromium evidence covered auto-rotation, hover pause, reduced motion, desktop drag, emulated touch drag, demo contact and no-WebGL fallbacks. The upstream THREE.Clock warning and large Three.js bundle remain; real touch hardware, Safari, physical GPUs and live deployment of this revision were not checked.
+
+## Historical collection evaluation (2026-12-06)
 
 | Local suite | Result | Evidence |
 | --- | --- | --- |

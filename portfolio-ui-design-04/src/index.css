@@ -337,6 +337,12 @@ section {
   animation: wordSlider 21s infinite cubic-bezier(0.9, 0.01, 0.3, 0.99);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .hero-text .wrapper {
+    animation: none;
+  }
+}
+
 @keyframes wordSlider {
   0% {
     transform: translateY(0.5%);

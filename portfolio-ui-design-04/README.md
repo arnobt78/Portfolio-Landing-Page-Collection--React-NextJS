@@ -2,9 +2,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![React](https://img.shields.io/badge/React-19-blue)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-6.2-green)](https://vite.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8-green)](https://vite.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-blueviolet)](https://tailwindcss.com/)
-[![Three.js](https://img.shields.io/badge/Three.js-r174-black)](https://threejs.org/)
+[![Three.js](https://img.shields.io/badge/Three.js-r187-black)](https://threejs.org/)
 [![GSAP](https://img.shields.io/badge/GSAP-3.12-green)](https://greensock.com/gsap/)
 
 A modern, single-page portfolio built with **React**, **Vite**, and **Tailwind CSS**. It showcases a developer profile with a hero section, project highlights, experience timeline, tech stack (including 3D visuals via Three.js), testimonials, and a contact form powered by EmailJS. The project is ideal for learning React patterns, GSAP animations, and React Three Fiber.
@@ -41,7 +41,7 @@ A modern, single-page portfolio built with **React**, **Vite**, and **Tailwind C
 
 ## Introduction
 
-This repository is **Portfolio Landing Page 4** — a frontend-only portfolio template. It uses **React 19** with **Vite 6** for fast development and **Tailwind CSS 4** for styling. Animations are handled by **GSAP** (including ScrollTrigger), and the hero and contact areas include **3D scenes** built with **React Three Fiber** and **Three.js**. The contact form sends emails via **EmailJS** (no custom backend required). The codebase is structured for clarity and reuse: shared constants, reusable UI components, and section-based layout make it easy to customize or copy parts into other projects.
+This repository is **Portfolio Landing Page 4** — a frontend-only portfolio template. It uses **React 19** with **Vite 8** for fast development and **Tailwind CSS 4** for styling. Animations are handled by **GSAP** (including ScrollTrigger), and the hero and contact areas include **3D scenes** built with **React Three Fiber** and **Three.js**. The contact form uses EmailJS when configured and otherwise runs in demo mode. The codebase is structured for clarity and reuse: shared constants, reusable UI components, and section-based layout make it easy to customize or copy parts into other projects.
 
 ---
 
@@ -50,13 +50,13 @@ This repository is **Portfolio Landing Page 4** — a frontend-only portfolio te
 | Category     | Technology                                                                  |
 | ------------ | --------------------------------------------------------------------------- |
 | Framework    | React 19                                                                    |
-| Build tool   | Vite 6                                                                      |
+| Build tool   | Vite 8                                                                      |
 | Styling      | Tailwind CSS 4                                                              |
 | Animation    | GSAP, @gsap/react, ScrollTrigger                                            |
 | 3D / WebGL   | Three.js, React Three Fiber, @react-three/drei, @react-three/postprocessing |
 | Contact form | EmailJS (@emailjs/browser)                                                  |
 | Responsive   | react-responsive                                                            |
-| Linting      | ESLint 9 (flat config)                                                      |
+| Linting      | ESLint 10 (flat config)                                                     |
 
 ---
 
@@ -106,22 +106,20 @@ portfolio-ui-4/
 
 ### Prerequisites
 
-- **Node.js** (v18+ recommended)
+- **Node.js 26.x**, as specified in `package.json`
 - **npm** (or yarn/pnpm)
 
 ### Install and run
 
 ```bash
 # Clone the repository (or use your fork)
-git clone <your-repo-url>
-cd portfolio-ui-4
+git clone https://github.com/arnobt78/Portfolio-Landing-Page-Collection--React-NextJS.git
+cd Portfolio-Landing-Page-Collection--React-NextJS/portfolio-ui-design-04
 
 # Install dependencies
 npm install
 
-# Create environment file (see Environment Variables below)
-cp .env.example .env
-# Edit .env with your EmailJS keys if you want the contact form to work
+# Optionally configure EmailJS using the environment variables described below.
 
 # Start development server
 npm run dev
@@ -144,7 +142,7 @@ Then open **<http://localhost:5173>** (or the URL Vite prints).
 
 The app uses **Vite**'s env system: only variables prefixed with `VITE_` are exposed to the client.
 
-### Required for contact form (EmailJS)
+### Optional for email delivery (EmailJS)
 
 The contact form in `src/sections/Contact.jsx` uses EmailJS. Set these in a `.env` file at the project root:
 
@@ -171,7 +169,7 @@ VITE_APP_EMAILJS_PUBLIC_KEY=your_public_key
 
 1. Restart the dev server after changing `.env`.
 
-If these are missing, the form will still render; `emailjs.sendForm` will fail at submit (you can handle that with a user-facing error message or toast).
+If these are missing, the form runs in demo mode and does not send an email. Vite exposes `VITE_` variables to the browser, so never put private credentials in them.
 
 ---
 
