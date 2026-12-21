@@ -118,7 +118,7 @@ npm install
 
 ### Optional: Contact form (EmailJS)
 
-To enable the contact form, create a `.env` file in the project root (see [Environment Variables](#environment-variables)). Without it, submission shows an error and retains the entered message.
+To enable email delivery, create a `.env` file in the project root (see [Environment Variables](#environment-variables)). Without it, the form runs in demo mode and explains that the message was not sent or stored.
 
 ---
 
@@ -126,7 +126,7 @@ To enable the contact form, create a `.env` file in the project root (see [Envir
 
 The project uses **Vite**'s env system. Only variables prefixed with `VITE_` are exposed to the client.
 
-### Required for contact form (EmailJS)
+### Optional for email delivery (EmailJS)
 
 Create a file named `.env` in the **root** of the project (same level as `package.json`):
 
@@ -202,7 +202,7 @@ Fixes are manual; the config lives in `eslint.config.js`.
 1. **Entry**: `index.html` loads `/src/main.jsx`. `main.jsx` mounts `<App />` into `#root`.
 2. **Layout**: `App.jsx` composes the page: fixed `Navbar`, then `Hero` → `About` → `Projects` → `Experience` → `Testimonials` → `Contact`, then `Footer`.
 3. **Navigation**: Navbar and Footer use `#about`, `#projects`, etc. Browser smooth-scroll (via `scroll-behavior: smooth` in CSS) scrolls to each section.
-4. **Contact**: User fills the form in `Contact.jsx`; on submit, `emailjs.send()` is called with `VITE_*` env vars. Success/error state is shown below the form.
+4. **Contact**: User fills the form in `Contact.jsx`. When the three `VITE_*` values are configured, `emailjs.send()` handles delivery and the form shows success or error feedback. Otherwise it reports that the demo message was not sent or stored.
 5. **Data**: Section content (skills, projects, experience, testimonials, contact info) is defined inside each section file as constants—no API or CMS. Replace with your own data or later connect to a backend/CMS.
 
 ---

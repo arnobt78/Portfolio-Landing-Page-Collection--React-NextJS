@@ -1,5 +1,12 @@
 # Prioritized tasks
 
+## Project 06 navbar and motion — approved C1-P06-MOTION-20261221
+
+1. REQ-0015: Remove the full-width scrolled header border without changing keyboard focus or mobile-menu behavior.
+2. REQ-0015: Add coordinated reusable viewport reveals, replay on re-entry, preserve existing design and interactions, and respect reduced motion and failure fallbacks.
+3. REQ-0016: Record the user-reported live URL and correct the README's unconfigured contact-form behavior; retain the existing hero image.
+4. REQ-0005, REQ-0008, REQ-0009: Run Node 26 checks, audit and browser validation of navigation, animations, reduced motion, carousel and contact; record limitations.
+
 ## Project 05 typography and motion — approved C1-P05-MOTION-20261221
 
 1. REQ-0013: Refine responsive typography and reuse existing GSAP animation components for coordinated, accessible section and content reveals; preserve interactions and current design.

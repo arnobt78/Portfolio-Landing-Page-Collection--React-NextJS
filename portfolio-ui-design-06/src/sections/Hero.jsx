@@ -8,6 +8,7 @@ import {
   Download,
 } from "lucide-react";
 import { AnimatedBorderButton } from "../components/AnimatedBorderButton";
+import { useEffect, useRef } from "react";
 
 const DOT_COUNT = 30;
 /* Precomputed at module load so we don't call Math.random during render (keeps React render pure for lint) */
@@ -41,14 +42,64 @@ const skills = [
 
 /** Full-viewport hero: headline, CTAs, profile image, skills marquee. Scroll hint links to #about. */
 export const Hero = () => {
+  const sectionRef = useRef(null);
+  const backgroundRef = useRef(null);
+
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (typeof preference.addEventListener !== "function") return;
+    let frame;
+    let heroVisible = true;
+    const update = () => {
+      frame = undefined;
+      const section = sectionRef.current;
+      const background = backgroundRef.current;
+      if (!section || !background) return;
+      const bounds = section.getBoundingClientRect();
+      if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
+      const offset = Math.min(20, Math.max(0, -bounds.top * 0.06));
+      background.style.setProperty("--hero-shift", `${offset}px`);
+    };
+    const schedule = () => {
+      if (!preference.matches && heroVisible && frame === undefined) frame = requestAnimationFrame(update);
+    };
+    const updatePreference = () => {
+      if (preference.matches) {
+        if (frame !== undefined) cancelAnimationFrame(frame);
+        frame = undefined;
+        backgroundRef.current?.style.removeProperty("--hero-shift");
+      } else {
+        schedule();
+      }
+    };
+    const observer = typeof window.IntersectionObserver === "function"
+      ? new IntersectionObserver(([entry]) => {
+          heroVisible = entry.isIntersecting;
+          if (heroVisible) schedule();
+        })
+      : null;
+    if (sectionRef.current) observer?.observe(sectionRef.current);
+    window.addEventListener("scroll", schedule, { passive: true });
+    preference.addEventListener("change", updatePreference);
+    schedule();
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      preference.removeEventListener("change", updatePreference);
+      observer?.disconnect();
+      if (frame !== undefined) cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden">
+    <section ref={sectionRef} className="relative min-h-screen flex items-center overflow-hidden">
       {/* Bg */}
       <div className="absolute inset-0">
         <img
+          ref={backgroundRef}
           src="/hero-bg.jpg"
-          alt="Hero image"
-          className="w-full h-full object-cover opacity-40"
+          alt=""
+          className="hero-background w-full h-full object-cover opacity-40"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/80 to-background" />
       </div>
@@ -72,7 +123,7 @@ export const Hero = () => {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Column - Text Content */}
           <div className="space-y-8">
-            <div className="animate-fade-in">
+            <div className="reveal-on-scroll">
               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-primary">
                 <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
                 Software Engineer • React Specialist
@@ -81,16 +132,18 @@ export const Hero = () => {
 
             {/* Headline */}
             <div className="space-y-4">
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight animate-fade-in animation-delay-100">
-                Crafting <span className="text-primary glow-text">digital</span>
-                <br />
-                experiences with
-                <br />
-                <span className="font-serif italic font-normal text-white">
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
+                <span className="block reveal-on-scroll animation-delay-100">
+                  Crafting <span className="text-primary glow-text">digital</span>
+                </span>{" "}
+                <span className="block reveal-on-scroll animation-delay-200">
+                  experiences with
+                </span>{" "}
+                <span className="block font-serif italic font-normal text-white reveal-on-scroll animation-delay-300">
                   precision.
                 </span>
               </h1>
-              <p className="text-lg text-muted-foreground max-w-lg animate-fade-in animation-delay-200">
+              <p className="text-lg text-muted-foreground max-w-lg reveal-on-scroll animation-delay-400">
                 Hi, I'm John Doe — a software engineer specializing in React,
                 Next.js, and TypeScript. I build scalable, performant web
                 applications that users love.
@@ -98,7 +151,7 @@ export const Hero = () => {
             </div>
 
             {/* CTAs */}
-            <div className="flex flex-wrap gap-4 animate-fade-in animation-delay-300">
+            <div className="flex flex-wrap gap-4 reveal-on-scroll animation-delay-500">
               <Button size="lg" href="#contact">
                 Contact Me <ArrowRight className="w-5 h-5" />
               </Button>
@@ -109,7 +162,7 @@ export const Hero = () => {
             </div>
 
             {/* Social Links */}
-            <div className="flex items-center gap-4 animate-fade-in animation-delay-400">
+            <div className="flex items-center gap-4 reveal-on-scroll animation-delay-600">
               <span className="text-sm text-muted-foreground">Follow me: </span>
               {[
                 { icon: Github, href: "#" },
@@ -127,7 +180,7 @@ export const Hero = () => {
             </div>
           </div>
           {/* Right Column - Profile Image */}
-          <div className="relative animate-fade-in animation-delay-300">
+          <div className="relative">
             {/* Profile Image */}
             <div className="relative max-w-md mx-auto">
               <div
@@ -140,22 +193,27 @@ export const Hero = () => {
                 <img
                   src="/profile-photo.jpg"
                   alt="John Doe"
-                  className="w-full aspect-[4/5] object-cover rounded-2xl"
+                  className="w-full aspect-[4/5] object-cover rounded-2xl reveal-on-scroll animation-delay-200"
+                  data-reveal-direction="right"
                 />
 
                 {/* Floating Badge */}
-                <div className="absolute -bottom-4 -right-4 glass rounded-xl px-4 py-3 animate-float">
+                <div className="absolute -bottom-4 -right-4 reveal-on-scroll animation-delay-400">
+                  <div className="glass rounded-xl px-4 py-3 animate-float">
                   <div className="flex items-center gap-3">
                     <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
                     <span className="text-sm font-medium">
                       Available for work
                     </span>
                   </div>
+                  </div>
                 </div>
                 {/* Stats Badge */}
-                <div className="absolute -top-4 -left-4 glass rounded-xl px-4 py-3 animate-float animation-delay-500">
+                <div className="absolute -top-4 -left-4 reveal-on-scroll animation-delay-300">
+                  <div className="glass rounded-xl px-4 py-3 animate-float animation-delay-500">
                   <div className="text-2xl font-bold text-primary">5+</div>
                   <div className="text-xs text-white/50">Years Exp.</div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -163,7 +221,7 @@ export const Hero = () => {
         </div>
 
         {/* Skills Section */}
-        <div className="mt-20 animate-fade-in animation-delay-600">
+        <div className="mt-20 reveal-on-scroll animation-delay-600">
           <p className="text-sm text-muted-foreground mb-6 text-center">
             Technologies I work with
           </p>
@@ -193,7 +251,7 @@ export const Hero = () => {
 
       <div
         className="absolute bottom-8 left-1/2 -translate-x-1/2 
-      animate-fade-in animation-delay-800"
+      reveal-on-scroll animation-delay-800"
       >
         <a
           href="#about"

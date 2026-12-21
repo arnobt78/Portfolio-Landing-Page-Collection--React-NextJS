@@ -1,20 +1,24 @@
 ---
-eval_run_id: ER-C1-P05-MOTION-20261221
-eval_timestamp: 2026-12-21T13:11:49Z
+eval_run_id: ER-C1-P06-MOTION-20261221
+eval_timestamp: 2026-12-21T17:50:59Z
 policy_version_ref: N/A
 eval_gate_status: PASS
 eval_gate_rationale: >-
-  The Project 05 typography and motion follow-up passed scoped local evaluation
+  The Project 06 navbar and motion follow-up passed scoped local evaluation
   with warnings. Independent reviewers inspected implementation and security;
   browser evidence was supplied by the implementing agent. This status does not
   assert live deployment or physical-device tests.
 thresholds:
-  project_05_dependency_audit: zero findings
-  project_05_lint_and_build: pass
+  project_06_dependency_audit: zero findings
+  project_06_lint_and_build: pass
   independent_final_change_review: pass with warnings
 ---
 
 # Evaluation results
+
+Project 06, 2026-12-21: **PASS WITH WARNINGS** (gate PASS). Independent reviewers inspected source and security; the primary agent's Chromium evidence covered desktop/mobile navigation, reveal replay, reduced motion, parallax, carousel and demo contact. Node 26 clean install, lint, build and audit passed with zero advisories. Physical devices, Safari, external EmailJS delivery and live deployment of this revision were not checked.
+
+## Historical Project 05 evaluation
 
 Project 05, 2026-12-21: **PASS WITH WARNINGS** (gate PASS). Independent source review found and prompted fixes to reduced-motion navigation and modified clicks. Node 26 clean install, lint, build and audit passed; Chromium covered desktop/mobile navigation, keyboard activation, reduced motion and unavailable 3D assets. The THREE.Clock deprecation remains; physical devices, Safari and live deployment of this revision were not checked.
 
