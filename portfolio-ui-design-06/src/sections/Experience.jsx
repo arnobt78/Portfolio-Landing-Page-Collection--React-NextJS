@@ -1,4 +1,6 @@
-/** Timeline data; current: true shows a ping animation on the timeline dot */
+import { useEffect, useRef } from "react";
+
+/** Timeline entries shown in alternating cards. */
 const experiences = [
   {
     period: "2022 — Present",
@@ -7,7 +9,6 @@ const experiences = [
     description:
       "Leading frontend architecture for a suite of fintech products. Implemented micro-frontend architecture, reduced bundle size by 40%, and mentored a team of 5 developers.",
     technologies: ["React", "TypeScript", "Next.js", "GraphQL"],
-    current: true,
   },
   {
     period: "2020 — 2022",
@@ -16,7 +17,6 @@ const experiences = [
     description:
       "Built and maintained multiple React applications for enterprise clients. Introduced automated testing practices that improved code coverage to 85%.",
     technologies: ["React", "Redux", "Jest", "Cypress"],
-    current: false,
   },
   {
     period: "2019 — 2020",
@@ -25,7 +25,6 @@ const experiences = [
     description:
       "Contributed to the development of a SaaS platform from MVP to production. Collaborated with designers to implement pixel-perfect UI components.",
     technologies: ["React", "Node.js", "MongoDB", "AWS"],
-    current: false,
   },
   {
     period: "2018 — 2019",
@@ -34,12 +33,57 @@ const experiences = [
     description:
       "Delivered custom web solutions for small businesses and startups. Built 15+ websites and applications, handling everything from design to deployment.",
     technologies: ["JavaScript", "PHP", "WordPress", "MySQL"],
-    current: false,
   },
 ];
 
 /** Career timeline. Even/odd items alternate left/right on desktop (idx % 2); vertical line and dots in the middle. */
 export const Experience = () => {
+  const timelineRef = useRef(null);
+  const progressRef = useRef(null);
+
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (typeof preference.addEventListener !== "function") return;
+    let frame;
+
+    // One throttled update keeps the line and dots aligned while scrolling either way.
+    const update = () => {
+      frame = undefined;
+      const timeline = timelineRef.current;
+      if (!timeline || !progressRef.current || preference.matches) return;
+      const bounds = timeline.getBoundingClientRect();
+      const threshold = window.innerHeight * 0.65;
+      const progress = Math.max(0, Math.min(1, (threshold - bounds.top) / Math.max(bounds.height, 1)));
+      progressRef.current.style.transform = `scaleY(${progress})`;
+      timeline.querySelectorAll("[data-timeline-dot]").forEach((dot) => {
+        dot.classList.toggle("timeline-dot-active", dot.getBoundingClientRect().top <= threshold);
+      });
+    };
+    const schedule = () => {
+      if (!preference.matches && frame === undefined) frame = requestAnimationFrame(update);
+    };
+    const updatePreference = () => {
+      if (preference.matches) {
+        if (frame !== undefined) cancelAnimationFrame(frame);
+        frame = undefined;
+        timelineRef.current?.querySelectorAll("[data-timeline-dot]").forEach((dot) => dot.classList.remove("timeline-dot-active"));
+      } else {
+        schedule();
+      }
+    };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    preference.addEventListener("change", updatePreference);
+    schedule();
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      preference.removeEventListener("change", updatePreference);
+      if (frame !== undefined) cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
     <section id="experience" className="py-32 relative overflow-hidden">
       <div
@@ -78,28 +122,26 @@ export const Experience = () => {
         </div>
 
         {/* Timeline */}
-        <div className="relative">
-          <div className="timeline-glow absolute left-0 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary/70 via-primary/30 to-transparent md:-translate-x-1/2 shadow-[0_0_25px_rgba(32,178,166,0.8)]" />
+        <div ref={timelineRef} className="relative">
+          <div aria-hidden="true" className="absolute left-0 md:left-1/2 top-0 bottom-0 w-[2px] bg-primary/20 -translate-x-1/2">
+            <div ref={progressRef} className="timeline-progress h-full w-full origin-top bg-primary" />
+          </div>
 
           {/* Experience Items */}
           <div className="space-y-12">
             {experiences.map((exp, idx) => (
               <div
                 key={idx}
-                className="relative grid md:grid-cols-2 gap-8 reveal-on-scroll"
-                data-reveal-direction="alternate"
-                style={{ animationDelay: `${(idx + 1) * 150}ms` }}
+                className="relative grid md:grid-cols-2 gap-8"
               >
                 {/* Timeline Dot */}
-                <div className="absolute left-0 md:left-1/2 top-0 w-3 h-3 bg-primary rounded-full -translate-x-1/2 ring-4 ring-background z-10">
-                  {exp.current && (
-                    <span className="absolute inset-0 rounded-full bg-primary animate-ping opacity-75" />
-                  )}
-                </div>
+                <div aria-hidden="true" data-timeline-dot className="timeline-dot absolute left-0 md:left-1/2 top-0 w-3 h-3 rounded-full -translate-x-1/2 ring-4 ring-background z-10" />
 
                 {/* Alternate left/right: even idx = right column + text-right, odd = left column */}
                 <div
-                  className={`pl-8 md:pl-0 ${
+                  data-reveal-direction="alternate"
+                  style={{ animationDelay: `${(idx + 1) * 150}ms` }}
+                  className={`reveal-on-scroll pl-8 md:pl-0 ${
                     idx % 2 === 0
                       ? "md:pr-16 md:text-right"
                       : "md:col-start-2 md:pl-16"

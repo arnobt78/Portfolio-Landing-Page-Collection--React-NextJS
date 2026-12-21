@@ -195,10 +195,11 @@ export const Hero = () => {
                   alt="John Doe"
                   className="w-full aspect-[4/5] object-cover rounded-2xl reveal-on-scroll animation-delay-200"
                   data-reveal-direction="right"
+                  data-reveal-id="hero-image"
                 />
 
                 {/* Floating Badge */}
-                <div className="absolute -bottom-4 -right-4 reveal-on-scroll animation-delay-400">
+                <div className="absolute -bottom-4 -right-4 reveal-on-scroll" data-reveal-after="hero-image" data-reveal-after-delay="170">
                   <div className="glass rounded-xl px-4 py-3 animate-float">
                   <div className="flex items-center gap-3">
                     <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
@@ -209,10 +210,10 @@ export const Hero = () => {
                   </div>
                 </div>
                 {/* Stats Badge */}
-                <div className="absolute -top-4 -left-4 reveal-on-scroll animation-delay-300">
-                  <div className="glass rounded-xl px-4 py-3 animate-float animation-delay-500">
-                  <div className="text-2xl font-bold text-primary">5+</div>
-                  <div className="text-xs text-white/50">Years Exp.</div>
+                <div className="absolute -top-4 -left-4 reveal-on-scroll" data-reveal-after="hero-image" data-reveal-after-delay="70">
+                  <div className="glass rounded-xl px-4 py-3 animate-float animation-delay-500 flex items-baseline gap-2 whitespace-nowrap">
+                  <span className="text-2xl font-bold text-primary">5+</span>
+                  <span className="text-xs text-white/50">Years Exp.</span>
                   </div>
                 </div>
               </div>

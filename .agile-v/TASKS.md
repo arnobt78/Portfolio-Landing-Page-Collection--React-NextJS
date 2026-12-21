@@ -1,5 +1,11 @@
 # Prioritized tasks
 
+## Project 06 animation follow-up — approved C1-P06-ANIMATION-20261221
+
+1. REQ-0017: Refine viewport fades and sequence the two hero badges after the image entrance, with accessible motion and capability fallbacks.
+2. REQ-0018: Add pausable, accessible testimonial autoplay and scroll-responsive timeline progress with reduced-motion alternatives.
+3. REQ-0005, REQ-0008, REQ-0009: Run Node 26 checks and browser validation of interactions, motion preferences and failures; record independent-review evidence and limitations.
+
 ## Project 06 navbar and motion — approved C1-P06-MOTION-20261221
 
 1. REQ-0015: Remove the full-width scrolled header border without changing keyboard focus or mobile-menu behavior.

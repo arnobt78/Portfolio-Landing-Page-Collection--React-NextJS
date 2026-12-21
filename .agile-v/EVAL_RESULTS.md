@@ -44,3 +44,8 @@ Project 04, 2026-12-21: **PASS WITH WARNINGS** (gate PASS). Independent reviewer
 - Project 01 no longer includes the local `npm run deploy` command; its documented Git-based Vercel workflow remains available.
 - Existing embedded Studio work-experience items retain their type and fields. Standalone `workExperience` documents are not deleted but no longer have a Studio document editor without a separate migration or schema restoration.
 - Project 21 has seven previously documented lint warnings. Cross-major tooling overrides have targeted compatibility evidence rather than exhaustive coverage of every optional tooling operation.
+
+
+## Project 06 animation follow-up — 2026-12-21
+
+**PASS WITH LIMITATIONS** for scoped local verification. Independent reviewers inspected implementation and security boundaries and found no blocking issue; they did not independently repeat browser tests. Node 26 lint/build and audit passed. Chromium evidence covers autoplay, hover/manual pauses, manual navigation, timeline reversal, reduced motion and a stalled portrait. Safari, physical devices, live email delivery and production deployment remain unverified. PR checks are a separate release condition.

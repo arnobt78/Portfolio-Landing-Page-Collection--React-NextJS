@@ -43,11 +43,28 @@
   .skills-marquee-duplicate, .skills-marquee-fade {
     display: none;
   }
+
+  .timeline-progress {
+    transform: scaleY(1) !important;
+  }
+
+  .timeline-dot {
+    background-color: var(--color-primary) !important;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-background {
     transform: translateY(var(--hero-shift, 0px)) scale(1.06);
+  }
+
+  .testimonial-swap {
+    animation: testimonial-enter 0.45s ease-in-out both;
+  }
+
+  @keyframes testimonial-enter {
+    from { opacity: 0; transform: translateX(12px); }
+    to { opacity: 1; transform: translateX(0); }
   }
 }
 
@@ -73,6 +90,20 @@
 }
 
 @layer components {
+  .timeline-progress {
+    transform: scaleY(0);
+  }
+
+  .timeline-dot {
+    background-color: var(--color-border);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .timeline-dot-active {
+    background-color: var(--color-primary);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--color-primary) 70%, transparent);
+  }
+
   /* Glassmorphism: semi-transparent background + backdrop blur. Use for cards, nav, overlays. */
   .glass {
     background-color: color-mix(in srgb, var(--color-surface) 50%, transparent);
