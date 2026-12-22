@@ -28,7 +28,7 @@ const Skills = () => {
 
   return (
     <>
-      <Reveal><h2 className="head-text">Skills &amp; Experiences</h2></Reveal>
+      <Reveal><h2 className="head-text">Skills &amp; <span>Experiences</span></h2></Reveal>
 
       <div className="app__skills-container">
         <motion.div className="app__skills-list">

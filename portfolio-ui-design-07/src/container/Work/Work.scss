@@ -20,7 +20,7 @@
     border-radius: 0.5rem;
     background-color: #fff;
     color: #000;
-    font-weight: 800;
+    font-weight: 600;
 
     cursor: pointer;
     transition: all 0.3s ease;
@@ -124,7 +124,7 @@
 
     margin: 1rem;
     font-family: var(--font-base);
-    font-weight: 800;
+    font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
 
@@ -166,3 +166,14 @@
   .app__work-portfolio { width: 100%; }
   .app__work-portfolio .app__work-item { width: calc(100% - 2rem); max-width: 270px; margin: 1rem; }
 }
+/* CSS hover resets on pointer exit and keeps links visible for keyboard focus. */
+.app__work-img { overflow: hidden; border-radius: 0.5rem; }
+.app__work-img > img { transition: transform 0.35s ease; }
+.app__work-img:hover .app__work-hover, .app__work-img:focus-within .app__work-hover { opacity: 1; pointer-events: auto; }
+.app__work-hover { pointer-events: none; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .app__work-img:hover > img { transform: scale(1.08) rotate(-2deg); } }
+
+/* Keep the full set in layout so filtering and resizing never shift later sections. */
+.work-grid-stack { display: grid; width: 100%; }
+.work-grid-stack > .app__work-portfolio { grid-area: 1 / 1; align-self: start; }
+.work-grid-sizer { visibility: hidden; pointer-events: none; }

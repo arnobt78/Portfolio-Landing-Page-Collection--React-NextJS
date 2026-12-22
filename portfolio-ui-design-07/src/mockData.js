@@ -35,7 +35,7 @@ export const mockWorks = [
   {
     title: 'Modern UI/UX Website',
     description: 'A beautiful modern website with stunning UI/UX design.',
-    projectLink: 'https://example.com',
+    projectLink: 'https://www.arnobmahmud.com/',
     codeLink: 'https://github.com',
     imgUrl:
       'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&h=400&fit=crop',
@@ -44,7 +44,7 @@ export const mockWorks = [
   {
     title: 'React E-commerce App',
     description: 'Full-featured e-commerce application built with React.',
-    projectLink: 'https://example.com',
+    projectLink: 'https://www.arnobmahmud.com/',
     codeLink: 'https://github.com',
     imgUrl:
       'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop',
@@ -53,7 +53,7 @@ export const mockWorks = [
   {
     title: 'Mobile Banking App',
     description: 'Secure and user-friendly mobile banking application.',
-    projectLink: 'https://example.com',
+    projectLink: 'https://www.arnobmahmud.com/',
     codeLink: 'https://github.com',
     imgUrl:
       'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&h=400&fit=crop',
@@ -62,7 +62,7 @@ export const mockWorks = [
   {
     title: 'Social Media Dashboard',
     description: 'Analytics dashboard for social media management.',
-    projectLink: 'https://example.com',
+    projectLink: 'https://www.arnobmahmud.com/',
     codeLink: 'https://github.com',
     imgUrl:
       'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop',
@@ -71,7 +71,7 @@ export const mockWorks = [
   {
     title: 'Fitness Tracking App',
     description: 'Mobile app for tracking workouts and nutrition.',
-    projectLink: 'https://example.com',
+    projectLink: 'https://www.arnobmahmud.com/',
     codeLink: 'https://github.com',
     imgUrl:
       'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=600&h=400&fit=crop',

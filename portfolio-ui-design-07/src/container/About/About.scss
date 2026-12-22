@@ -37,3 +37,5 @@
   }
 }
 .about-image { width: 100%; }
+.about-image img { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .app__profile-item:hover .about-image img { transform: rotate(-3deg) scale(1.04); } }

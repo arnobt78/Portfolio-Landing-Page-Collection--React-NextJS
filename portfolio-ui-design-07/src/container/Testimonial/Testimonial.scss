@@ -168,8 +168,7 @@
 .testimonial-slide-hidden { visibility: hidden; pointer-events: none; }
 .testimonial-avatar-placeholder { width: 100px; height: 100px; flex: 0 0 100px; }
 .testimonial-slide-active { animation: testimonial-enter 0.55s ease-in-out; }
-.app__testimonial-btns .testimonial-pause { width: auto; height: auto; padding: 0.7rem 0.9rem; border-radius: 999px; font-size: 0.75rem; }
-@keyframes testimonial-enter { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes testimonial-enter { from { opacity: 0; transform: perspective(900px) rotateY(-16deg); } to { opacity: 1; transform: perspective(900px) rotateY(0); } }
 @media (max-width: 600px) { .testimonial-slide { flex-direction: column; } }
 @media (min-width: 2000px) { .testimonial-avatar-placeholder { width: 150px; height: 150px; flex-basis: 150px; } }
 .brand-fallback { color: var(--gray-color); font-weight: 700; font-size: 1.1rem; text-align: center; }
