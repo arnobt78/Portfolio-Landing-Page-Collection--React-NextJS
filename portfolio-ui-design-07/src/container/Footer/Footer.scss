@@ -16,7 +16,7 @@
 .contact-form-wrap { width: min(100%, 850px); }
 .contact-form { display: grid; gap: 0.65rem; width: 100%; }
 .contact-form label { font-size: 0.875rem; font-weight: 600; color: var(--black-color); }
-.contact-form input, .contact-form textarea { width: 100%; padding: 0.9rem 1rem; border: 1px solid #d5daef; border-radius: 12px; background: #f7f9ff; color: var(--black-color); font: inherit; }
+.contact-form input, .contact-form textarea { width: 100%; padding: 0.9rem 1rem; border: 1px solid #d5daef; border-radius: 12px; background: #f7f9ff; color: var(--black-color); font: inherit; font-size: max(1rem, 16px); }
 .contact-form textarea { resize: vertical; }
 .contact-form .contact-action { justify-self: start; border: 0; font: inherit; cursor: pointer; }
 .contact-form label { display: grid; gap: 0.5rem; }
