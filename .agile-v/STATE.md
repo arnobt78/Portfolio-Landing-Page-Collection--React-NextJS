@@ -1,5 +1,7 @@
 # State: collection consolidation
 
+- User-authored README and Project 06 hero changes (2026-12-22): PR #39 was squash-merged as `6704b4c`. The user requested verification and publication of the current README formatting and badge adjustments through a preview-branch PR and squash merge, then branch cleanup. See VALIDATION_SUMMARY.md for local checks; CI and production deployment remain separate.
+
 - Project 06 testimonial refinement verification (2026-12-22): User requested a four-second interval and authorized the PR, squash merge and preview-branch deletion. Independent source and security reviews found no blocker; Node 26 lint/build and the lockfile audit passed. Chromium evidence and the existing accessibility limitation are recorded in VALIDATION_SUMMARY.md. Safari, physical devices, configured email and production deployment remain unverified. Next: publish the reviewed changes.
 
 - Project 06 testimonial refinement (2026-12-22): PR #38 was squash-merged as `1b59064`; prior pending-publication entries below are historical. The user approved the five-second carousel, stable responsive card height and animated indicators. Implementation is local on `preview-branch`; publication is separate. See VALIDATION_SUMMARY.md for checks.
