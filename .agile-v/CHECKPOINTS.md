@@ -40,3 +40,5 @@ This checkpoint approves the specified metadata cleanup and the project 04 and 0
 | Project 06 badge and carousel follow-up | APPROVED | C1-P06-BADGE-20261221 | User approved the tilt, badge nudge and carousel behavior plan. |
 
 | Project 06 testimonial refinement | APPROVED | C1-P06-SLIDE-20261222 | User approved the carousel timing, stable layout and animated indicator plan. |
+
+| Project 07 frontend showcase follow-up | APPROVED | C1-P07-SHOWCASE-20261222 | User approved the animation, local portraits, auto-rotation and mailto contact plan. |

@@ -186,3 +186,16 @@
     padding: 2rem;
   }
 }
+
+/* Shared soft interaction accents and visible keyboard focus. */
+.motion-toggle { border: 1px solid #d5daef; border-radius: 999px; padding: 0.55rem 0.9rem; color: var(--secondary-color); background: #fff; font: inherit; font-size: 0.7rem; cursor: pointer; }
+.motion-toggle:hover { box-shadow: 0 6px 20px rgba(49, 59, 172, 0.2); }
+a:focus-visible, button:focus-visible { outline: 3px solid #313bac; outline-offset: 3px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.app__profile-item, .app__skills-item, .app__skills-exp-work { transition: box-shadow 0.25s ease; }
+.app__profile-item:hover img, .app__skills-item:hover > div { box-shadow: 0 12px 30px rgba(49, 59, 172, 0.18); }
+@media (prefers-reduced-motion: reduce) { .hero-portrait, .circle-cmp, .hero-role, .testimonial-slide-active { animation: none !important; } }
+.head-text { text-shadow: 0 5px 24px rgba(49, 59, 172, 0.06); transition: text-shadow 0.25s ease; }
+.head-text:hover { text-shadow: 0 8px 28px rgba(49, 59, 172, 0.16); }
+.app__testimonial-item:hover, .app__work-filter-item:hover { box-shadow: 0 14px 36px rgba(49, 59, 172, 0.16); }
+.app__skills-exp-work:hover { box-shadow: 0 8px 24px rgba(49, 59, 172, 0.12); border-radius: 10px; }

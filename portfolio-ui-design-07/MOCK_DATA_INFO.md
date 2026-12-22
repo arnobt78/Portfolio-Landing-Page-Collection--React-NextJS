@@ -46,7 +46,7 @@ This project is **React + Vite** (not Create React App). It uses mock data by de
 
 All frontend features remain intact:
 
-- ✅ Contact form clearly indicates that demo submissions are neither sent nor stored
+- ✅ Contact links open the visitor’s email or phone app; no messages are sent or stored by the site
 - ✅ All input fields functional
 - ✅ All CSS/SCSS styling unchanged
 - ✅ All animations and interactions

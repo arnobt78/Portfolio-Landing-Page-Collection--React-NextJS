@@ -1,5 +1,9 @@
 # State: collection consolidation
 
+- Project 07 final verification (2026-12-22): The user authorized verification, security review, push, PR, squash merge and preview-branch deletion. Scoped independent source and security reviews found no blocker. Node 26 lint/build and lockfile audit passed; Chromium checked rotation, filters, navigation, contact and motion-preference fallbacks. See VALIDATION_SUMMARY.md and SECURITY_REVIEW.md. CI and the deployment of this revision remain to be verified.
+
+- Project 07 frontend showcase follow-up (2026-12-22): PR #40 was squash-merged as `9e495de`. The approved animation, locally generated portraits and fonts, automatic filters/testimonials, and mailto contact redesign are implemented locally on `preview-branch`. The user reports `https://portfolio-ui-7.vercel.app/` deployed; the separate Sanity Studio remains unused. Local checks and limitations are in VALIDATION_SUMMARY.md. Publication and release acceptance remain separate.
+
 - User-authored README and Project 06 hero changes (2026-12-22): PR #39 was squash-merged as `6704b4c`. The user requested verification and publication of the current README formatting and badge adjustments through a preview-branch PR and squash merge, then branch cleanup. See VALIDATION_SUMMARY.md for local checks; CI and production deployment remain separate.
 
 - Project 06 testimonial refinement verification (2026-12-22): User requested a four-second interval and authorized the PR, squash merge and preview-branch deletion. Independent source and security reviews found no blocker; Node 26 lint/build and the lockfile audit passed. Chromium evidence and the existing accessibility limitation are recorded in VALIDATION_SUMMARY.md. Safari, physical devices, configured email and production deployment remain unverified. Next: publish the reviewed changes.

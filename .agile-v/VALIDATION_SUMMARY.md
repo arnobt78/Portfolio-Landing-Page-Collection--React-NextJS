@@ -216,3 +216,12 @@ Collection final local evaluation (2026-12-06): clean, isolated Node 26 installs
 
 - Node 26 lint and production build passed; a fresh lockfile audit reported zero advisories. All 21 distinct project README targets referenced by the root README exist. Chromium checked the rotated hero badge at 320, 375, 640, 768, 1024 and 1440 CSS pixels; its bounds remained within the viewport and no page errors or horizontal overflow were observed.
 - Physical devices, Safari and deployment of this revision were not tested. CI and PR checks are separate.
+
+
+## Project 07 frontend showcase follow-up — 2026-12-22
+
+- Node 26 clean install, lint and production build passed; a fresh lockfile audit reported zero advisories. `vercel.json` specifies Vite and `dist`. The user reports the frontend already deployed; the new revision and provider configuration were not tested on Vercel.
+- Chromium checked portrait rotation and pause/resume, automatic filter rotation, card-hover pause, manual filter hold until section exit, testimonial rotation and keyboard navigation, mailto links, mobile navigation, reduced motion and offscreen behavior. At 320px there was no horizontal overflow. Blocking external image requests produced local image and brand-text fallbacks; no Google Fonts request was observed. Removing IntersectionObserver and matchMedia left the page readable with no page errors.
+- An initial independent source review identified filter hover and control-state concerns, which were fixed and tested; the requested final independent re-review was interrupted by a usage limit. Physical devices, Safari, screen readers and live deployment of this revision remain unverified.
+
+- Final Project 07 recheck (2026-12-22): Independent source review confirmed the shared motion-preference subscription; card hover scaling is explicitly disabled for reduced motion. Node 26 lint and production build passed; a fresh lockfile audit found zero vulnerabilities. Production Chromium verified portrait and testimonial rotation, manual filter hold and resume after section exit, mobile menu, contact links, reduced motion, absent IntersectionObserver/matchMedia, and legacy media-query listener changes, with no page errors in those scenarios. Physical devices, Safari, screen readers and deployment of this revision were not tested.

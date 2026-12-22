@@ -5,11 +5,17 @@ import { motion } from 'framer-motion';
 import { AppWrap, MotionWrap } from '../../wrapper';
 import { urlFor, client } from '../../client';
 import './Work.scss';
+import Reveal from '../../components/Reveal';
+import useAutoMotion from '../../hooks/useAutoMotion';
+import { images } from '../../constants';
 
-// Portfolio section: list of works, filter by tag (All, UI/UX, Web App, etc.), hover overlay with view/code links.
+// Portfolio section: filters the local demo works without delayed state.
+const sequence = ['Web App', 'Mobile App', 'React JS', 'All'];
 const Work = () => {
   const [works, setWorks] = useState([]);
   const [activeFilter, setActiveFilter] = useState('All');
+  const [manualSelection, setManualSelection] = useState(false);
+  const auto = useAutoMotion('#work');
 
   useEffect(() => {
     const query = '*[_type == "works"]';
@@ -18,40 +24,64 @@ const Work = () => {
     });
   }, []);
 
+  useEffect(() => {
+    if (!auto.inView) setManualSelection(false);
+  }, [auto.inView]);
+
+  useEffect(() => {
+    if (!auto.running || manualSelection) return undefined;
+    const timer = window.setTimeout(() => setActiveFilter((current) => sequence[(sequence.indexOf(current) + 1) % sequence.length]), 4000);
+    return () => window.clearTimeout(timer);
+  }, [auto.running, manualSelection, activeFilter]);
+
   // Derive the visible cards from the selected filter to avoid stale delayed updates.
   const filterWork = activeFilter === 'All'
     ? works : works.filter((work) => work.tags.includes(activeFilter));
 
   return (
-    <>
-      <h2 className="head-text">My Creative <span>Portfolio</span> Section</h2>
+    <div
+      ref={auto.ref}
+      className="app__work-stage"
+      onFocusCapture={auto.interaction.onFocusCapture}
+      onPointerDownCapture={auto.interaction.onPointerDownCapture}
+      onKeyDownCapture={auto.interaction.onKeyDownCapture}
+      onBlurCapture={auto.interaction.onBlurCapture}
+      onTouchStart={auto.interaction.onTouchStart}
+    >
+      <Reveal><h2 className="head-text">My Creative <span>Portfolio</span> Section</h2></Reveal>
 
       {/* Filter buttons: active class highlights selected; click filters works by work.tags. */}
       <div className="app__work-filter">
         {['UI/UX', 'Web App', 'Mobile App', 'React JS', 'All'].map((item, index) => (
-          <button
+          <motion.button
             type="button"
-            key={index}
-            onClick={() => setActiveFilter(item)}
+            key={item}
+            initial={false}
+            whileInView={auto.reduced || !window.IntersectionObserver ? undefined : { opacity: [0, 1], y: [12, 0] }}
+            transition={{ duration: 0.45, delay: index * 0.06 }}
+            onClick={() => { setActiveFilter(item); setManualSelection(true); }}
             aria-pressed={activeFilter === item}
             className={`app__work-filter-item app__flex p-text ${activeFilter === item ? 'item-active' : ''}`}
           >
             {item}
-          </button>
+          </motion.button>
         ))}
       </div>
 
+      {!auto.reduced && (manualSelection
+        ? <p className="p-text">Selection stays until you leave this section.</p>
+        : <button type="button" className="motion-toggle" onClick={() => auto.setPaused(!auto.paused)}>{auto.paused ? 'Play filter rotation' : 'Pause filter rotation'}</button>)}
       <motion.div
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, delayChildren: 0.5 }}
         className="app__work-portfolio"
       >
         {filterWork.map((work, index) => (
-          <div className="app__work-item app__flex" key={index}>
+          <Reveal className="app__work-item app__flex" key={work.title} index={index} direction={index % 2 ? 'right' : 'left'} onPointerEnter={auto.interaction.onPointerEnter} onPointerLeave={auto.interaction.onPointerLeave}>
             <div
               className="app__work-img app__flex"
             >
-              <img src={urlFor(work.imgUrl)} alt={work.title} />
+              <img src={urlFor(work.imgUrl)} alt={work.title} onError={(event) => { if (event.currentTarget.getAttribute('src') !== images.about02) event.currentTarget.setAttribute('src', images.about02); }} />
 
               <motion.div
                 whileHover={{ opacity: [0, 1] }}
@@ -61,8 +91,8 @@ const Work = () => {
                 <a href={work.projectLink} target="_blank" rel="noreferrer" aria-label={`View ${work.title}`}>
 
                   <motion.div
-                    whileInView={{ scale: [0, 1] }}
-                    whileHover={{ scale: [1, 0.90] }}
+                    whileInView={auto.reduced || !window.IntersectionObserver ? undefined : { scale: [0, 1] }}
+                    whileHover={auto.reduced ? undefined : { scale: [1, 0.90] }}
                     transition={{ duration: 0.25 }}
                     className="app__flex"
                   >
@@ -71,8 +101,8 @@ const Work = () => {
                 </a>
                 <a href={work.codeLink} target="_blank" rel="noreferrer" aria-label={`View ${work.title} source code`}>
                   <motion.div
-                    whileInView={{ scale: [0, 1] }}
-                    whileHover={{ scale: [1, 0.90] }}
+                    whileInView={auto.reduced || !window.IntersectionObserver ? undefined : { scale: [0, 1] }}
+                    whileHover={auto.reduced ? undefined : { scale: [1, 0.90] }}
                     transition={{ duration: 0.25 }}
                     className="app__flex"
                   >
@@ -90,10 +120,10 @@ const Work = () => {
                 <p className="p-text">{work.tags[0]}</p>
               </div>
             </div>
-          </div>
+          </Reveal>
         ))}
       </motion.div>
-    </>
+    </div>
   );
 };
 

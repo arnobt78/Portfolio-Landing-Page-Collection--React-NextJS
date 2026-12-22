@@ -194,3 +194,47 @@
     margin: 2rem 0;
   }
 }
+
+/* The portrait stack crossfades without changing the hero's dimensions. */
+.app__header-img { min-height: 520px; }
+.hero-portrait {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 560px;
+  animation: hero-float 6s ease-in-out infinite;
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    opacity: 0;
+    transition: opacity 0.65s ease-in-out;
+  }
+  img.hero-portrait-active { opacity: 1; }
+}
+.app__header-circles .circle-cmp { animation: hero-float 5s ease-in-out infinite; }
+.app__header-circles .circle-cmp:nth-child(2) { animation-delay: -1.5s; }
+.app__header-circles .circle-cmp:nth-child(3) { animation-delay: -3s; }
+.hero-role { animation: role-enter 0.5s ease-in-out; }
+.hero-motion-toggle { position: absolute; z-index: 2; right: 0; bottom: 0; }
+// Individual translate composes with the viewport reveal's transform.
+@keyframes hero-float { 50% { translate: 0 -9px; } }
+@keyframes role-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 600px) { .app__header-img { min-height: 360px; width: 100%; } .hero-portrait { height: 360px; } }
+
+#home { background: none; isolation: isolate; overflow: hidden; }
+#home::before {
+  content: '';
+  position: absolute;
+  inset: -3%;
+  z-index: -1;
+  background: url('../../assets/bgIMG.png') center / cover no-repeat;
+  animation: background-drift 16s ease-in-out infinite alternate;
+}
+.app__header-img .overlay_circle { animation: hero-float 9s ease-in-out infinite; }
+@keyframes background-drift { to { transform: translateY(12px) scale(1.02); } }
+@media (prefers-reduced-motion: reduce) { #home::before, .app__header-img .overlay_circle { animation: none !important; } }
+.app__header-badge .badge-cmp h1 { white-space: nowrap; font-size: clamp(1.7rem, 3vw, 2.6rem); text-align: left; line-height: 1.15; }

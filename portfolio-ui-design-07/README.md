@@ -1,10 +1,10 @@
 # Portfolio UI Design 7 - React, Vite, JavaScript, TailwindCSS Frontend Project
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![React](https://img.shields.io/badge/React-19.2.4-blue)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-7.1.3-green)](https://vite.dev/)
-[![SASS](https://img.shields.io/badge/SASS-1.97.3-cc6699)](https://sass-lang.com/)
-[![Framer Motion](https://img.shields.io/badge/Framer%20Motion-12.34.0-purple)](https://www.framer.com/motion/)
+[![React](https://img.shields.io/badge/React-19.3.1-blue)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8.3.8-green)](https://vite.dev/)
+[![SASS](https://img.shields.io/badge/SASS-1.108.2-cc6699)](https://sass-lang.com/)
+[![Framer Motion](https://img.shields.io/badge/Framer%20Motion-14.14.0-purple)](https://www.framer.com/motion/)
 
 A single-page portfolio template built with **React** and **Vite**, featuring smooth animations, section-based layout, and mock data so you can run and deploy without any backend. Use it as a learning resource, a starter for your own portfolio, or a reference for React patterns, HOCs, and Framer Motion.
 
@@ -46,7 +46,7 @@ This is a **React + Vite** frontend project (not Create React App). It is a one-
 
 | Category      | Technologies / Terms                 |
 | ------------- | ------------------------------------ |
-| **Framework** | React 19, Vite 7                     |
+| **Framework** | React 19, Vite 8                     |
 | **Styling**   | SASS (SCSS)                          |
 | **Animation** | Framer Motion                        |
 | **Icons**     | react-icons                          |
@@ -54,7 +54,7 @@ This is a **React + Vite** frontend project (not Create React App). It is a one-
 | **Linting**   | ESLint (Airbnb + React)              |
 | **Deploy**    | Vercel (output: `dist`)              |
 
-**Keywords:** portfolio, React, Vite, single-page, mock data, Framer Motion, SASS, HOC, section navigation, contact form, testimonials, skills, works filter.
+**Keywords:** portfolio, React, Vite, single-page, mock data, Framer Motion, SASS, HOC, section navigation, email links, testimonials, skills, works filter.
 
 ---
 
@@ -75,7 +75,7 @@ portfolio-ui-7/
 │   ├── index.css            # Global styles
 │   ├── App.js               # Main app: Navbar + section containers
 │   ├── App.scss
-│   ├── client.js            # Data client: mock fetch/create, urlFor (no Sanity in bundle)
+│   ├── client.js            # Data client: mock fetch and urlFor (no Sanity in bundle)
 │   ├── mockData.js          # All section data (abouts, works, skills, experiences, testimonials, brands)
 │   ├── constants/
 │   │   ├── index.js
@@ -93,7 +93,7 @@ portfolio-ui-7/
 │   │   └── Footer
 │   └── wrapper/
 │       ├── AppWrap.js       # HOC: layout + SocialMedia + NavigationDots + section id
-│       ├── MotionWrap.js    # HOC: Framer Motion scroll-in animation
+│       ├── MotionWrap.js    # HOC: shared section layout classes
 │       └── index.js
 └── backend-sanity-portfolio/  # Optional Sanity CMS schemas (not used by app at runtime)
 ```
@@ -159,11 +159,11 @@ For **Vercel**, the mock frontend needs no environment variables. Build command 
 
 3. **Navigation:** The Navbar and `NavigationDots` use anchor links `#home`, `#about`, `#work`, `#skills`, `#testimonial`, `#contact`. These IDs are set by `AppWrap(Component, idName, classNames)` on the wrapper div.
 
-4. **Data:** Containers call the mock `client.fetch(query)` or `client.create(...)`; neither makes an HTTP request. Some images and the Google font are loaded from external hosts. `urlFor(source)` returns `source` unchanged.
+4. **Data:** Containers call the mock `client.fetch(query)`; it does not make an HTTP request. Some demo images are loaded from external hosts; the Poppins font and hero portraits are local. `urlFor(source)` returns `source` unchanged.
 
 5. **Styling:** Global and section-specific SCSS are imported in `App.js` and in each container/component. BEM-like class names (`app__section-element`) are used for scoping.
 
-6. **Animations:** Framer Motion is used for scroll-in and hover effects. `MotionWrap` adds a common scroll-in animation to a section content.
+6. **Animations:** Framer Motion is used for scroll-in and hover effects. `Reveal` adds coordinated viewport entrances, and automatic motion respects reduced-motion preferences.
 
 ---
 
@@ -192,7 +192,7 @@ For **Vercel**, the mock frontend needs no environment variables. Build command 
 
 ### MotionWrap (HOC) (`src/wrapper/MotionWrap.js`)
 
-- Wraps a component in a `motion.div` with `whileInView` (e.g. slide-up + fade-in).
+- Wraps a component with shared section classes; `Reveal` handles individual viewport entrances.
 - **Reuse:** `export default AppWrap(MotionWrap(YourSection, 'classNames'), 'id', 'wrapperClass');`
 
 ### Containers (Header, About, Work, Skills, Testimonial, Footer)
@@ -208,8 +208,6 @@ There are **no external API endpoints**. The app uses an in-memory data layer in
 
 - **`client.fetch(query)`** — Returns a Promise that resolves with mock arrays keyed by query content (e.g. `abouts`, `works`, `skills`, `experiences`, `testimonials`, `brands`). Query format is Sanity-style (`*[_type == "abouts"]`) but not executed; the client only checks `query.includes('abouts')` etc.
 
-- **`client.create(payload)`** — Returns a simulated demo result. The contact form explicitly states that no message is sent or stored.
-
 - **`urlFor(source)`** — Returns `source` unchanged. Kept so that components can pass image references that would later be resolved by a Sanity image URL builder if you plug one in.
 
 Data lives in **`src/mockData.js`**: `mockAbouts`, `mockWorks`, `mockSkills`, `mockExperiences`, `mockTestimonials`, `mockBrands`. Edit this file to change portfolio content without touching the backend.
@@ -222,12 +220,12 @@ Data lives in **`src/mockData.js`**: `mockAbouts`, `mockWorks`, `mockSkills`, `m
 | -------------------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Single-page navigation** | Navbar, NavigationDots | Anchor links to sections by `id`.                                                                                                                          |
 | **Responsive navbar**      | Navbar                 | Hamburger menu on small screens; slide-in list.                                                                                                            |
-| **Header**                 | Header                 | Intro line, name, tags, profile image, floating tech circles.                                                                                              |
+| **Header**                 | Header                 | Intro line, rotating roles, locally generated fictional portraits and floating tech circles.                                                                                              |
 | **About**                  | About                  | Cards (title, description, image) from mock `abouts`.                                                                                                      |
-| **Work / Portfolio**       | Work                   | Grid of projects; filter by **All**, **UI/UX**, **Web App**, **Mobile App**, **React JS**. Each item: image, title, description, tag, links (view / code). |
+| **Work / Portfolio**       | Work                   | Grid of projects; filter by **All**, **UI/UX**, **Web App**, **Mobile App**, **React JS**. Automatic cycling pauses after manual selection until the section leaves view. Each item: image, title, description, tag, links (view / code). |
 | **Skills & Experience**    | Skills                 | List of skills (icon, name) and timeline of experiences (year, works with name, company); tooltips on work items via `react-tooltip`.                      |
-| **Testimonials**           | Testimonial            | One testimonial at a time; prev/next buttons; brand logos below.                                                                                           |
-| **Contact**                | Footer                 | Email/phone links and a validated demo form; no message is sent or stored. |
+| **Testimonials**           | Testimonial            | Four-second rotation with pause, hover and keyboard controls; brand logos below.                                                                                           |
+| **Contact**                | Footer                 | Email and phone links open the visitor’s own apps; the site does not send or store messages. |
 | **Animations**             | Framer Motion          | Scroll-in and hover effects in sections and cards.                                                                                                         |
 | **SEO**                    | index.html             | Meta title, description, author, keywords, Open Graph, Twitter Card, canonical URL.                                                                        |
 
@@ -282,7 +280,7 @@ In **Navbar** and **NavigationDots**, add the same id to the list (e.g. `'mysect
 
 ## Keywords
 
-portfolio, React, Vite, single-page application, mock data, Framer Motion, SASS, HOC, section navigation, contact form, testimonials, skills, works filter, frontend, developer portfolio, open source, headless CMS, Sanity.
+portfolio, React, Vite, single-page application, mock data, Framer Motion, SASS, HOC, section navigation, email links, testimonials, skills, works filter, frontend, developer portfolio, open source, headless CMS, Sanity.
 
 ---
 

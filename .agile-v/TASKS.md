@@ -1,5 +1,12 @@
 # Prioritized tasks
 
+## Project 07 frontend showcase — approved C1-P07-SHOWCASE-20261222
+
+1. REQ-0019: Add local hero portraits and licensed font with coordinated accessible section motion.
+2. REQ-0020: Add automatic, pausable filter and testimonial rotation and preserve manual selection until section exit.
+3. REQ-0021: Replace the demo form with email and phone links and update existing documentation for the user-reported live frontend.
+4. REQ-0005, REQ-0008: Run Node 26 lint/build/audit and scoped desktop/mobile interaction and fallback checks. Publication remains separate.
+
 ## Project 06 testimonial refinement — approved C1-P06-SLIDE-20261222
 
 1. Shorten autoplay to four seconds, keep the card sized for the longest testimonial at each width, and animate the active indicator between fixed controls.

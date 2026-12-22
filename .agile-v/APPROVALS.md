@@ -1,5 +1,7 @@
 # Approvals
 
+- 2026-12-22: User approved the Project 07 frontend showcase follow-up, including replacing the demo form with an email link and retaining a manually selected filter until section exit. Publication remains separate.
+
 - 2026-12-22: User approved the Project 06 testimonial timing, card sizing and indicator plan. Publication remains separate.
 
 - 2026-12-21: User approved the Project 06 badge and carousel follow-up plan. Publication remains separate.
