@@ -53,7 +53,7 @@
 
 .head-text {
   font-size: 2.75rem;
-  font-weight: 800;
+  font-weight: 600;
   text-align: center;
   color: var(--black-color);
   text-transform: capitalize;
@@ -72,7 +72,7 @@
 }
 
 .p-text {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   text-align: left;
   color: var(--gray-color);
   line-height: 1.5;
@@ -84,7 +84,7 @@
 
 .bold-text {
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--black-color);
   text-align: left;
 
@@ -188,8 +188,6 @@
 }
 
 /* Shared soft interaction accents and visible keyboard focus. */
-.motion-toggle { border: 1px solid #d5daef; border-radius: 999px; padding: 0.55rem 0.9rem; color: var(--secondary-color); background: #fff; font: inherit; font-size: 0.7rem; cursor: pointer; }
-.motion-toggle:hover { box-shadow: 0 6px 20px rgba(49, 59, 172, 0.2); }
 a:focus-visible, button:focus-visible { outline: 3px solid #313bac; outline-offset: 3px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 .app__profile-item, .app__skills-item, .app__skills-exp-work { transition: box-shadow 0.25s ease; }
@@ -199,3 +197,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid #313bac; outline-offs
 .head-text:hover { text-shadow: 0 8px 28px rgba(49, 59, 172, 0.16); }
 .app__testimonial-item:hover, .app__work-filter-item:hover { box-shadow: 0 14px 36px rgba(49, 59, 172, 0.16); }
 .app__skills-exp-work:hover { box-shadow: 0 8px 24px rgba(49, 59, 172, 0.12); border-radius: 10px; }
+
+/* A shared responsive type scale keeps the showcase consistent. */
+.head-text { font-size: clamp(2rem, 3vw, 2.75rem); line-height: 1.2; }
+.p-text { font-size: clamp(0.875rem, 0.25vw + 0.8rem, 1rem); }
+.bold-text { font-size: clamp(1rem, 0.3vw + 0.9rem, 1.25rem); }
+input:focus-visible, textarea:focus-visible { outline: 3px solid #313bac; outline-offset: 3px; }

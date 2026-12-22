@@ -53,7 +53,6 @@ const Testimonial = () => {
           </Reveal>
           <div className="app__testimonial-btns app__flex">
             <button type="button" aria-label="Previous testimonial" className="app__flex" onClick={() => select(currentIndex - 1)}><HiChevronLeft /></button>
-            {!auto.reduced && <button type="button" className="motion-toggle testimonial-pause" onClick={() => auto.setPaused(!auto.paused)}>{auto.paused ? 'Play testimonials' : 'Pause testimonials'}</button>}
             <button type="button" aria-label="Next testimonial" className="app__flex" onClick={() => select(currentIndex + 1)}><HiChevronRight /></button>
           </div>
           <p className="visually-hidden" role="status">{announcement}</p>

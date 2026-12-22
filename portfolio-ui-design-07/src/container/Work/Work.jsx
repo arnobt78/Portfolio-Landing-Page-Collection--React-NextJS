@@ -16,7 +16,6 @@ const Work = () => {
   const [activeFilter, setActiveFilter] = useState('All');
   const [manualSelection, setManualSelection] = useState(false);
   const auto = useAutoMotion('#work');
-
   useEffect(() => {
     const query = '*[_type == "works"]';
     client.fetch(query).then((data) => {
@@ -68,61 +67,70 @@ const Work = () => {
         ))}
       </div>
 
-      {!auto.reduced && (manualSelection
-        ? <p className="p-text">Selection stays until you leave this section.</p>
-        : <button type="button" className="motion-toggle" onClick={() => auto.setPaused(!auto.paused)}>{auto.paused ? 'Play filter rotation' : 'Pause filter rotation'}</button>)}
-      <motion.div
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, delayChildren: 0.5 }}
-        className="app__work-portfolio"
-      >
-        {filterWork.map((work, index) => (
-          <Reveal className="app__work-item app__flex" key={work.title} index={index} direction={index % 2 ? 'right' : 'left'} onPointerEnter={auto.interaction.onPointerEnter} onPointerLeave={auto.interaction.onPointerLeave}>
-            <div
-              className="app__work-img app__flex"
-            >
-              <img src={urlFor(work.imgUrl)} alt={work.title} onError={(event) => { if (event.currentTarget.getAttribute('src') !== images.about02) event.currentTarget.setAttribute('src', images.about02); }} />
-
-              <motion.div
-                whileHover={{ opacity: [0, 1] }}
-                transition={{ duration: 0.25, ease: 'easeInOut', staggerChildren: 0.5 }}
-                className="app__work-hover app__flex"
-              >
-                <a href={work.projectLink} target="_blank" rel="noreferrer" aria-label={`View ${work.title}`}>
-
-                  <motion.div
-                    whileInView={auto.reduced || !window.IntersectionObserver ? undefined : { scale: [0, 1] }}
-                    whileHover={auto.reduced ? undefined : { scale: [1, 0.90] }}
-                    transition={{ duration: 0.25 }}
-                    className="app__flex"
-                  >
-                    <AiFillEye />
-                  </motion.div>
-                </a>
-                <a href={work.codeLink} target="_blank" rel="noreferrer" aria-label={`View ${work.title} source code`}>
-                  <motion.div
-                    whileInView={auto.reduced || !window.IntersectionObserver ? undefined : { scale: [0, 1] }}
-                    whileHover={auto.reduced ? undefined : { scale: [1, 0.90] }}
-                    transition={{ duration: 0.25 }}
-                    className="app__flex"
-                  >
-                    <AiFillGithub />
-                  </motion.div>
-                </a>
-              </motion.div>
-            </div>
-
-            <div className="app__work-content app__flex">
-              <h4 className="bold-text">{work.title}</h4>
-              <p className="p-text" style={{ marginTop: 10 }}>{work.description}</p>
-
-              <div className="app__work-tag app__flex">
-                <p className="p-text">{work.tags[0]}</p>
+      {/* The invisible full grid reserves its responsive height for every filter. */}
+      <div className="work-grid-stack">
+        <div className="app__work-portfolio work-grid-sizer" aria-hidden="true">
+          {works.map((work) => (
+            <div className="app__work-item app__flex" key={work.title}>
+              <div className="app__work-img" />
+              <div className="app__work-content app__flex">
+                <h4 className="bold-text">{work.title}</h4>
+                <p className="p-text" style={{ marginTop: 10 }}>{work.description}</p>
               </div>
             </div>
-          </Reveal>
-        ))}
-      </motion.div>
+          ))}
+        </div>
+        <motion.div
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.5, delayChildren: 0.5 }}
+          className="app__work-portfolio"
+        >
+          {filterWork.map((work, index) => (
+            <Reveal className="app__work-item app__flex" key={work.title} index={index} direction={index % 2 ? 'right' : 'left'} onPointerEnter={auto.interaction.onPointerEnter} onPointerLeave={auto.interaction.onPointerLeave}>
+              <div
+                className="app__work-img app__flex"
+              >
+                <img src={urlFor(work.imgUrl)} alt={work.title} onError={(event) => { if (event.currentTarget.getAttribute('src') !== images.about02) event.currentTarget.setAttribute('src', images.about02); }} />
+
+                <div
+                  className="app__work-hover app__flex"
+                >
+                  <a href={work.projectLink} target="_blank" rel="noreferrer" aria-label={`View ${work.title}`}>
+
+                    <motion.div
+                      whileInView={auto.reduced || !window.IntersectionObserver ? undefined : { scale: [0, 1] }}
+                      whileHover={auto.reduced ? undefined : { scale: [1, 0.90] }}
+                      transition={{ duration: 0.25 }}
+                      className="app__flex"
+                    >
+                      <AiFillEye />
+                    </motion.div>
+                  </a>
+                  <a href={work.codeLink} target="_blank" rel="noreferrer" aria-label={`View ${work.title} source code`}>
+                    <motion.div
+                      whileInView={auto.reduced || !window.IntersectionObserver ? undefined : { scale: [0, 1] }}
+                      whileHover={auto.reduced ? undefined : { scale: [1, 0.90] }}
+                      transition={{ duration: 0.25 }}
+                      className="app__flex"
+                    >
+                      <AiFillGithub />
+                    </motion.div>
+                  </a>
+                </div>
+              </div>
+
+              <div className="app__work-content app__flex">
+                <h4 className="bold-text">{work.title}</h4>
+                <p className="p-text" style={{ marginTop: 10 }}>{work.description}</p>
+
+                <div className="app__work-tag app__flex">
+                  <p className="p-text">{work.tags[0]}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </motion.div>
+      </div>
     </div>
   );
 };

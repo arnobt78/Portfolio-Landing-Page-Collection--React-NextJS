@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { HiMenuAlt4, HiX } from 'react-icons/hi';
 import { motion } from 'framer-motion';
 import { useMotionPreference } from '../../hooks/useMotionPreference';
@@ -10,9 +10,19 @@ const Navbar = () => {
   const [toggle, setToggle] = useState(false);
   const menuButtonRef = useRef(null);
   const reduced = useMotionPreference();
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => {
+      const hero = document.getElementById('home');
+      setScrolled(Boolean(hero && hero.getBoundingClientRect().bottom <= 80));
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
 
   return (
-    <motion.nav className="app__navbar" initial={false} animate={reduced ? undefined : { opacity: [0, 1], y: [-12, 0] }} transition={{ duration: 0.45, ease: 'easeInOut' }}>
+    <motion.nav className={`app__navbar ${scrolled ? 'app__navbar--scrolled' : ''}`} initial={false} animate={reduced ? undefined : { opacity: [0, 1], y: [-12, 0] }} transition={{ duration: 0.45, ease: 'easeInOut' }}>
       <div className="app__navbar-logo">
         <a href="#home" aria-label="Go to home">LOGO<span>.</span></a>
       </div>

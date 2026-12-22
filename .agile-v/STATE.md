@@ -1,5 +1,9 @@
 # State: collection consolidation
 
+- Project 07 visual polish verification (2026-12-22): User authorized the preview-branch PR, squash merge and branch cleanup. Scoped browser verification found a portfolio-height regression after filtering and resizing; a responsive noninteractive sizing grid corrected it. Node 26 lint/build and dependency audit passed. See VALIDATION_SUMMARY.md and SECURITY_REVIEW.md. CI and production deployment are separate.
+
+- Project 07 visual polish (2026-12-22): PR #41 was squash-merged as f513d48. The user approved the follow-up navbar, hero, card, scroll stability, testimonial and email-draft form plan. Implementation is local on preview-branch; see VALIDATION_SUMMARY.md for scoped checks and limitations. Publication remains separate.
+
 - Project 07 final verification (2026-12-22): The user authorized verification, security review, push, PR, squash merge and preview-branch deletion. Scoped independent source and security reviews found no blocker. Node 26 lint/build and lockfile audit passed; Chromium checked rotation, filters, navigation, contact and motion-preference fallbacks. See VALIDATION_SUMMARY.md and SECURITY_REVIEW.md. CI and the deployment of this revision remain to be verified.
 
 - Project 07 frontend showcase follow-up (2026-12-22): PR #40 was squash-merged as `9e495de`. The approved animation, locally generated portraits and fonts, automatic filters/testimonials, and mailto contact redesign are implemented locally on `preview-branch`. The user reports `https://portfolio-ui-7.vercel.app/` deployed; the separate Sanity Studio remains unused. Local checks and limitations are in VALIDATION_SUMMARY.md. Publication and release acceptance remain separate.

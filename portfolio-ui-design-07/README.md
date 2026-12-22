@@ -224,8 +224,8 @@ Data lives in **`src/mockData.js`**: `mockAbouts`, `mockWorks`, `mockSkills`, `m
 | **About**                  | About                  | Cards (title, description, image) from mock `abouts`.                                                                                                      |
 | **Work / Portfolio**       | Work                   | Grid of projects; filter by **All**, **UI/UX**, **Web App**, **Mobile App**, **React JS**. Automatic cycling pauses after manual selection until the section leaves view. Each item: image, title, description, tag, links (view / code). |
 | **Skills & Experience**    | Skills                 | List of skills (icon, name) and timeline of experiences (year, works with name, company); tooltips on work items via `react-tooltip`.                      |
-| **Testimonials**           | Testimonial            | Four-second rotation with pause, hover and keyboard controls; brand logos below.                                                                                           |
-| **Contact**                | Footer                 | Email and phone links open the visitor’s own apps; the site does not send or store messages. |
+| **Testimonials**           | Testimonial            | Four-second rotation pauses on hover or keyboard focus; previous and next buttons remain available. Reduced motion disables autoplay.                                                                                           |
+| **Contact**                | Footer                 | Email and phone links open the visitor’s own apps. The contact form opens a prefilled email draft; the visitor must send it from their email app. The site does not send or store messages. |
 | **Animations**             | Framer Motion          | Scroll-in and hover effects in sections and cards.                                                                                                         |
 | **SEO**                    | index.html             | Meta title, description, author, keywords, Open Graph, Twitter Card, canonical URL.                                                                        |
 
