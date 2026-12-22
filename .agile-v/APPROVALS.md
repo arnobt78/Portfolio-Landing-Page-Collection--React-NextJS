@@ -1,5 +1,7 @@
 # Approvals
 
+- 2026-12-22: User approved the Project 06 testimonial timing, card sizing and indicator plan. Publication remains separate.
+
 - 2026-12-21: User approved the Project 06 badge and carousel follow-up plan. Publication remains separate.
 
 - 2026-12-21: User approved the Project 06 animation follow-up under C1-P06-ANIMATION-20261221 (REQ-0017–0018). Publication remains separate.

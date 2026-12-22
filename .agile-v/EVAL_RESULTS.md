@@ -54,3 +54,8 @@ Project 04, 2026-12-21: **PASS WITH WARNINGS** (gate PASS). Independent reviewer
 ## Project 06 badge and carousel verification — 2026-12-22
 
 **PASS WITH LIMITATIONS** for scoped local verification. Independent review identified a touch compatibility-hover regression, which was corrected and retested in Chromium. The explicit persistent pause control was removed at the user's request; this remains a potential WCAG 2.2.2 accessibility limitation. Safari, physical devices, provider delivery and deployment of this revision remain unverified. PR checks are separate. See VALIDATION_SUMMARY.md.
+
+
+## Project 06 testimonial refinement — 2026-12-22
+
+**PASS WITH LIMITATIONS** for scoped local verification. Independent source and security reviewers found no blocker; see VALIDATION_SUMMARY.md for Chromium and Node 26 checks. The user-requested absence of a persistent autoplay pause control remains a potential accessibility limitation. Safari, physical devices, external delivery and deployment of this revision remain unverified; PR checks are separate.
