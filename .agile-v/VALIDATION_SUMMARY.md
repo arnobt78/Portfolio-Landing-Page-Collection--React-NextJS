@@ -200,3 +200,5 @@ Collection final local evaluation (2026-12-06): clean, isolated Node 26 installs
 - Physical devices, Safari, live provider delivery and deployment of these local changes were not tested. No publication was performed.
 
 - 2026-12-22 verification: a real emulated tap initially left autoplay paused through a compatibility hover event. Mouse-only pointer hover handling fixed this; Chromium retests passed emulated touch resume, desktop hover pause/resume, keyboard manual navigation and reduced-motion behavior, with no page errors observed. Node 26 lint and production build passed after the fix. Independent source review rechecked the fix. Removing the persistent pause button at the user's request leaves a potential WCAG 2.2.2 accessibility limitation for users who cannot maintain hover or focus.
+
+- PR review follow-up: Chromium confirmed autoplay resumes after mouse-clicking navigation and preserves keyboard pause; touch emulation confirmed a tap resumes, while two simultaneous tracked touches pause until both end, including an end dispatched on the document. Node 26 lint and build passed; independent source review found no blocking issue.

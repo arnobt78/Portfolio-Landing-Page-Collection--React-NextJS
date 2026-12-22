@@ -51,6 +51,21 @@ export const Testimonials = () => {
   });
   const [announcement, setAnnouncement] = useState("");
   const sectionRef = useRef(null);
+  const activeTouches = useRef(new Set());
+
+  useEffect(() => {
+    // Track card touches until they end, including when a finger moves off the card.
+    const endTouches = (event) => {
+      for (const touch of Array.from(event.changedTouches)) activeTouches.current.delete(touch.identifier);
+      if (activeTouches.current.size === 0) setTouching(false);
+    };
+    document.addEventListener("touchend", endTouches);
+    document.addEventListener("touchcancel", endTouches);
+    return () => {
+      document.removeEventListener("touchend", endTouches);
+      document.removeEventListener("touchcancel", endTouches);
+    };
+  }, []);
 
   useEffect(() => {
     if (typeof window.IntersectionObserver !== "function") return;
@@ -134,7 +149,9 @@ export const Testimonials = () => {
         {/* Testimonial Carousel */}
         <div
           className="max-w-4xl mx-auto"
-          onFocusCapture={() => setFocused(true)}
+          onFocusCapture={(event) => setFocused(event.target.matches(":focus-visible"))}
+          onPointerDownCapture={() => setFocused(false)}
+          onKeyDownCapture={() => setFocused(true)}
           onBlurCapture={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
           }}
@@ -149,9 +166,10 @@ export const Testimonials = () => {
               onPointerLeave={(event) => {
                 if (event.pointerType === "mouse") setHovered(false);
               }}
-              onTouchStart={() => setTouching(true)}
-              onTouchEnd={() => setTouching(false)}
-              onTouchCancel={() => setTouching(false)}
+              onTouchStart={(event) => {
+                for (const touch of Array.from(event.changedTouches)) activeTouches.current.add(touch.identifier);
+                setTouching(true);
+              }}
             >
               <div className="absolute -top-4 left-8 w-12 h-12 rounded-full bg-primary flex items-center justify-center">
                 <Quote className="w-6 h-6 text-primary-foreground" />
