@@ -49,3 +49,8 @@ Project 04, 2026-12-21: **PASS WITH WARNINGS** (gate PASS). Independent reviewer
 ## Project 06 animation follow-up — 2026-12-21
 
 **PASS WITH LIMITATIONS** for scoped local verification. Independent reviewers inspected implementation and security boundaries and found no blocking issue; they did not independently repeat browser tests. Node 26 lint/build and audit passed. Chromium evidence covers autoplay, hover/manual pauses, manual navigation, timeline reversal, reduced motion and a stalled portrait. Safari, physical devices, live email delivery and production deployment remain unverified. PR checks are a separate release condition.
+
+
+## Project 06 badge and carousel verification — 2026-12-22
+
+**PASS WITH LIMITATIONS** for scoped local verification. Independent review identified a touch compatibility-hover regression, which was corrected and retested in Chromium. The explicit persistent pause control was removed at the user's request; this remains a potential WCAG 2.2.2 accessibility limitation. Safari, physical devices, provider delivery and deployment of this revision remain unverified. PR checks are separate. See VALIDATION_SUMMARY.md.

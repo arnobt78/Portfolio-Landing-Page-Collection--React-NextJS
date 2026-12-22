@@ -200,20 +200,22 @@ export const Hero = () => {
 
                 {/* Floating Badge */}
                 <div className="absolute -bottom-4 -right-4 reveal-on-scroll" data-reveal-after="hero-image" data-reveal-after-delay="170">
-                  <div className="glass rounded-xl px-4 py-3 animate-float">
-                  <div className="flex items-center gap-3">
-                    <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-                    <span className="text-sm font-medium">
-                      Available for work
-                    </span>
-                  </div>
+                  <div data-reveal-nudge>
+                    <div className="glass rounded-xl px-4 h-14 animate-float flex items-center gap-3 whitespace-nowrap">
+                      <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
+                      <span className="text-sm font-medium">Available for work</span>
+                    </div>
                   </div>
                 </div>
                 {/* Stats Badge */}
-                <div className="absolute -top-4 -left-4 reveal-on-scroll" data-reveal-after="hero-image" data-reveal-after-delay="70">
-                  <div className="glass rounded-xl px-4 py-3 animate-float animation-delay-500 flex items-baseline gap-2 whitespace-nowrap">
-                  <span className="text-2xl font-bold text-primary">5+</span>
-                  <span className="text-xs text-white/50">Years Exp.</span>
+                <div className="absolute top-4 left-4 sm:-top-4 sm:-left-4 reveal-on-scroll" data-reveal-after="hero-image" data-reveal-after-delay="70">
+                  <div className="-rotate-45">
+                    <div data-reveal-nudge>
+                      <div className="glass rounded-xl px-4 h-14 animate-float animation-delay-500 flex items-center gap-2 whitespace-nowrap">
+                        <span className="text-2xl font-bold text-primary">5+</span>
+                        <span className="text-xs text-white/50">Years Exp.</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>

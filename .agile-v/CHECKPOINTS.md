@@ -36,3 +36,5 @@ This checkpoint approves the specified metadata cleanup and the project 04 and 0
 | Project 05 typography and motion follow-up | APPROVED | C1-P05-MOTION-20261221 | User approved implementation of the scoped Project 05 plan. |
 | Project 06 navbar and motion follow-up | APPROVED | C1-P06-MOTION-20261221 | User approved implementation of the scoped Project 06 plan. |
 | Project 06 animation follow-up | APPROVED | C1-P06-ANIMATION-20261221 | User approved the fade, badge, carousel and timeline plan. |
+
+| Project 06 badge and carousel follow-up | APPROVED | C1-P06-BADGE-20261221 | User approved the tilt, badge nudge and carousel behavior plan. |

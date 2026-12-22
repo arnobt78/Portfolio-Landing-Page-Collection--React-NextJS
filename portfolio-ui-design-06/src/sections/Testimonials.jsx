@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Pause, Play, Quote } from "lucide-react";
+import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const testimonials = [
@@ -39,7 +39,6 @@ const testimonials = [
 /** Carousel: activeIdx state, next/previous wrap with modulo so it cycles. Dots and arrows update activeIdx. */
 export const Testimonials = () => {
   const [activeIdx, setActiveIdx] = useState(0);
-  const [manuallyPaused, setManuallyPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [touching, setTouching] = useState(false);
@@ -52,6 +51,21 @@ export const Testimonials = () => {
   });
   const [announcement, setAnnouncement] = useState("");
   const sectionRef = useRef(null);
+  const activeTouches = useRef(new Set());
+
+  useEffect(() => {
+    // Track card touches until they end, including when a finger moves off the card.
+    const endTouches = (event) => {
+      for (const touch of Array.from(event.changedTouches)) activeTouches.current.delete(touch.identifier);
+      if (activeTouches.current.size === 0) setTouching(false);
+    };
+    document.addEventListener("touchend", endTouches);
+    document.addEventListener("touchcancel", endTouches);
+    return () => {
+      document.removeEventListener("touchend", endTouches);
+      document.removeEventListener("touchcancel", endTouches);
+    };
+  }, []);
 
   useEffect(() => {
     if (typeof window.IntersectionObserver !== "function") return;
@@ -76,10 +90,10 @@ export const Testimonials = () => {
   }, []);
 
   useEffect(() => {
-    if (reducedMotion || manuallyPaused || hovered || focused || touching || !inView || !pageVisible) return;
+    if (reducedMotion || hovered || focused || touching || !inView || !pageVisible) return;
     const timer = window.setTimeout(() => setActiveIdx((index) => (index + 1) % testimonials.length), 7000);
     return () => window.clearTimeout(timer);
-  }, [activeIdx, reducedMotion, manuallyPaused, hovered, focused, touching, inView, pageVisible]);
+  }, [activeIdx, reducedMotion, hovered, focused, touching, inView, pageVisible]);
 
   const selectTestimonial = (index) => {
     const nextIndex = (index + testimonials.length) % testimonials.length;
@@ -135,19 +149,28 @@ export const Testimonials = () => {
         {/* Testimonial Carousel */}
         <div
           className="max-w-4xl mx-auto"
-          onMouseEnter={() => setHovered(true)}
-          onMouseLeave={() => setHovered(false)}
-          onFocusCapture={() => setFocused(true)}
+          onFocusCapture={(event) => setFocused(event.target.matches(":focus-visible"))}
+          onPointerDownCapture={() => setFocused(false)}
+          onKeyDownCapture={() => setFocused(true)}
           onBlurCapture={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
           }}
-          onTouchStart={() => setTouching(true)}
-          onTouchEnd={() => setTouching(false)}
-          onTouchCancel={() => setTouching(false)}
         >
           <div className="relative">
             {/* Main Testimonial */}
-            <div className="glass p-8 rounded-3xl md:p-12 glow-border reveal-on-scroll animation-delay-200">
+            <div
+              className="glass p-8 rounded-3xl md:p-12 glow-border reveal-on-scroll animation-delay-200"
+              onPointerEnter={(event) => {
+                if (event.pointerType === "mouse") setHovered(true);
+              }}
+              onPointerLeave={(event) => {
+                if (event.pointerType === "mouse") setHovered(false);
+              }}
+              onTouchStart={(event) => {
+                for (const touch of Array.from(event.changedTouches)) activeTouches.current.add(touch.identifier);
+                setTouching(true);
+              }}
+            >
               <div className="absolute -top-4 left-8 w-12 h-12 rounded-full bg-primary flex items-center justify-center">
                 <Quote className="w-6 h-6 text-primary-foreground" />
               </div>
@@ -213,18 +236,6 @@ export const Testimonials = () => {
               </button>
             </div>
             <p className="sr-only" role="status">{announcement}</p>
-            {!reducedMotion && (
-              <div className="flex justify-center mt-4">
-                <button
-                  type="button"
-                  onClick={() => setManuallyPaused((paused) => !paused)}
-                  className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary"
-                >
-                  {manuallyPaused ? <Play size={16} /> : <Pause size={16} />}
-                  {manuallyPaused ? "Resume autoplay" : "Pause autoplay"}
-                </button>
-              </div>
-            )}
           </div>
         </div>
       </div>
