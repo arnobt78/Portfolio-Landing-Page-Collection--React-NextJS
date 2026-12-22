@@ -62,7 +62,8 @@ export const Hero = () => {
       background.style.setProperty("--hero-shift", `${offset}px`);
     };
     const schedule = () => {
-      if (!preference.matches && heroVisible && frame === undefined) frame = requestAnimationFrame(update);
+      if (!preference.matches && heroVisible && frame === undefined)
+        frame = requestAnimationFrame(update);
     };
     const updatePreference = () => {
       if (preference.matches) {
@@ -73,12 +74,13 @@ export const Hero = () => {
         schedule();
       }
     };
-    const observer = typeof window.IntersectionObserver === "function"
-      ? new IntersectionObserver(([entry]) => {
-          heroVisible = entry.isIntersecting;
-          if (heroVisible) schedule();
-        })
-      : null;
+    const observer =
+      typeof window.IntersectionObserver === "function"
+        ? new IntersectionObserver(([entry]) => {
+            heroVisible = entry.isIntersecting;
+            if (heroVisible) schedule();
+          })
+        : null;
     if (sectionRef.current) observer?.observe(sectionRef.current);
     window.addEventListener("scroll", schedule, { passive: true });
     preference.addEventListener("change", updatePreference);
@@ -92,7 +94,10 @@ export const Hero = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative min-h-screen flex items-center overflow-hidden">
+    <section
+      ref={sectionRef}
+      className="relative min-h-screen flex items-center overflow-hidden"
+    >
       {/* Bg */}
       <div className="absolute inset-0">
         <img
@@ -134,7 +139,8 @@ export const Hero = () => {
             <div className="space-y-4">
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
                 <span className="block reveal-on-scroll animation-delay-100">
-                  Crafting <span className="text-primary glow-text">digital</span>
+                  Crafting{" "}
+                  <span className="text-primary glow-text">digital</span>
                 </span>{" "}
                 <span className="block reveal-on-scroll animation-delay-200">
                   experiences with
@@ -199,21 +205,35 @@ export const Hero = () => {
                 />
 
                 {/* Floating Badge */}
-                <div className="absolute -bottom-4 -right-4 reveal-on-scroll" data-reveal-after="hero-image" data-reveal-after-delay="170">
+                <div
+                  className="absolute -bottom-4 -right-4 reveal-on-scroll"
+                  data-reveal-after="hero-image"
+                  data-reveal-after-delay="170"
+                >
                   <div data-reveal-nudge>
                     <div className="glass rounded-xl px-4 h-14 animate-float flex items-center gap-3 whitespace-nowrap">
                       <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-                      <span className="text-sm font-medium">Available for work</span>
+                      <span className="text-sm font-medium">
+                        Available for work
+                      </span>
                     </div>
                   </div>
                 </div>
                 {/* Stats Badge */}
-                <div className="absolute top-4 left-4 sm:-top-4 sm:-left-4 reveal-on-scroll" data-reveal-after="hero-image" data-reveal-after-delay="70">
+                <div
+                  className="absolute top-4 left-4 sm:-top-4 sm:-left-14 reveal-on-scroll"
+                  data-reveal-after="hero-image"
+                  data-reveal-after-delay="70"
+                >
                   <div className="-rotate-45">
                     <div data-reveal-nudge>
                       <div className="glass rounded-xl px-4 h-14 animate-float animation-delay-500 flex items-center gap-2 whitespace-nowrap">
-                        <span className="text-2xl font-bold text-primary">5+</span>
-                        <span className="text-xs text-white/50">Years Exp.</span>
+                        <span className="text-xl font-bold text-primary">
+                          5+
+                        </span>
+                        <span className="text-sm text-white/50">
+                          Years Exp.
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -241,7 +261,11 @@ export const Hero = () => {
             <div className="skills-marquee flex animate-marquee">
               {/* Duplicate skills array so marquee can scroll -50% and loop seamlessly */}
               {[...skills, ...skills].map((skill, idx) => (
-                <div key={idx} aria-hidden={idx >= skills.length} className={`flex-shrink-0 px-8 py-4 ${idx >= skills.length ? "skills-marquee-duplicate" : ""}`}>
+                <div
+                  key={idx}
+                  aria-hidden={idx >= skills.length}
+                  className={`flex-shrink-0 px-8 py-4 ${idx >= skills.length ? "skills-marquee-duplicate" : ""}`}
+                >
                   <span className="text-xl font-semibold text-muted-foreground/50 hover:text-muted-foreground transition-colors">
                     {skill}
                   </span>

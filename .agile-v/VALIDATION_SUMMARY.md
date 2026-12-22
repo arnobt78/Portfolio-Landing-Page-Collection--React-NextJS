@@ -210,3 +210,9 @@ Collection final local evaluation (2026-12-06): clean, isolated Node 26 installs
 - Timed Chromium checks covered five-second autoplay, hover pause and resume, keyboard pause and navigation, emulated touch resume, animated indicator movement and reduced-motion behavior. No page errors were observed during the layout checks. Safari, physical devices, configured email and deployment of this revision were not tested.
 
 - 2026-12-22 final timing change: Node 26 clean install, lint and build passed; independent lockfile audit found zero vulnerabilities. Chromium observed no advance at three seconds and an advance after four seconds, with hover pause/resume, keyboard manual navigation, reduced motion and emulated touch resume. All four testimonials retained the same card height and arrow position at 320px; earlier unchanged layout checks also covered 375, 768 and 1440px. No page errors or HTTP responses of 400 or above were observed in the scoped check. The user-requested removal of the persistent pause button remains a potential WCAG 2.2.2 limitation.
+
+
+## User-authored README and Project 06 hero changes — 2026-12-22
+
+- Node 26 lint and production build passed; a fresh lockfile audit reported zero advisories. All 21 distinct project README targets referenced by the root README exist. Chromium checked the rotated hero badge at 320, 375, 640, 768, 1024 and 1440 CSS pixels; its bounds remained within the viewport and no page errors or horizontal overflow were observed.
+- Physical devices, Safari and deployment of this revision were not tested. CI and PR checks are separate.
