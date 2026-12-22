@@ -202,3 +202,11 @@ Collection final local evaluation (2026-12-06): clean, isolated Node 26 installs
 - 2026-12-22 verification: a real emulated tap initially left autoplay paused through a compatibility hover event. Mouse-only pointer hover handling fixed this; Chromium retests passed emulated touch resume, desktop hover pause/resume, keyboard manual navigation and reduced-motion behavior, with no page errors observed. Node 26 lint and production build passed after the fix. Independent source review rechecked the fix. Removing the persistent pause button at the user's request leaves a potential WCAG 2.2.2 accessibility limitation for users who cannot maintain hover or focus.
 
 - PR review follow-up: Chromium confirmed autoplay resumes after mouse-clicking navigation and preserves keyboard pause; touch emulation confirmed a tap resumes, while two simultaneous tracked touches pause until both end, including an end dispatched on the document. Node 26 lint and build passed; independent source review found no blocking issue.
+
+
+## Project 06 testimonial refinement — 2026-12-22
+
+- Node 26 clean install, lint and production build passed. Chromium confirmed constant card heights and arrow positions across all four testimonials at 320, 375, 768 and 1440 CSS pixels, with one accessible visible quote and no horizontal overflow.
+- Timed Chromium checks covered five-second autoplay, hover pause and resume, keyboard pause and navigation, emulated touch resume, animated indicator movement and reduced-motion behavior. No page errors were observed during the layout checks. Safari, physical devices, configured email and deployment of this revision were not tested.
+
+- 2026-12-22 final timing change: Node 26 clean install, lint and build passed; independent lockfile audit found zero vulnerabilities. Chromium observed no advance at three seconds and an advance after four seconds, with hover pause/resume, keyboard manual navigation, reduced motion and emulated touch resume. All four testimonials retained the same card height and arrow position at 320px; earlier unchanged layout checks also covered 375, 768 and 1440px. No page errors or HTTP responses of 400 or above were observed in the scoped check. The user-requested removal of the persistent pause button remains a potential WCAG 2.2.2 limitation.

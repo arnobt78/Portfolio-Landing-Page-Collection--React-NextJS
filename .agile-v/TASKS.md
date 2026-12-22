@@ -1,5 +1,10 @@
 # Prioritized tasks
 
+## Project 06 testimonial refinement — approved C1-P06-SLIDE-20261222
+
+1. Shorten autoplay to four seconds, keep the card sized for the longest testimonial at each width, and animate the active indicator between fixed controls.
+2. Preserve hover, keyboard, touch and reduced-motion behavior; verify desktop and mobile layouts and remove generated artifacts. Publication remains separate.
+
 ## Project 06 badge and carousel follow-up — approved C1-P06-BADGE-20261221
 
 1. Refine both hero badges and preserve reduced-motion and image-loading fallbacks.

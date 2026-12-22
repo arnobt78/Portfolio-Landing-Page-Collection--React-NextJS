@@ -91,7 +91,7 @@ export const Testimonials = () => {
 
   useEffect(() => {
     if (reducedMotion || hovered || focused || touching || !inView || !pageVisible) return;
-    const timer = window.setTimeout(() => setActiveIdx((index) => (index + 1) % testimonials.length), 7000);
+    const timer = window.setTimeout(() => setActiveIdx((index) => (index + 1) % testimonials.length), 4000);
     return () => window.clearTimeout(timer);
   }, [activeIdx, reducedMotion, hovered, focused, touching, inView, pageVisible]);
 
@@ -175,26 +175,35 @@ export const Testimonials = () => {
                 <Quote className="w-6 h-6 text-primary-foreground" />
               </div>
 
-              <div key={activeIdx} className="testimonial-swap" aria-live="off">
-              <blockquote className="text-xl md:text-2xl font-medium leading-relaxed mb-8 pt-4">
-                "{testimonials[activeIdx].quote}"
-              </blockquote>
+              {/* Overlapping grid items reserve room for the longest quote at the current width. */}
+              <div className="grid" aria-live="off">
+                {testimonials.map((testimonial, idx) => (
+                  <div
+                    key={testimonial.author}
+                    aria-hidden={idx !== activeIdx}
+                    className={`col-start-1 row-start-1 ${idx === activeIdx ? "testimonial-swap" : "invisible pointer-events-none"}`}
+                  >
+                    <blockquote className="text-xl md:text-2xl font-medium leading-relaxed mb-8 pt-4">
+                      "{testimonial.quote}"
+                    </blockquote>
 
-              <div className="flex items-center gap-4">
-                <img
-                  src={testimonials[activeIdx].avatar}
-                  alt={testimonials[activeIdx].author}
-                  className="w-14 h-14 rounded-full object-cover ring-2 ring-primary/20"
-                />
-                <div>
-                  <div className="font-semibold">
-                    {testimonials[activeIdx].author}
+                    <div className="flex items-center gap-4">
+                      {idx === activeIdx ? (
+                        <img
+                          src={testimonial.avatar}
+                          alt={testimonial.author}
+                          className="w-14 h-14 shrink-0 rounded-full object-cover ring-2 ring-primary/20"
+                        />
+                      ) : (
+                        <span className="w-14 h-14 shrink-0" />
+                      )}
+                      <div>
+                        <div className="font-semibold">{testimonial.author}</div>
+                        <div className="text-sm text-muted-foreground">{testimonial.role}</div>
+                      </div>
+                    </div>
                   </div>
-                  <div className="text-sm text-muted-foreground">
-                    {testimonials[activeIdx].role}
-                  </div>
-                </div>
-              </div>
+                ))}
               </div>
             </div>
 
@@ -209,7 +218,13 @@ export const Testimonials = () => {
                 <ChevronLeft />
               </button>
 
-              <div className="flex gap-2">
+              <div className="relative flex">
+                {/* Fixed-width controls let the active indicator move without shifting the arrows. */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-0 top-1/2 h-2 w-8 rounded-full bg-primary transition-transform duration-300 ease-in-out"
+                  style={{ transform: `translate(${activeIdx * 100}%, -50%)` }}
+                />
                 {testimonials.map((_, idx) => (
                   <button
                     key={testimonials[idx].author}
@@ -217,11 +232,9 @@ export const Testimonials = () => {
                     aria-label={`Show testimonial ${idx + 1}`}
                     aria-pressed={idx === activeIdx}
                     onClick={() => selectTestimonial(idx)}
-                    className="min-w-6 h-6 flex items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-primary"
+                    className="relative w-8 h-6 flex items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-primary"
                   >
-                    <span className={`h-2 rounded-full transition-all duration-300 ${
-                      idx === activeIdx ? "w-8 bg-primary" : "w-2 bg-muted-foreground/30 hover:bg-muted-foreground/50"
-                    }`} />
+                    <span aria-hidden="true" className={`h-2 w-2 rounded-full bg-muted-foreground/30 ${idx === activeIdx ? "opacity-0" : ""}`} />
                   </button>
                 ))}
               </div>

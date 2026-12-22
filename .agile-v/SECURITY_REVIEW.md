@@ -109,3 +109,6 @@ Project 06 animation follow-up (2026-12-21): independent review found no new con
 
 
 Project 06 badge and carousel follow-up (2026-12-22): independent source review found no new security issue; a fresh Node 26 lockfile audit reported zero advisories and a diff secret scan found no matches. Existing configured email delivery remains untested.
+
+
+Project 06 testimonial refinement (2026-12-22): independent review found no new security issue; a fresh Node 26 lockfile audit reported zero advisories. External avatar and email providers were not reviewed live.

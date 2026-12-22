@@ -1,5 +1,9 @@
 # State: collection consolidation
 
+- Project 06 testimonial refinement verification (2026-12-22): User requested a four-second interval and authorized the PR, squash merge and preview-branch deletion. Independent source and security reviews found no blocker; Node 26 lint/build and the lockfile audit passed. Chromium evidence and the existing accessibility limitation are recorded in VALIDATION_SUMMARY.md. Safari, physical devices, configured email and production deployment remain unverified. Next: publish the reviewed changes.
+
+- Project 06 testimonial refinement (2026-12-22): PR #38 was squash-merged as `1b59064`; prior pending-publication entries below are historical. The user approved the five-second carousel, stable responsive card height and animated indicators. Implementation is local on `preview-branch`; publication is separate. See VALIDATION_SUMMARY.md for checks.
+
 - Project 06 badge and carousel follow-up verification (2026-12-22): User authorized the PR and squash-merge workflow and subsequent preview-branch deletion. Independent source and security reviews completed; an emulated touch regression was reproduced and corrected. Node 26 lint/build and dependency audit passed; Chromium checks are recorded in VALIDATION_SUMMARY.md. The user-requested removal of the persistent carousel pause control is an accessibility limitation. Safari, physical devices, configured email and deployment of this revision remain unverified. Next: publish the reviewed changes.
 
 - Project 06 badge and carousel follow-up (2026-12-21): PR #37 merged as `6813327`; earlier pending-publication entries below are historical. The user approved the badge tilt and nudge and card-only autoplay pause plan. Changes are local on `preview-branch`; publication is separate. See VALIDATION_SUMMARY.md for checks.
