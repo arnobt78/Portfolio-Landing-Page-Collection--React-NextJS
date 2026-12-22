@@ -48,7 +48,7 @@
 
   @media screen and (max-width: 1200px) {
     width: 100%;
-    margin-right: 0rem;
+    margin: 0;
   }
 }
 
@@ -59,8 +59,7 @@
   align-items: flex-end;
   flex-direction: column;
 
-  .badge-cmp,
-  .tag-cmp {
+  .badge-cmp {
     padding: 1rem 2rem;
     background: var(--white-color);
     border-radius: 15px;
@@ -70,18 +69,7 @@
     box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
   }
 
-  .tag-cmp {
-    flex-direction: column;
-    margin-top: 3rem;
-
-    p {
-      width: 100%;
-      text-transform: uppercase;
-      text-align: right;
-    }
-  }
-
-  span {
+  .hero-wave {
     font-size: 2.5rem;
 
     @media screen and (min-width: 2000px) {
@@ -218,7 +206,7 @@
 .app__header-circles .circle-cmp { animation: hero-float 5s ease-in-out infinite; }
 .app__header-circles .circle-cmp:nth-child(2) { animation-delay: -1.5s; }
 .app__header-circles .circle-cmp:nth-child(3) { animation-delay: -3s; }
-.hero-role { animation: role-enter 0.5s ease-in-out; }
+.hero-role { animation: role-enter 0.5s ease-in-out both; }
 // Individual translate composes with the viewport reveal's transform.
 @keyframes hero-float { 50% { translate: 0 -9px; } }
 @keyframes role-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
@@ -241,7 +229,18 @@
 .hero-portrait { height: clamp(560px, 60vh, 760px); }
 .hero-wave { display: inline-block; transform-origin: 70% 70%; animation: hello-wave 0.65s ease-in-out; }
 @keyframes hello-wave { 25% { transform: rotate(20deg); } 55% { transform: rotate(-12deg); } 80% { transform: rotate(10deg); } }
-.hero-skill-badge { padding: 0.55rem 0.9rem; margin: 0.5rem; border-radius: 999px; background: rgba(255,255,255,0.9); color: var(--secondary-color); font-size: 0.875rem; font-weight: 600; box-shadow: 0 8px 25px rgba(49,59,172,0.15); animation: hero-float 6s ease-in-out infinite; }
-.hero-skill-badge:nth-last-child(1) { animation-delay: -2s; }
 @media (max-width: 600px) { .hero-portrait { height: 360px; } }
-@media (prefers-reduced-motion: reduce) { .hero-wave, .hero-skill-badge { animation: none; } }
+
+/* Each phrase has its own resting position and follows the portrait cycle. */
+.hero-role-group { width: min(100%, 22rem); margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.hero-role-group .hero-role { width: fit-content; max-width: 100%; padding: 0.7rem 1rem; border-radius: 14px; background: var(--white-color); box-shadow: 0 8px 24px rgba(49, 59, 172, 0.12); color: var(--secondary-color); font-weight: 500; text-align: left; }
+.hero-role-group .hero-role { display: flex; align-items: center; gap: 0.55rem; }
+.hero-role-group .hero-role svg { flex: 0 0 auto; width: 1.1em; height: 1.1em; }
+.hero-role-title { align-self: flex-end; }
+.hero-role-description { align-self: flex-start; animation-delay: 0.14s; }
+.hero-role-highlight { align-self: center; animation-delay: 0.28s; }
+.app__header-circles .circle-cmp:nth-child(4), .app__header-circles .circle-cmp:nth-child(5) { width: 82px; height: 82px; }
+.app__header-circles .circle-cmp:nth-child(4) { animation-delay: -2s; }
+.app__header-circles .circle-cmp:nth-child(5) { animation-delay: -4s; }
+.hero-code-icon svg { width: 48%; height: 48%; color: var(--secondary-color); }
+@media (max-width: 600px) { .hero-role-group { width: min(100%, 20rem); } .app__header-circles .circle-cmp:nth-child(4), .app__header-circles .circle-cmp:nth-child(5) { width: 70px; height: 70px; } }

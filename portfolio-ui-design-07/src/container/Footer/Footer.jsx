@@ -32,8 +32,7 @@ const Footer = () => {
           <label htmlFor="contact-name">Name<input id="contact-name" name="name" autoComplete="name" maxLength={100} required /></label>
           <label htmlFor="contact-email">Email<input id="contact-email" name="email" type="email" autoComplete="email" maxLength={254} required /></label>
           <label htmlFor="contact-message">Message<textarea id="contact-message" name="message" rows={5} maxLength={2000} required /></label>
-          <button className="contact-action" type="submit">Open email draft <span aria-hidden="true">↗</span></button>
-          <p className="p-text">Opens your email app so you can review and send your message.</p>
+          <button className="contact-action" type="submit">Open Email Draft <HiOutlineMail aria-hidden="true" /></button>
         </form>
       </Reveal>
     </>

@@ -1,5 +1,7 @@
 # C1 security review
 
+- Project 07 hero/contact follow-up (2026-12-23): Scoped review found no new concrete issue; the contact action still encodes an email draft locally and no new service, API or dependency was added. A fresh lockfile audit reported zero advisories and a redacted working-diff secret scan was clear. External email delivery and Vercel account controls were not tested.
+
 - Project 07 visual polish (2026-12-22): Scoped review found no concrete new security issue. The form creates an encoded mailto URL locally and sends no application request; actual email delivery and external services were not tested. A fresh lockfile audit reported zero advisories and a redacted scan of the working diff found no secrets.
 
 - Project 07 final review (2026-12-22): Independent review found no concrete new security issue in the scoped frontend changes. A fresh lockfile audit returned zero findings; a scoped secret scan of tracked changes found no matches. External image availability, Vercel settings and real email delivery were not verified.
