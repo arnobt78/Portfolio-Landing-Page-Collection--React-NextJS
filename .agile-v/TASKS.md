@@ -1,5 +1,11 @@
 # Prioritized tasks
 
+## Project 06 badge and carousel follow-up — approved C1-P06-BADGE-20261221
+
+1. Refine both hero badges and preserve reduced-motion and image-loading fallbacks.
+2. Restrict carousel pointer pause to its card, keep keyboard and reduced-motion behavior, and remove the explicit autoplay control as requested.
+3. Run scoped Node 26 and browser checks; record evidence and clean generated artifacts. Publication remains separate.
+
 ## Project 06 animation follow-up — approved C1-P06-ANIMATION-20261221
 
 1. REQ-0017: Refine viewport fades and sequence the two hero badges after the image entrance, with accessible motion and capability fallbacks.

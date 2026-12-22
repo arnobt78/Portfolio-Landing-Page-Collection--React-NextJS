@@ -10,6 +10,7 @@ export function useViewportReveal() {
     const elements = Array.from(document.querySelectorAll(".reveal-on-scroll"));
     const sources = new Map(elements.filter((element) => element.dataset.revealId).map((element) => [element.dataset.revealId, element]));
     const active = new Map();
+    const nudges = new Set();
     const visible = new Set();
     const waiting = new Map();
     let observer;
@@ -61,6 +62,16 @@ export function useViewportReveal() {
       active.set(element, animation);
       animation.onfinish = () => {
         active.delete(element);
+        const nudgeTarget = element.querySelector("[data-reveal-nudge]");
+        if (nudgeTarget) {
+          // Animate a child so the badge's tilt and floating motion remain intact.
+          const nudge = nudgeTarget.animate(
+            [{ transform: "translateX(0)" }, { transform: "translateX(-4px)" }, { transform: "translateX(3px)" }, { transform: "translateX(-1px)" }, { transform: "translateX(0)" }],
+            { duration: 450, easing: "ease-in-out" },
+          );
+          nudges.add(nudge);
+          nudge.onfinish = () => nudges.delete(nudge);
+        }
         if (element.dataset.revealId) releaseReady(element);
         // Recheck the settled element, including clipping by ancestor containers.
         observer?.unobserve(element);
@@ -78,6 +89,8 @@ export function useViewportReveal() {
       waiting.clear();
       active.forEach((animation) => animation.cancel());
       active.clear();
+      nudges.forEach((animation) => animation.cancel());
+      nudges.clear();
       visible.clear();
     };
 

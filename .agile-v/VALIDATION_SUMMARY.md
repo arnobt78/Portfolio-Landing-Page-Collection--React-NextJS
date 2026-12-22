@@ -191,3 +191,12 @@ Collection final local evaluation (2026-12-06): clean, isolated Node 26 installs
 - On the approved local implementation, Node 26 clean installation, ESLint, production build and npm audit passed; the audit reported zero advisories.
 - Desktop Chromium exercised timed carousel advance, hover pause and resume, explicit pause, manual navigation and announcement, timeline activation and reversal, and a delayed portrait response. The badge fallback became visible after the bounded wait. Mobile Chromium emulation checked reduced-motion manual-only behavior; reduced-motion badges remained visible. Testimonial indicators have at least 24 by 24 CSS pixel targets.
 - Independent source review covered reveal sequencing, autoplay cleanup, reduced motion and timeline alignment. Physical devices, Safari, external EmailJS delivery and deployment of this revision were not tested. No publication was performed.
+
+
+## Project 06 badge and carousel follow-up — 2026-12-21
+
+- Node 26 clean install, lint, production build and npm audit passed; the audit reported zero advisories.
+- Chromium checked both badge heights (56 CSS pixels), -45-degree tilt and horizontal bounds at 320, 375 and 1440 pixels; both nudges ran after entry. Timed checks covered autoplay, card hover pause and resume, keyboard focus and manual controls, emulated touch pause and resume, and reduced-motion behavior. No page errors, console errors or HTTP responses with status 400 or above were observed during the scoped network check. The existing live site also advanced when the pointer was outside its carousel.
+- Physical devices, Safari, live provider delivery and deployment of these local changes were not tested. No publication was performed.
+
+- 2026-12-22 verification: a real emulated tap initially left autoplay paused through a compatibility hover event. Mouse-only pointer hover handling fixed this; Chromium retests passed emulated touch resume, desktop hover pause/resume, keyboard manual navigation and reduced-motion behavior, with no page errors observed. Node 26 lint and production build passed after the fix. Independent source review rechecked the fix. Removing the persistent pause button at the user's request leaves a potential WCAG 2.2.2 accessibility limitation for users who cannot maintain hover or focus.

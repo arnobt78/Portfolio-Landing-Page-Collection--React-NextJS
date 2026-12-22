@@ -106,3 +106,6 @@ Collection security final local recheck (2026-12-06): all 21 frontend lockfiles 
 
 
 Project 06 animation follow-up (2026-12-21): independent review found no new concrete security issue in the scoped animation changes. A fresh Node 26 lockfile audit reported zero advisories. Existing optional EmailJS configuration and external provider delivery were not tested.
+
+
+Project 06 badge and carousel follow-up (2026-12-22): independent source review found no new security issue; a fresh Node 26 lockfile audit reported zero advisories and a diff secret scan found no matches. Existing configured email delivery remains untested.
