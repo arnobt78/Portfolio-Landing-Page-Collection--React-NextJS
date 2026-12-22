@@ -18,7 +18,6 @@ const client = {
     if (query.includes('brands')) return Promise.resolve(mockBrands);
     return Promise.resolve([]);
   },
-  create: () => Promise.resolve({ demo: true }),
 };
 
 export { client };

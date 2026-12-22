@@ -1,18 +1,8 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 
-// HOC: adds a scroll-in animation (slide up + fade in) when the section enters the viewport.
-// Often composed with AppWrap: AppWrap(MotionWrap(Section, 'class'), 'id', 'wrapperClass').
+// Individual elements own their entrance motion; the section stays visible as a fallback.
 const MotionWrap = (Component, classNames) => function HOC() {
-  return (
-    <motion.div
-      whileInView={{ y: [100, 50, 0], opacity: [0, 0, 1] }}
-      transition={{ duration: 0.5 }}
-      className={`${classNames} app__flex`}
-    >
-      <Component />
-    </motion.div>
-  );
+  return <div className={`${classNames} app__flex`}><Component /></div>;
 };
 
 export default MotionWrap;
