@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { FiCode, FiLayers, FiSmartphone } from 'react-icons/fi';
 import { AppWrap } from '../../wrapper';
 import { images } from '../../constants';
 import Reveal from '../../components/Reveal';
@@ -8,6 +9,7 @@ import './Header.scss';
 const portraits = ['/images/hero-1.webp', '/images/hero-2.webp', '/images/hero-3.webp'];
 const roles = ['Web Developer', 'Frontend Developer', 'Creative Builder'];
 const descriptions = ['Creative frontend experiences', 'Thoughtful digital interfaces', 'Responsive web solutions'];
+const highlights = ['Responsive by design', 'Design with purpose', 'Built for the web'];
 
 const Header = () => {
   const [index, setIndex] = useState(0);
@@ -24,12 +26,13 @@ const Header = () => {
         <div className="app__header-badge">
           <Reveal className="badge-cmp app__flex" direction="left">
             <span aria-hidden="true" className="hero-wave" key={auto.reduced ? 'still' : index}>👋</span>
-            <div style={{ marginLeft: 20 }}><p className="p-text">Hello, I am</p><h1 className="head-text">John Doe</h1></div>
+            <div style={{ marginLeft: 20 }}><p className="p-text">Hello, I am</p><h1 className="head-text">John <span>Doe</span></h1></div>
           </Reveal>
-          <Reveal className="tag-cmp app__flex" direction="up" index={1}>
-            <p className="p-text hero-role" key={auto.reduced ? roles[0] : roles[index % roles.length]}>{auto.reduced ? roles[0] : roles[index % roles.length]}</p>
-            <p className="p-text hero-role" key={auto.reduced ? descriptions[0] : descriptions[index % descriptions.length]}>{auto.reduced ? descriptions[0] : descriptions[index % descriptions.length]}</p>
-          </Reveal>
+          <div className="hero-role-group" aria-live="off">
+            <p className="p-text hero-role hero-role-title" key={`role-${auto.reduced ? 0 : index}`}><FiCode aria-hidden="true" />{auto.reduced ? roles[0] : roles[index % roles.length]}</p>
+            <p className="p-text hero-role hero-role-description" key={`description-${auto.reduced ? 0 : index}`}><FiLayers aria-hidden="true" />{auto.reduced ? descriptions[0] : descriptions[index % descriptions.length]}</p>
+            <p className="p-text hero-role hero-role-highlight" key={`highlight-${auto.reduced ? 0 : index}`}><FiSmartphone aria-hidden="true" />{auto.reduced ? highlights[0] : highlights[index % highlights.length]}</p>
+          </div>
         </div>
       </div>
       <div className="app__header-img">
@@ -42,8 +45,8 @@ const Header = () => {
         {[images.flutter, images.redux, images.sass].map((circle, idx) => (
           <Reveal className="circle-cmp app__flex" key={circle} index={idx} direction="right"><img src={circle} alt="" /></Reveal>
         ))}
-        <span className="hero-skill-badge">React &amp; UI</span>
-        <span className="hero-skill-badge">Creative code</span>
+        <Reveal className="circle-cmp app__flex" index={3} direction="right"><img src={images.react} alt="" /></Reveal>
+        <Reveal className="circle-cmp app__flex hero-code-icon" index={4} direction="right"><FiCode aria-hidden="true" /></Reveal>
       </div>
     </div>
   );

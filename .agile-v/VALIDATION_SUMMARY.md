@@ -235,3 +235,15 @@ Collection final local evaluation (2026-12-06): clean, isolated Node 26 installs
 - Final Project 07 verification: Chromium reproduced a portfolio height change during automatic filtering and a larger jump after resize. A responsive hidden sizing grid fixed it: all five filters retained identical section heights at 320, 375, 768 and 1440 CSS pixels; a mobile resize differed by one pixel. Desktop tests covered navbar states, overlay enter/exit, no observed scroll drift, testimonial autoplay/hover/manual controls, form validation and encoded mailto navigation, with no page errors or failed HTTP responses in the scoped run. Mobile reduced-motion navigation and no-IntersectionObserver/no-matchMedia fallback passed. Node 26.14 clean install, lint, build and fresh lockfile audit passed, with zero findings. No separate unit or integration suite is configured for this project. Physical devices, Safari, screen readers and actual email delivery remain unverified.
 
 - PR #42 review follow-up: raised contact field font size to at least 16px to prevent small-input zoom on iOS. Node 26.14 clean install, lint, build and fresh lockfile audit passed with zero findings; Chromium at 320px measured all three controls at 16px, validated completed form inputs and found no horizontal overflow or page errors. Physical iOS Safari was not tested.
+
+
+## Project 07 hero badge follow-up — 2026-12-22
+
+- Node 26.14 clean install, lint, production build and lockfile audit passed, with zero advisories. Chromium checked blue name emphasis, five icon bubbles, staggered role badges and no horizontal overflow at 320, 375, 768 and 1440 pixels; all three role pairs stayed inside the 320px viewport. Desktop timing checked synchronized portrait and role changes and pointer pause. Reduced motion stayed static; missing IntersectionObserver and matchMedia left the role readable without page errors. Physical devices, Safari and deployment of this revision were not tested.
+
+
+## Project 07 three-badge and contact follow-up — 2026-12-23
+
+- Node 26.14 clean install, lint and build passed. Chromium checked all three rotating badge groups at 320px and initial layout at 320, 375, 768 and 1440px without horizontal overflow or page errors; portrait synchronization and hover pause passed. Reduced motion stayed static and missing IntersectionObserver/matchMedia retained readable content. Form validation and the encoded mailto draft request passed; actual mail-client delivery, Safari, physical devices and deployment were not tested.
+
+- Final Project 07 hero/contact verification (2026-12-23): Node 26.14 clean install, lint, build and fresh audit passed with zero advisories. Chromium checked badge/portrait synchronization, hover pause, reduced motion, missing browser APIs, mobile navigation, project filter/link, testimonial navigation, and encoded email draft. Badge bounds and no horizontal overflow were verified at 320, 375, 768 and 1440px; no page errors or HTTP failures occurred in the scoped desktop run. No project-specific unit or integration test script is configured. Safari, physical devices, screen readers and actual email delivery remain unverified.

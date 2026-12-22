@@ -1,5 +1,11 @@
 # State: collection consolidation
 
+- Project 07 hero/contact verification (2026-12-23): User authorized security review, preview-branch PR, squash merge and branch cleanup. Node 26.14 clean install, lint, build and fresh lockfile audit passed; scoped Chromium browser checks and security review are recorded in VALIDATION_SUMMARY.md and SECURITY_REVIEW.md. CI and production deployment remain separate.
+
+- Project 07 hero and contact follow-up (2026-12-23): The user approved three staggered icon badges per portrait and the Open Email Draft button. These changes and the preceding hero badge work remain local on preview-branch. See VALIDATION_SUMMARY.md for checks; publication is separate.
+
+- Project 07 hero badge follow-up (2026-12-22): PR #42 was squash-merged as aef3ada. The user approved blue name emphasis, staggered role badges and React/code icon bubbles. Changes are local on preview-branch; see VALIDATION_SUMMARY.md for checks. Publication remains separate.
+
 - Project 07 visual polish verification (2026-12-22): User authorized the preview-branch PR, squash merge and branch cleanup. Scoped browser verification found a portfolio-height regression after filtering and resizing; a responsive noninteractive sizing grid corrected it. Node 26 lint/build and dependency audit passed. See VALIDATION_SUMMARY.md and SECURITY_REVIEW.md. CI and production deployment are separate.
 
 - Project 07 visual polish (2026-12-22): PR #41 was squash-merged as f513d48. The user approved the follow-up navbar, hero, card, scroll stability, testimonial and email-draft form plan. Implementation is local on preview-branch; see VALIDATION_SUMMARY.md for scoped checks and limitations. Publication remains separate.
