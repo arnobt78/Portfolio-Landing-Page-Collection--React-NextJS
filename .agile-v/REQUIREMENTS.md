@@ -25,3 +25,4 @@
 | REQ-0021 | Replace the non-delivering demo form with email and phone links and record the user-reported live URL. | Verify hrefs, frontend build configuration and documentation. |
 | REQ-0022 | Refine Project 08 viewport motion and restrained parallax, preserving accessible motion preferences and interaction. | Check desktop/mobile scrolling, re-entry, reduced motion, API fallbacks and existing interactive scenes. |
 | REQ-0023 | Present Project 08 showcase content accurately and assess Vercel readiness. | Review visible sample content and Node/build/deployment guidance; record deployment and verification limits. |
+| REQ-0024 | Polish Project 08 rotary dial, cartoon portrait tiles and animated humanoid workflow scene. | Verify desktop/mobile rendering, animation and interaction, reduced motion, asset failures and accessible fallbacks. |

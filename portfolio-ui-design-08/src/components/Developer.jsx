@@ -5,10 +5,12 @@ Files: developer.glb [981.62KB] > /Users/hsuwinlat/Desktop/jsm pj/threejscc-port
 */
 
 import React, { useEffect, useMemo, useRef } from 'react';
-import { useGraph } from '@react-three/fiber';
-import { useAnimations, useFBX, useGLTF } from '@react-three/drei';
-import { SkeletonUtils } from 'three-stdlib';
+import { useGraph, useLoader } from '@react-three/fiber';
+import { useAnimations, useGLTF } from '@react-three/drei';
+import { FBXLoader, SkeletonUtils } from 'three-stdlib';
 import * as THREE from 'three';
+
+const animationPaths = ['idle', 'salute', 'clapping', 'victory'].map((name) => `/models/animations/${name}.fbx`);
 
 /**
  * Remap animation track names so FBX "Armature" matches GLTF "Hips" root bone (fixes PropertyBinding warning).
@@ -26,39 +28,41 @@ function remapArmatureToHips(clip) {
  * Skinned 3D character: GLTF body + FBX animations (idle, salute, clapping, victory).
  * animationName switches the active animation; clone avoids sharing skeleton across instances.
  */
-const Developer = ({ animationName = 'idle', ...props }) => {
+const Developer = ({ animationName = 'idle', reducedMotion = false, ...props }) => {
   const group = useRef();
 
   const { scene } = useGLTF('/models/animations/developer.glb', '/draco/');
   const clone = React.useMemo(() => SkeletonUtils.clone(scene), [scene]);
   const { nodes, materials } = useGraph(clone);
 
-  const { animations: idleAnimation } = useFBX('/models/animations/idle.fbx');
-  const { animations: saluteAnimation } = useFBX('/models/animations/salute.fbx');
-  const { animations: clappingAnimation } = useFBX('/models/animations/clapping.fbx');
-  const { animations: victoryAnimation } = useFBX('/models/animations/victory.fbx');
+  const animations = useLoader(FBXLoader, animationPaths);
 
-  const clips = useMemo(() => {
-    const raw = [
-      idleAnimation[0],
-      saluteAnimation[0],
-      clappingAnimation[0],
-      victoryAnimation[0],
-    ];
-    const names = ['idle', 'salute', 'clapping', 'victory'];
-    return raw.map((clip, i) => {
-      const remapped = remapArmatureToHips(clip);
-      remapped.name = names[i];
-      return remapped;
-    });
-  }, [idleAnimation, saluteAnimation, clappingAnimation, victoryAnimation]);
+  const clips = useMemo(() => animations.map((asset, index) => {
+    const remapped = remapArmatureToHips(asset.animations[0]);
+    remapped.name = ['idle', 'salute', 'clapping', 'victory'][index];
+    return remapped;
+  }), [animations]);
 
-  const { actions } = useAnimations(clips, group);
+  const { actions, mixer } = useAnimations(clips, group);
 
   useEffect(() => {
-    actions[animationName].reset().fadeIn(0.5).play();
-    return () => actions[animationName].fadeOut(0.5);
-  }, [animationName, actions]);
+    const action = actions[reducedMotion ? 'idle' : animationName] || actions.idle;
+    if (!action) return;
+    if (reducedMotion) {
+      mixer.stopAllAction();
+      action.reset().play();
+      action.paused = true;
+      mixer.update(0);
+    } else {
+      action.reset();
+      action.paused = false;
+      action.fadeIn(0.5).play();
+    }
+    return () => {
+      if (reducedMotion) action.stop();
+      else action.fadeOut(0.5);
+    };
+  }, [animationName, actions, mixer, reducedMotion]);
 
   return (
     <group ref={group} {...props} dispose={null}>
@@ -130,5 +134,6 @@ const Developer = ({ animationName = 'idle', ...props }) => {
 };
 
 useGLTF.preload('/models/animations/developer.glb', '/draco/');
+useLoader.preload(FBXLoader, animationPaths);
 
 export default Developer;

@@ -216,20 +216,26 @@ body {
 .circuit-art img { width: 100%; height: 100%; object-fit: contain; }
 .circuit-art span { position: absolute; inset: 20% 30%; background: radial-gradient(ellipse at center, #8ecfff44, transparent 65%); animation: circuit-08 4s ease-in-out infinite; pointer-events: none; }
 @keyframes circuit-08 { 0%, 100% { transform: translateX(-80%); opacity: 0; } 40%, 60% { opacity: 1; } 90% { transform: translateX(80%); opacity: 0; } }
-.dial-art { animation: dial-08 8s ease-in-out infinite; }
-@keyframes dial-08 { 0%, 100% { transform: rotate(0); } 45%, 55% { transform: rotate(4deg); } }
-@media (prefers-reduced-motion: reduce) { .tech-orbit span, .circuit-art span, .dial-art { animation: none; } .tech-orbit span:nth-child(2) { transform: translate(0, -90px); } .tech-orbit span:nth-child(3) { transform: translate(78px, 45px); } .tech-orbit span:nth-child(4) { transform: translate(-78px, 45px); } }
+@media (prefers-reduced-motion: reduce) { .tech-orbit span, .circuit-art span { animation: none; } .tech-orbit span:nth-child(2) { transform: translate(0, -90px); } .tech-orbit span:nth-child(3) { transform: translate(78px, 45px); } .tech-orbit span:nth-child(4) { transform: translate(-78px, 45px); } }
 .portrait-composition { position: relative; width: 100%; height: 276px; display: grid; place-items: center; overflow: hidden; }
 .portrait-composition > img { width: 100%; height: 100%; object-fit: contain; }
-.portrait-tile { position: absolute; width: 56px; aspect-ratio: 1; border-radius: 12px; border: 1px solid #53617b; background-image: url('/assets/developer-portraits.jpg'); background-size: 300% 100%; box-shadow: 0 8px 20px #0009; animation: portrait-float-08 4s ease-in-out infinite alternate; }
+.portrait-tile { position: absolute; width: 56px; aspect-ratio: 1; border-radius: 12px; border: 1px solid #53617b; background-image: url('/assets/developer-portraits-cartoon.jpg'); background-size: 300% 100%; box-shadow: 0 8px 20px #0009; animation: portrait-float-08 4s ease-in-out infinite alternate; }
 .portrait-tile-0 { left: 10%; top: 23%; background-position: left center; }
 .portrait-tile-1 { right: 9%; top: 13%; background-position: center; animation-delay: -1s; }
 .portrait-tile-2 { right: 14%; bottom: 12%; background-position: right center; animation-delay: -2s; }
 @keyframes portrait-float-08 { to { transform: translateY(-9px) rotate(3deg); } }
 @media (prefers-reduced-motion: reduce) { .portrait-tile { animation: none; } }
 
-.dial-display { position: relative; width: 100%; overflow: hidden; }
-.dial-number { position: absolute; left: 50%; top: 29%; transform: translateX(-50%); color: #fff; background: #17171b; border-radius: 50%; padding: 2px 6px; font-size: 0.75rem; }
-.dial-number::after { content: '8'; animation: phone-number-08 4s steps(1) infinite; }
-@keyframes phone-number-08 { 0% { content: '8'; } 20% { content: '9'; } 40% { content: '3'; } 60% { content: '1'; } 80% { content: '5'; } }
-@media (prefers-reduced-motion: reduce) { .dial-number::after { animation: none; } }
+/* The individual numerals move with the wheel instead of overlaying the artwork. */
+.dial-display { width: 100%; height: 160px; display: grid; place-items: center; overflow: hidden; perspective: 600px; }
+.rotary-dial { width: 170px; height: 170px; transform: rotateX(42deg); }
+.rotary-wheel { position: relative; width: 100%; height: 100%; border-radius: 50%; border: 2px solid #44444d; background: radial-gradient(circle, #25252b 0 30%, #111116 31% 66%, #313139 68%, #09090c 72%); box-shadow: inset 0 2px 8px #ffffff18, 0 8px 18px #0009; animation: rotary-wheel-08 8s ease-in-out infinite; }
+.rotary-number { position: absolute; width: 35px; height: 35px; display: grid; place-items: center; border-radius: 50%; background: #17171c; border: 1px solid #3b3b44; color: #d7d7dc; font-size: 13px; box-shadow: inset 0 1px 5px #000a; }
+.rotary-number-0 { top: 7%; left: 40%; }
+.rotary-number-1 { top: 29%; right: 7%; }
+.rotary-number-2 { bottom: 10%; right: 19%; }
+.rotary-number-3 { bottom: 10%; left: 19%; }
+.rotary-number-4 { top: 29%; left: 7%; }
+.rotary-hub { position: absolute; inset: 40%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #666671, #292930 55%, #101014); border: 1px solid #66666f; }
+@keyframes rotary-wheel-08 { 0%, 12%, 100% { transform: rotate(0); } 46%, 56% { transform: rotate(110deg); } 80% { transform: rotate(0); } }
+@media (prefers-reduced-motion: reduce) { .rotary-wheel { animation: none; } }

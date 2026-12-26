@@ -1,5 +1,7 @@
 # Approvals
 
+- 2026-12-26: User approved Project 08 visual polish and recreation of preview-branch under C1-P08-POLISH-20261226 (REQ-0024); publication remains separate.
+
 - 2026-12-26: User approved the Project 08 showcase continuation plan in this conversation under C1-P08-SHOWCASE-20261226 (REQ-0022–0023); publication remains separate.
 
 - 2026-12-22: User approved the Project 07 frontend showcase follow-up, including replacing the demo form with an email link and retaining a manually selected filter until section exit. Publication remains separate.
