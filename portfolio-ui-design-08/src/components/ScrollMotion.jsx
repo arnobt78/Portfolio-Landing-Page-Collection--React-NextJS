@@ -25,8 +25,8 @@ export default function ScrollMotion() {
     window.addEventListener('resize', scheduleParallax);
     scheduleParallax();
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(({ target, isIntersecting }) => {
-        if (!isIntersecting || preference.matches) return;
+      entries.forEach(({ target, isIntersecting, intersectionRatio }) => {
+        if (!isIntersecting || intersectionRatio < 0.12 || preference.matches) return;
         const index = Number(target.dataset.revealIndex) || 0;
         const direction = index % 2 ? 18 : -18;
         animations.get(target)?.cancel();
