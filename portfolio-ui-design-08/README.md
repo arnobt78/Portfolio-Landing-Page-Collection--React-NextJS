@@ -2,14 +2,14 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![React](https://img.shields.io/badge/React-18.3.1-blue)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-5.4.1-green)](https://vitejs.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8.3.8-green)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4.10-blueviolet)](https://tailwindcss.com/)
 [![Three.js](https://img.shields.io/badge/Three.js-R3F-black)](https://threejs.org/)
 [![EmailJS](https://img.shields.io/badge/EmailJS-Contact%20Form-orange)](https://www.emailjs.com/)
 
-A modern, single-page developer portfolio built with React, Vite, and Tailwind CSS. It features a 3D hero scene (React Three Fiber), animated project showcase, work experience timeline, client testimonials, and a contact form powered by EmailJS—ideal for learning full-stack frontend patterns and reusing sections in your own projects.
+A modern, single-page developer portfolio built with React, Vite, and Tailwind CSS. It features a 3D hero scene (React Three Fiber), animated project showcase, tools and workflow cards, interface principles, and a contact form powered by EmailJS—ideal for learning full-stack frontend patterns and reusing sections in your own projects.
 
-- **Live Demo:** [https://portfolio-ui-8.vercel.app/](https://portfolio-ui-8.vercel.app/)
+- **Deployment URL:** [https://portfolio-ui-8.vercel.app/](https://portfolio-ui-8.vercel.app/) (deployment of these changes is unverified)
 
 ![Screenshot 2026-03-07 at 11 56 52](https://github.com/user-attachments/assets/3aa9cc89-20d2-43d9-b6cc-dbc8f0288bfe)
 ![Screenshot 2026-03-07 at 11 57 06](https://github.com/user-attachments/assets/0323a20c-780a-4ac0-9abc-2d2a83492d68)
@@ -44,11 +44,11 @@ A modern, single-page developer portfolio built with React, Vite, and Tailwind C
 
 Portfolio Landing Page 8 is a **frontend-only** single-page application (SPA) that showcases a developer portfolio with:
 
-- A **3D hero** (desk scene, cube, rings, React logo) using React Three Fiber and Three.js
+- A **3D hero** (rotating, draggable desk scene, cube, rings, React logo) using React Three Fiber and Three.js
 - **About** section with copy-to-clipboard email and an interactive globe (react-globe.gl)
-- **Projects** carousel with 3D computer model and video textures
-- **Client reviews** with star ratings
-- **Work experience** timeline with 3D character animations (FBX)
+- **Projects** carousel with 3D computer model, video textures and four-second autoplay that pauses during interaction
+- **Interface principles** displayed in animated cards
+- **Tools and workflow** cards with an interactive procedural 3D robot
 - **Contact form** that sends emails via EmailJS (no custom backend required)
 
 There are **no API routes or server** in this repo; the only external integration is **EmailJS** for the contact form. All content is driven by in-app constants and assets.
@@ -60,7 +60,7 @@ There are **no API routes or server** in this repo; the only external integratio
 | Category     | Technology                                                    |
 | ------------ | ------------------------------------------------------------- |
 | Framework    | React 18                                                      |
-| Build tool   | Vite 5                                                        |
+| Build tool   | Vite 8                                                        |
 | Styling      | Tailwind CSS 3, custom CSS                                    |
 | 3D / Canvas  | Three.js, @react-three/fiber, @react-three/drei, three-stdlib |
 | Animation    | GSAP, @gsap/react, Leva (dev)                                 |
@@ -89,7 +89,7 @@ portfolio-ui-8/
 │   ├── App.jsx                # Layout: Navbar + sections in order
 │   ├── index.css              # Global styles, Tailwind, custom utilities
 │   ├── constants/
-│   │   └── index.js           # navLinks, clientReviews, myProjects, workExperiences, calculateSizes
+│   │   └── index.js           # navLinks, myProjects, workExperiences, calculateSizes
 │   ├── hooks/
 │   │   └── useAlert.js        # Alert state (show/hide, text, type)
 │   ├── sections/              # Page sections (one per file)
@@ -111,7 +111,7 @@ portfolio-ui-8/
 │       ├── Rings.jsx
 │       ├── ReactLogo.jsx
 │       ├── Target.jsx
-│       ├── Developer.jsx      # 3D character with FBX animations
+│       ├── CodingRobot.jsx    # Interactive procedural 3D robot
 │       └── DemoComputer.jsx   # 3D computer with video texture
 └── dist/                      # Production build (gitignored)
 ```
@@ -122,7 +122,7 @@ portfolio-ui-8/
 
 ### Prerequisites
 
-- **Node.js** (v18+ recommended)
+- **Node.js 26.x**
 - **npm** or **yarn**
 
 ### Install
@@ -188,7 +188,7 @@ Add `.env` to `.gitignore` so secrets are not committed.
 **Typical workflow:**
 
 1. `npm install` → `npm run dev` → open the URL in the browser.
-2. Edit `src/constants/index.js` to change nav links, projects, reviews, work experience.
+2. Edit `src/constants/index.js` to change nav links, example projects and workflow cards.
 3. Replace copy (name, tagline, email) in sections (Hero, About, Contact, Footer).
 4. Add `.env` with EmailJS keys to test the contact form.
 
@@ -198,11 +198,11 @@ Add `.env` to `.gitignore` so secrets are not committed.
 
 - **Responsive layout:** Mobile-first; navbar collapses to a sidebar on small screens.
 - **Smooth scroll:** In-page navigation via `#home`, `#about`, `#work`, `#contact`.
-- **3D hero:** R3F scene with responsive scaling (`calculateSizes`), pointer-based camera (HeroCamera), and optional beam-style CTA button.
-- **About:** Grid layout, globe with custom label, copy-email with visual feedback (tick/copy icon).
+- **3D hero:** R3F scene with responsive scaling (`calculateSizes`), a slowly rotating desk with drag controls (`HeroCamera`), and optional beam-style CTA button.
+- **About:** Grid layout, globe, copy-email with visual feedback (tick/copy icon).
 - **Projects:** Carousel of projects; each has title, description, tech tags, spotlight image, logo, and a 3D computer with video texture; previous/next controls.
-- **Clients:** Testimonials from `clientReviews` with avatar, name, position, stars.
-- **Work experience:** List of jobs with icons; hovering/clicking switches the 3D character animation (idle, salute, clapping, victory).
+- **Interface principles:** Cards describing the design and development focus.
+- **Tools and workflow:** Cards with icons; hovering/clicking switches the 3D character animation (idle, salute, clapping, victory).
 - **Contact:** Form (name, email, message) sent via EmailJS; success/error alerts via `useAlert` + `Alert` component.
 - **Footer:** Terms/Privacy placeholders, social icons, copyright.
 
@@ -252,8 +252,8 @@ The app is one scrollable page. `App.jsx` composes the layout:
 ### About
 
 - **File:** `src/sections/About.jsx`
-- **Behavior:** Grid of cards (image + text). One card uses `react-globe.gl` (Globe) with a custom label; another has a copy-to-clipboard email and a `Button` linking to `#contact`.
-- **State:** `hasCopied` toggles icon (tick vs copy) for 2 seconds after copy.
+- **Behavior:** Grid of cards (image + text). One card uses `react-globe.gl` (Globe); another has a copy-to-clipboard email and a `Button` linking to `#contact`.
+- **State:** `copyStatus` reports copy success or failure.
 
 **Reuse:** Swap images and copy; change Globe `labelsData` for location; reuse `Button` with `isBeam` and `containerClass`.
 
@@ -262,30 +262,29 @@ The app is one scrollable page. `App.jsx` composes the layout:
 ### Projects
 
 - **File:** `src/sections/Projects.jsx`
-- **Data:** `myProjects` from constants (title, desc, subdesc, href, texture, logo, logoStyle, spotlight, tags).
-- **Behavior:** Single “current” project index; left/right buttons cycle; GSAP animates text on index change; R3F canvas shows `DemoComputer` with `currentProject.texture` as video texture.
+- **Data:** `myProjects` from constants (title, desc, subdesc, texture, logo, logoStyle, spotlight, tags); the example links are not displayed.
+- **Behavior:** Single “current” project index; left/right buttons cycle and autoplay advances every four seconds while visible; the pause control, hover, touch, keyboard focus, a hidden tab or reduced-motion preference pause autoplay; a manual selection stays until the visitor leaves the section; GSAP animates text on index change; R3F canvas shows `DemoComputer` with `currentProject.texture` as video texture.
 
 **Reuse:** Replace `myProjects` with your own array; keep or simplify the 3D computer (e.g. static image) in another project.
 
 ---
 
-### Clients
+### Interface principles
 
 - **File:** `src/sections/Clients.jsx`
-- **Data:** `clientReviews` (id, name, position, img, review).
-- **Behavior:** Maps over reviews and renders a card with quote, avatar, name, position, and 5 star icons.
+- **Behavior:** Renders cards describing the showcase’s design and development focus.
 
-**Reuse:** Use the same structure with your own review array and assets.
+**Reuse:** Edit the local principles array to reflect your own approach.
 
 ---
 
-### Work Experience
+### Tools and Workflow
 
 - **File:** `src/sections/Experience.jsx`
-- **Data:** `workExperiences` (id, name, pos, duration, title, icon, animation).
-- **Behavior:** R3F canvas with `Developer` (FBX character); list of jobs; hover/click sets `animationName` (e.g. idle, salute, clapping, victory) so the character plays the matching animation.
+- **Data:** `workExperiences` (id, name, pos, title, icon, animation).
+- **Behavior:** R3F canvas with `CodingRobot` (procedural geometry); workflow cards; hover/click sets `animationName` (e.g. idle, salute, clapping, victory) so the character plays the matching animation.
 
-**Reuse:** Swap `workExperiences` and icons; reuse `Developer` in another R3F scene if you have the same FBX files and model.
+**Reuse:** Swap `workExperiences` and icons; reuse `CodingRobot` in another R3F scene and provide an `animationName` prop.
 
 ---
 
@@ -302,7 +301,7 @@ The app is one scrollable page. `App.jsx` composes the layout:
 ### Footer
 
 - **File:** `src/sections/Footer.jsx`
-- **Behavior:** Terms/Privacy text, social icon links (GitHub, Twitter, Instagram), dynamic year and “John Doe.”
+- **Behavior:** Terms/Privacy text, social icons and dynamic year.
 
 **Reuse:** Replace links and copy; keep or change social icons.
 
@@ -315,10 +314,10 @@ The app is one scrollable page. `App.jsx` composes the layout:
 | **Button**                                     | CTA with optional beam animation; props: `name`, `isBeam`, `containerClass`. |
 | **Alert**                                      | Fixed toast; props: `type` ('danger' / 'success'), `text`.                   |
 | **useAlert**                                   | Returns `{ alert, showAlert, hideAlert }` for toggling Alert.                |
-| **Loading**                                    | R3F loading state using `useProgress` from drei (Html + progress %).         |
-| **HeroCamera**                                 | Damped camera and optional group rotation from pointer; wraps children.      |
+| **Loading**                                    | R3F loading indicator using drei `Html`.         |
+| **HeroCamera**                                 | Damped camera and rotating, draggable desk; wraps children.      |
 | **HackerRoom, Cube, Rings, ReactLogo, Target** | 3D objects for the hero scene.                                               |
-| **Developer**                                  | 3D character with FBX animations; prop `animationName`.                      |
+| **CodingRobot**                                | Procedural 3D robot with gestures controlled by `animationName`.                      |
 | **DemoComputer**                               | 3D computer with video texture; prop `texture` (video URL).                  |
 
 ---
@@ -353,7 +352,7 @@ showAlert({ text: 'Saved!', type: 'success' });
 
 ### Constants-driven sections
 
-Copy `src/constants/index.js` (or a subset) and the section component. Point the section to your own `navLinks`, `myProjects`, `clientReviews`, or `workExperiences` so content is data-driven and easy to edit.
+Copy `src/constants/index.js` (or a subset) and the section component. Point the section to your own `navLinks`, `myProjects`, or `workExperiences` so content is data-driven and easy to edit.
 
 ---
 
@@ -416,7 +415,7 @@ portfolio, React, Vite, Tailwind CSS, single-page application, SPA, 3D, Three.js
 
 ## Conclusion
 
-Portfolio Landing Page 8 is a full-featured frontend portfolio template: 3D hero, project carousel, work experience with 3D character, testimonials, and EmailJS contact form. Use it as a learning reference or as a base for your own portfolio by editing constants, sections, and styles. The only external dependency for “backend” behavior is EmailJS; set the three env variables to enable the contact form.
+Portfolio Landing Page 8 is a full-featured frontend portfolio template: 3D hero, project carousel, workflow cards with a 3D character, interface principles, and EmailJS contact form. Use it as a learning reference or as a base for your own portfolio by editing constants, sections, and styles. The only external dependency for “backend” behavior is EmailJS; set the three env variables to enable the contact form.
 
 ---
 
@@ -435,3 +434,9 @@ If you have any questions or want to share your work, reach out via GitHub or my
 **Enjoy building and learning!** 🚀
 
 Thank you! 😊
+
+---
+
+### Vercel deployment
+
+Import the repository, select `portfolio-ui-design-08` as the root directory and the Vite preset. The `engines.node` setting selects Node.js 26.x on Vercel; use the default build command (`npm run build`) and `dist` output directory. The project examples are illustrative, not verified live projects or client testimonials. EmailJS variables are optional; without them the contact form reports that messages are not sent.

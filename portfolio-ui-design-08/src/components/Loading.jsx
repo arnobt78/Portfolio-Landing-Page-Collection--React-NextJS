@@ -1,8 +1,7 @@
-import { Html, useProgress } from '@react-three/drei';
+import { Html } from '@react-three/drei';
 
-/** R3F loading indicator: renders inside Canvas, shows progress % from useProgress (drei) while assets load. */
+/** R3F loading indicator: renders inside Canvas, shows a simple indicator while assets load. */
 const CanvasLoader = () => {
-  const { progress } = useProgress();
   return (
     <Html
       as="div"
@@ -21,7 +20,7 @@ const CanvasLoader = () => {
           fontWeight: 800,
           marginTop: 40,
         }}>
-        {progress !== 0 ? `${progress.toFixed(2)}%` : 'Loading...'}
+        Loading...
       </p>
     </Html>
   );

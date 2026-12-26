@@ -35,7 +35,7 @@ const Contact = () => {
     try {
       await emailjs.send(serviceId, templateId, {
         from_name: form.name,
-        to_name: 'John Doe',
+        to_name: 'Portfolio owner',
         from_email: form.email,
         to_email: 'contact@arnobmahmud.com',
         message: form.message,
@@ -58,14 +58,14 @@ const Contact = () => {
         <img src="/assets/terminal.png" alt="terminal-bg" className="absolute inset-0 min-h-screen" />
 
         <div className="contact-container">
-          <h3 className="head-text">Let&apos;s talk</h3>
-          <p className="text-lg text-white-600 mt-3">
+          <h3 data-reveal className="head-text">Let&apos;s talk</h3>
+          <p data-reveal data-reveal-index="1" className="text-lg text-white-600 mt-3">
             Whether you’re looking to build a new website, improve your existing platform, or bring a unique project to
             life, I’m here to help.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-12 flex flex-col space-y-7">
-            <label className="space-y-3">
+            <label data-reveal className="space-y-3">
               <span className="field-label">Full Name</span>
               <input
                 type="text"
@@ -79,7 +79,7 @@ const Contact = () => {
               />
             </label>
 
-            <label className="space-y-3">
+            <label data-reveal className="space-y-3">
               <span className="field-label">Email address</span>
               <input
                 type="email"
@@ -93,7 +93,7 @@ const Contact = () => {
               />
             </label>
 
-            <label className="space-y-3">
+            <label data-reveal className="space-y-3">
               <span className="field-label">Your message</span>
               <textarea
                 disabled={loading}
@@ -107,7 +107,7 @@ const Contact = () => {
               />
             </label>
 
-            <button className="field-btn" type="submit" disabled={loading}>
+            <button data-reveal className="field-btn" type="submit" disabled={loading}>
               {loading ? 'Sending...' : 'Send Message'}
 
               <img src="/assets/arrow-up.png" alt="arrow-up" className="field-btn_arrow" />

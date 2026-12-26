@@ -5,6 +5,7 @@ Files: hacker-room-new.glb [34.62MB] > /Users/hsuwinlat/Desktop/jsm pj/threejscc
 */
 
 import { useGLTF, useTexture } from '@react-three/drei';
+import { useEffect, useMemo } from 'react';
 
 /** 3D desk scene (GLTF): monitors, table, server, etc. Custom textures for screen/monitor. Accepts position, scale, rotation via props. */
 export function HackerRoom(props) {
@@ -12,11 +13,40 @@ export function HackerRoom(props) {
 
   const monitortxt = useTexture('textures/desk/monitor.png');
   const screenTxt = useTexture('textures/desk/screen.png');
+  // Preserve the model's texture atlas while replacing the old screen logo.
+  const codeScreen = useMemo(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = screenTxt.image.width;
+    canvas.height = screenTxt.image.height;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(screenTxt.image, 0, 0);
+    const x = canvas.width * 0.19, y = canvas.height * 0.08;
+    const width = canvas.width * 0.25, height = canvas.height * 0.25;
+    ctx.fillStyle = '#0b1022';
+    ctx.fillRect(x, y, width, height);
+    ctx.fillStyle = '#172d50';
+    ctx.strokeStyle = '#62c8ff';
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.roundRect(x + 24, y + 24, width - 48, height - 48, 48);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#e5f4ff';
+    ctx.font = `bold ${Math.round(width * 0.32)}px monospace`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('</>', x + width / 2, y + height / 2);
+    const texture = screenTxt.clone();
+    texture.image = canvas;
+    texture.needsUpdate = true;
+    return texture;
+  }, [screenTxt]);
+  useEffect(() => () => codeScreen.dispose(), [codeScreen]);
 
   return (
     <group {...props} dispose={null}>
       <mesh geometry={nodes.screen_screens_0.geometry} material={materials.screens}>
-        <meshMatcapMaterial map={screenTxt} />
+        <meshMatcapMaterial map={codeScreen} />
       </mesh>
       <mesh geometry={nodes.screen_glass_glass_0.geometry} material={materials.glass} />
       <mesh geometry={nodes.table_table_mat_0_1.geometry} material={materials.table_mat} />

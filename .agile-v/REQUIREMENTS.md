@@ -24,3 +24,6 @@
 | REQ-0019 | Refine Project 07 frontend motion and hero with local fonts and fictional generated portraits. | Verify desktop/mobile, reduced motion and unavailable-observer behavior. |
 | REQ-0020 | Add pausable automatic portfolio filters and testimonials, preserving a manual filter selection until section exit. | Verify timers, manual controls, hover, keyboard, touch and visibility. |
 | REQ-0021 | Replace the non-delivering demo form with email and phone links and record the user-reported live URL. | Verify hrefs, frontend build configuration and documentation. |
+
+| REQ-0022 | Refine Project 08 viewport motion and restrained parallax, preserving accessible motion preferences and interaction. | Check desktop/mobile scrolling, re-entry, reduced motion, API fallbacks and existing interactive scenes. |
+| REQ-0023 | Present Project 08 showcase content accurately and assess Vercel readiness. | Review visible sample content and Node/build/deployment guidance; record deployment and verification limits. |

@@ -1,20 +1,28 @@
 ---
-eval_run_id: ER-C1-P06-MOTION-20261221
-eval_timestamp: 2026-12-21T17:50:59Z
+eval_run_id: ER-C1-P08-SHOWCASE-20261226
+eval_timestamp: 2026-12-26T12:35:31Z
 policy_version_ref: N/A
 eval_gate_status: PASS
 eval_gate_rationale: >-
-  The Project 06 navbar and motion follow-up passed scoped local evaluation
-  with warnings. Independent reviewers inspected implementation and security;
-  browser evidence was supplied by the implementing agent. This status does not
-  assert live deployment or physical-device tests.
+  Scoped independent Project 08 source review passed with limitations after
+  identified carousel and motion issues were corrected. The reviewer checked
+  WebGL context creation and hash targets, but the final carousel fix was
+  inspected in source rather than retested in the browser. Security, CI,
+  live deployment and physical-device verification remain separate.
 thresholds:
-  project_06_dependency_audit: zero findings
-  project_06_lint_and_build: pass
-  independent_final_change_review: pass with warnings
+  independent_scoped_source_review: pass with limitations
+  independent_webgl_context_and_hash_check: pass with limitations
 ---
 
 # Evaluation results
+
+## Project 08 showcase — 2026-12-26
+
+**PASS WITH LIMITATIONS** (scoped evaluation; gate PASS). Independent review covered REQ-0022–0023 and the affected motion, carousel, 3D scenes, content and navigation. The reviewer identified a missing explicit carousel pause, preference changes during GSAP animation, overlapping reveal animations on rapid re-entry, and a mismatch between manual selection and the pause control. Corrections were inspected in source; the last carousel adjustment was not retested in a browser by this reviewer. Headless Chromium with SwiftShader created four WebGL contexts and all hash navigation targets resolved at 1280×800. This establishes context creation, not visual quality or physical GPU behavior. Multiple 3D scenes continue to render offscreen; their performance impact was not measured. The Three.js Clock deprecation warning remains. Safari, physical devices, configured email delivery, CI and Vercel deployment were not checked in this evaluation. Security review and deployment acceptance remain separate.
+
+## Historical Project 06 navbar evaluation metadata
+
+Run `ER-C1-P06-MOTION-20261221`, timestamp `2026-12-21T17:50:59Z`, policy reference `N/A`, gate status `PASS`. Thresholds were Project 06 dependency audit: zero findings; lint and build: pass; independent final change review: pass with warnings.
 
 Project 06, 2026-12-21: **PASS WITH WARNINGS** (gate PASS). Independent reviewers inspected source and security; the primary agent's Chromium evidence covered desktop/mobile navigation, reveal replay, reduced motion, parallax, carousel and demo contact. Node 26 clean install, lint, build and audit passed with zero advisories. Physical devices, Safari, external EmailJS delivery and live deployment of this revision were not checked.
 

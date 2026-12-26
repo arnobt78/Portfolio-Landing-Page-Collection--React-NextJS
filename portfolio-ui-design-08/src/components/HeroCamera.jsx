@@ -1,23 +1,23 @@
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { easing } from 'maath';
+import useReducedMotion from '../hooks/useReducedMotion.js';
 
-/**
- * Camera + group controller: dampens camera to [0,0,20] and (on desktop) rotates children by pointer.
- * isMobile = true disables pointer-based rotation. Wraps hero 3D content (e.g. HackerRoom).
- */
-const HeroCamera = ({ isMobile, children }) => {
+// A slow turn keeps the desk alive; dragging gives visitors direct control.
+const HeroCamera = ({ children }) => {
   const group = useRef();
-
+  const drag = useRef(null);
+  const reduced = useReducedMotion();
   useFrame((state, delta) => {
     easing.damp3(state.camera.position, [0, 0, 20], 0.25, delta);
-
-    if (!isMobile) {
-      easing.dampE(group.current.rotation, [-state.pointer.y / 3, state.pointer.x / 5, 0], 0.25, delta);
-    }
+    if (!reduced && drag.current === null) group.current.rotation.y += Math.min(delta, 0.05) * 0.12;
   });
-
-  return <group ref={group}>{children}</group>;
+  return <group ref={group}
+    onPointerDown={(event) => { event.stopPropagation(); drag.current = event.clientX; event.target.setPointerCapture(event.pointerId); }}
+    onPointerMove={(event) => { if (drag.current !== null) { group.current.rotation.y += (event.clientX - drag.current) * 0.01; drag.current = event.clientX; } }}
+    onPointerUp={(event) => { drag.current = null; event.target.releasePointerCapture(event.pointerId); }}
+    onPointerCancel={() => { drag.current = null; }}>
+    {children}
+  </group>;
 };
-
 export default HeroCamera;

@@ -1,5 +1,11 @@
 # Prioritized tasks
 
+## Project 08 showcase continuation — approved C1-P08-SHOWCASE-20261226
+
+1. REQ-0022: Refine viewport reveals and restrained parallax, respecting reduced motion and fallbacks.
+2. REQ-0023: Correct misleading sample content and Vercel setup guidance.
+3. REQ-0005, REQ-0008, REQ-0009: Run scoped checks and record limitations; independent verification and publication remain separate.
+
 ## Project 07 frontend showcase — approved C1-P07-SHOWCASE-20261222
 
 1. REQ-0019: Add local hero portraits and licensed font with coordinated accessible section motion.
