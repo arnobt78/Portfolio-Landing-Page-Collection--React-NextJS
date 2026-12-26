@@ -6,7 +6,7 @@ import { navLinks } from '../constants/index.js';
 const NavItems = ({ onClick = () => {} }) => (
   <ul className="nav-ul">
     {navLinks.map((item) => (
-      <li key={item.id} className="nav-li">
+      <li key={item.id} data-reveal data-reveal-index={item.id} className="nav-li">
         <a href={item.href} className="nav-li_a" onClick={onClick}>
           {item.name}
         </a>
@@ -26,8 +26,8 @@ const Navbar = () => {
       {/* Desktop: horizontal nav; mobile: hamburger toggles sidebar with same NavItems + close on click */}
       <div className="max-w-7xl mx-auto">
         <div className="flex justify-between items-center py-5 mx-auto c-space">
-          <a href="/" className="text-neutral-400 font-bold text-xl hover:text-white transition-colors">
-            John Doe
+          <a data-reveal href="/" className="text-neutral-400 font-bold text-xl hover:text-white transition-colors">
+            Portfolio
           </a>
 
           <button

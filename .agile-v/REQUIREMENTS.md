@@ -20,7 +20,8 @@
 | REQ-0016 | Document Project 06's user-reported live URL and actual no-configuration contact behavior. | Review the root and project READMEs against source and applicable deployment configuration. |
 | REQ-0017 | Refine Project 06's viewport fades and sequence the existing hero badges after the image entrance. | Verify re-entry, image/badge timing, focus visibility and reduced-motion/API fallbacks. |
 | REQ-0018 | Add accessible, pausable testimonial rotation and scroll-responsive experience timeline feedback. | Verify carousel controls, pause conditions, reduced motion, timeline progression and reverse scrolling. |
-
 | REQ-0019 | Refine Project 07 frontend motion and hero with local fonts and fictional generated portraits. | Verify desktop/mobile, reduced motion and unavailable-observer behavior. |
 | REQ-0020 | Add pausable automatic portfolio filters and testimonials, preserving a manual filter selection until section exit. | Verify timers, manual controls, hover, keyboard, touch and visibility. |
 | REQ-0021 | Replace the non-delivering demo form with email and phone links and record the user-reported live URL. | Verify hrefs, frontend build configuration and documentation. |
+| REQ-0022 | Refine Project 08 viewport motion and restrained parallax, preserving accessible motion preferences and interaction. | Check desktop/mobile scrolling, re-entry, reduced motion, API fallbacks and existing interactive scenes. |
+| REQ-0023 | Present Project 08 showcase content accurately and assess Vercel readiness. | Review visible sample content and Node/build/deployment guidance; record deployment and verification limits. |

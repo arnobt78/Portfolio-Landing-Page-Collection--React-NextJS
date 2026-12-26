@@ -1,38 +1,22 @@
-import { clientReviews } from '../constants/index.js';
+const principles = [
+  { title: 'Responsive by design', description: 'Layouts that adapt across screens and make content easy to explore.' },
+  { title: 'Thoughtful interaction', description: 'Motion and feedback that help bring an interface to life.' },
+  { title: 'Clear implementation', description: 'Reusable components and maintainable patterns for evolving projects.' },
+  { title: 'Attention to detail', description: 'Careful typography, spacing, and visual hierarchy throughout the experience.' },
+];
 
-/** Testimonials section: maps clientReviews (name, position, img, review) and shows 5-star rating. */
-const Clients = () => {
-  return (
-    <section className="c-space my-20">
-      <h3 className="head-text">Hear from My Clients</h3>
-
-      <div className="client-container">
-        {clientReviews.map((item) => (
-          <div key={`review-${item.id}`} className="client-review">
-            <div>
-              <p className="text-white-800 font-light">{item.review}</p>
-
-              <div className="client-content">
-                <div className="flex gap-3">
-                  <img src={item.img} alt="reviewer" className="w-12 h-12 rounded-full" />
-                  <div className="flex flex-col">
-                    <p className="font-semibold text-white-800">{item.name}</p>
-                    <p className="text-white-500 md:text-base text-sm font-light">{item.position}</p>
-                  </div>
-                </div>
-
-                <div className="flex self-end items-center gap-2">
-                  {Array.from({ length: 5 }).map((_, index) => (
-                    <img key={index} src="/assets/star.png" alt="star" className="w-5 h-5" />
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-};
+const Clients = () => (
+  <section className="c-space my-20">
+    <h3 data-reveal className="head-text">What I Focus On</h3>
+    <div className="client-container">
+      {principles.map((item, index) => (
+        <div key={item.title} data-reveal data-reveal-index={index} className="client-review">
+          <h4 className="text-white text-xl font-semibold">{item.title}</h4>
+          <p className="text-white-800 font-light mt-3">{item.description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+);
 
 export default Clients;

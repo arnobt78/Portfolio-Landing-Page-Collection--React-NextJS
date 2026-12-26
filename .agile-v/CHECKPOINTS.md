@@ -2,6 +2,7 @@
 
 | Checkpoint | Status | Resume token | Required decision |
 | --- | --- | --- | --- |
+| Project 08 showcase continuation | APPROVED | C1-P08-SHOWCASE-20261226 | User approved the continuation plan on 2026-12-26. |
 | C1 Git cleanup | APPROVED | C1-GIT-CLEANUP-20261120 | User approved the 21 exact nested `.git` directories listed in INVENTORY.md on 2026-11-20. |
 | Next project selection | APPROVED | C1-NEXT-PROJECT-20261120 | User selected `portfolio-ui-design-3` for the next review. |
 | Next project selection | APPROVED | C1-NEXT-PROJECT-20261121 | User selected project 04 and project 01 remediation. |

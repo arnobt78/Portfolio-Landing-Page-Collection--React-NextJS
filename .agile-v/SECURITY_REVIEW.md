@@ -1,5 +1,7 @@
 # C1 security review
 
+- Project 08 showcase (2026-12-26): Independent security review found no new concrete blocking issue in the scoped source. Node 26 npm audit reported zero advisories. EmailJS public configuration requires provider-side abuse controls; live configuration and delivery were not verified. Globe images rely on unpkg; provider availability and privacy are external dependencies. No Vercel settings were changed.
+
 - Project 07 hero/contact follow-up (2026-12-23): Scoped review found no new concrete issue; the contact action still encodes an email draft locally and no new service, API or dependency was added. A fresh lockfile audit reported zero advisories and a redacted working-diff secret scan was clear. External email delivery and Vercel account controls were not tested.
 
 - Project 07 visual polish (2026-12-22): Scoped review found no concrete new security issue. The form creates an encoded mailto URL locally and sends no application request; actual email delivery and external services were not tested. A fresh lockfile audit reported zero advisories and a redacted scan of the working diff found no secrets.

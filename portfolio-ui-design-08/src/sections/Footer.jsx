@@ -1,7 +1,7 @@
 /** Site footer: legal links, social icons (GitHub, Twitter, Instagram), dynamic year and copyright. */
 const Footer = () => {
   return (
-    <footer className="c-space pt-7 pb-3 border-t border-black-300 flex justify-between items-center flex-wrap gap-5">
+    <footer data-reveal className="c-space pt-7 pb-3 border-t border-black-300 flex justify-between items-center flex-wrap gap-5">
       <div className="text-white-500 flex gap-2">
         <p>Terms & Conditions</p>
         <p>|</p>
@@ -20,7 +20,7 @@ const Footer = () => {
         </div>
       </div>
 
-      <p className="text-white-500">© {new Date().getFullYear()} John Doe. All rights reserved.</p>
+      <p className="text-white-500">© {new Date().getFullYear()} Portfolio showcase.</p>
     </footer>
   );
 };
