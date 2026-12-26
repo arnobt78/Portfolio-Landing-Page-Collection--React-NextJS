@@ -48,7 +48,7 @@ Portfolio Landing Page 8 is a **frontend-only** single-page application (SPA) th
 - **About** section with copy-to-clipboard email and an interactive globe (react-globe.gl)
 - **Projects** carousel with 3D computer model, video textures and four-second autoplay that pauses during interaction
 - **Interface principles** displayed in animated cards
-- **Tools and workflow** cards with an interactive procedural 3D robot
+- **Tools and workflow** cards with an interactive rigged 3D developer
 - **Contact form** that sends emails via EmailJS (no custom backend required)
 
 There are **no API routes or server** in this repo; the only external integration is **EmailJS** for the contact form. All content is driven by in-app constants and assets.
@@ -111,7 +111,7 @@ portfolio-ui-8/
 │       ├── Rings.jsx
 │       ├── ReactLogo.jsx
 │       ├── Target.jsx
-│       ├── CodingRobot.jsx    # Interactive procedural 3D robot
+│       ├── Developer.jsx      # Rigged developer and workflow animations
 │       └── DemoComputer.jsx   # 3D computer with video texture
 └── dist/                      # Production build (gitignored)
 ```
@@ -199,7 +199,7 @@ Add `.env` to `.gitignore` so secrets are not committed.
 - **Responsive layout:** Mobile-first; navbar collapses to a sidebar on small screens.
 - **Smooth scroll:** In-page navigation via `#home`, `#about`, `#work`, `#contact`.
 - **3D hero:** R3F scene with responsive scaling (`calculateSizes`), a slowly rotating desk with drag controls (`HeroCamera`), and optional beam-style CTA button.
-- **About:** Grid layout, globe, copy-email with visual feedback (tick/copy icon).
+- **About:** Grid layout with cartoon portraits, an animated rotary dial, a globe and copy-email feedback.
 - **Projects:** Carousel of projects; each has title, description, tech tags, spotlight image, logo, and a 3D computer with video texture; previous/next controls.
 - **Interface principles:** Cards describing the design and development focus.
 - **Tools and workflow:** Cards with icons; hovering/clicking switches the 3D character animation (idle, salute, clapping, victory).
@@ -282,9 +282,9 @@ The app is one scrollable page. `App.jsx` composes the layout:
 
 - **File:** `src/sections/Experience.jsx`
 - **Data:** `workExperiences` (id, name, pos, title, icon, animation).
-- **Behavior:** R3F canvas with `CodingRobot` (procedural geometry); workflow cards; hover/click sets `animationName` (e.g. idle, salute, clapping, victory) so the character plays the matching animation.
+- **Behavior:** The rigged `Developer` scene loads near the viewport, with its model and animation files requested together. Workflow cards select idle, salute, clapping or victory gestures by pointer, keyboard focus or click; reduced motion uses a still pose.
 
-**Reuse:** Swap `workExperiences` and icons; reuse `CodingRobot` in another R3F scene and provide an `animationName` prop.
+**Reuse:** Swap `workExperiences` and icons; reuse `Developer` in another R3F scene and provide `animationName` and `reducedMotion` props.
 
 ---
 
@@ -317,7 +317,7 @@ The app is one scrollable page. `App.jsx` composes the layout:
 | **Loading**                                    | R3F loading indicator using drei `Html`.         |
 | **HeroCamera**                                 | Damped camera and rotating, draggable desk; wraps children.      |
 | **HackerRoom, Cube, Rings, ReactLogo, Target** | 3D objects for the hero scene.                                               |
-| **CodingRobot**                                | Procedural 3D robot with gestures controlled by `animationName`.                      |
+| **Developer**                                  | Rigged 3D developer with gestures controlled by `animationName`.                     |
 | **DemoComputer**                               | 3D computer with video texture; prop `texture` (video URL).                  |
 
 ---

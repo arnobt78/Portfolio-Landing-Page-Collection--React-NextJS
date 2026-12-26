@@ -122,8 +122,14 @@ const About = () => {
         <div className="xl:col-span-1 xl:row-span-2">
           <div data-reveal data-reveal-index="4" className="grid-container">
             <div className="dial-display" aria-hidden="true">
-              <img src="assets/grid4.png" alt="" className="dial-art w-full md:h-[126px] sm:h-[276px] h-fit object-cover sm:object-top" />
-              <span className="dial-number" />
+              <div className="rotary-dial">
+                <div className="rotary-wheel">
+                  {['8', '7', '8', '9', '10'].map((number, index) => (
+                    <span className={`rotary-number rotary-number-${index}`} key={index}>{number}</span>
+                  ))}
+                  <span className="rotary-hub" />
+                </div>
+              </div>
             </div>
 
             <div className="space-y-2">

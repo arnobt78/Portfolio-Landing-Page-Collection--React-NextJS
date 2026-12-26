@@ -1,17 +1,30 @@
 import SceneBoundary from '../components/SceneBoundary.jsx';
-import { Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 
-import CodingRobot from '../components/CodingRobot.jsx';
+const Developer = lazy(() => import('../components/Developer.jsx'));
 import useReducedMotion from '../hooks/useReducedMotion.js';
 import CanvasLoader from '../components/Loading.jsx';
 import { workExperiences } from '../constants/index.js';
 
 const WorkExperience = () => {
-  /** Current character animation: 'idle' | 'salute' | 'clapping' | 'victory'. Set by hover/click on job cards. */
+  /** Workflow-card interactions select a character gesture. */
   const [animationName, setAnimationName] = useState('idle');
   const reducedMotion = useReducedMotion();
+  const sceneContainer = useRef(null);
+  const [loadScene, setLoadScene] = useState(false);
+  useEffect(() => {
+    if (!window.IntersectionObserver) {
+      setLoadScene(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setLoadScene(true); observer.disconnect(); }
+    }, { rootMargin: '400px' });
+    observer.observe(sceneContainer.current);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section className="c-space my-20" id="work">
@@ -19,18 +32,17 @@ const WorkExperience = () => {
         <p data-reveal className="head-text">Tools and Workflow</p>
 
         <div className="work-container">
-          <div className="work-canvas">
-            <SceneBoundary><Canvas>
+          <div ref={sceneContainer} className="work-canvas">
+            {loadScene && <SceneBoundary><Canvas>
               <ambientLight intensity={7} />
               <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} />
               <directionalLight position={[10, 10, 10]} intensity={1} />
-              <OrbitControls autoRotate={!reducedMotion} autoRotateSpeed={0.7} enableZoom={false} maxPolarAngle={Math.PI / 2} />
+              <OrbitControls autoRotate={!reducedMotion} enableDamping={!reducedMotion} autoRotateSpeed={0.7} enableZoom={false} maxPolarAngle={Math.PI / 2} />
 
               <Suspense fallback={<CanvasLoader />}>
-                {/* The robot responds to the selected workflow card. */}
-                <CodingRobot animationName={animationName} />
+                <Developer position-y={-2.25} scale={2.25} animationName={animationName} reducedMotion={reducedMotion} />
               </Suspense>
-            </Canvas></SceneBoundary>
+            </Canvas></SceneBoundary>}
           </div>
 
           <div className="work-content">

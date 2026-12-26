@@ -1,5 +1,11 @@
 # Prioritized tasks
 
+## Project 08 visual polish — approved C1-P08-POLISH-20261226
+
+1. REQ-0024: Replace the flattened dial with a rotating layered dial and create cartoon versions of the existing portraits.
+2. REQ-0024: Restore the existing rigged developer model with workflow gestures, deferred loading, reduced-motion and failure fallbacks.
+3. Run scoped Node 26 and browser checks; independent final verification and publication remain separate.
+
 ## Project 08 showcase continuation — approved C1-P08-SHOWCASE-20261226
 
 1. REQ-0022: Refine viewport reveals and restrained parallax, respecting reduced motion and fallbacks.

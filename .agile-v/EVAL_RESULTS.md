@@ -1,20 +1,28 @@
 ---
-eval_run_id: ER-C1-P08-SHOWCASE-20261226
-eval_timestamp: 2026-12-26T12:35:31Z
+eval_run_id: ER-C1-P08-POLISH-20261226
+eval_timestamp: 2026-12-26T13:28:55Z
 policy_version_ref: N/A
 eval_gate_status: PASS
 eval_gate_rationale: >-
-  Scoped independent Project 08 source review passed with limitations after
-  identified carousel and motion issues were corrected. The reviewer checked
-  WebGL context creation and hash targets, but the final carousel fix was
-  inspected in source rather than retested in the browser. Security, CI,
-  live deployment and physical-device verification remain separate.
+  Scoped independent Project 08 REQ-0024 source review passed with limitations
+  after a sequential asset-loading issue was corrected. Headless Chromium with
+  SwiftShader confirmed concurrent model requests and canvas creation. Security,
+  CI, live deployment, physical-device and other-browser verification remain separate.
 thresholds:
   independent_scoped_source_review: pass with limitations
-  independent_webgl_context_and_hash_check: pass with limitations
+  independent_model_loading_check: pass with limitations
 ---
 
 # Evaluation results
+
+## Project 08 visual polish — 2026-12-26
+
+**PASS WITH LIMITATIONS** (scoped evaluation; gate PASS). Independent review inspected the dial, portrait, humanoid animation lifecycle, reduced-motion handling, deferred scene loading and fallback boundaries against REQ-0024. The reviewer identified sequential suspension of the model and four animation requests; the correction was inspected and a fresh headless Chromium/SwiftShader run confirmed all five requests started within the same measured millisecond, with the work canvas present and no scene fallback. This test did not establish the appearance of every gesture, physical GPU or touch behavior, real-device performance or Safari compatibility. Security review, CI and Vercel deployment remain separate.
+
+## Historical Project 08 showcase evaluation metadata
+
+Run `ER-C1-P08-SHOWCASE-20261226`, timestamp `2026-12-26T12:35:31Z`, policy reference `N/A`, gate status `PASS`. Thresholds were independent scoped source review and independent WebGL context and hash checks, both passed with limitations. Security, CI, live deployment and physical-device verification remained separate.
+
 
 ## Project 08 showcase — 2026-12-26
 
