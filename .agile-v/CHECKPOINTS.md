@@ -4,6 +4,7 @@
 | --- | --- | --- | --- |
 | Project 08 showcase continuation | APPROVED | C1-P08-SHOWCASE-20261226 | User approved the continuation plan on 2026-12-26. |
 | Project 08 visual polish | APPROVED | C1-P08-POLISH-20261226 | User approved the scoped plan and recreation of preview-branch. |
+| Project 08 and 09 showcase | APPROVED | C1-P08-P09-SHOWCASE-20261226 | User approved scoped implementation and preview-branch recreation. |
 | C1 Git cleanup | APPROVED | C1-GIT-CLEANUP-20261120 | User approved the 21 exact nested `.git` directories listed in INVENTORY.md on 2026-11-20. |
 | Next project selection | APPROVED | C1-NEXT-PROJECT-20261120 | User selected `portfolio-ui-design-3` for the next review. |
 | Next project selection | APPROVED | C1-NEXT-PROJECT-20261121 | User selected project 04 and project 01 remediation. |

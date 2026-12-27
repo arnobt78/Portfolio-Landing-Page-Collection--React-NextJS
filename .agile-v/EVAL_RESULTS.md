@@ -1,19 +1,27 @@
 ---
-eval_run_id: ER-C1-P08-POLISH-20261226
-eval_timestamp: 2026-12-26T13:28:55Z
+eval_run_id: ER-C1-P08-P09-SHOWCASE-20261227
+eval_timestamp: 2026-12-27T13:15:43Z
 policy_version_ref: N/A
 eval_gate_status: PASS
 eval_gate_rationale: >-
-  Scoped independent Project 08 REQ-0024 source review passed with limitations
-  after a sequential asset-loading issue was corrected. Headless Chromium with
-  SwiftShader confirmed concurrent model requests and canvas creation. Security,
-  CI, live deployment, physical-device and other-browser verification remain separate.
+  Scoped independent reviews of Project 08 and Project 09 passed with limitations.
+  Project 08 clipboard behavior was tested with a mock; Project 09's mobile
+  3D canvas received emulated touch and allowed vertical scrolling. CI, live
+  deployment, physical-device and other-browser verification remain separate.
 thresholds:
-  independent_scoped_source_review: pass with limitations
-  independent_model_loading_check: pass with limitations
+  independent_project_08_review: pass with limitations
+  independent_project_09_review: pass with limitations
 ---
 
 # Evaluation results
+
+## Projects 08 and 09 showcase — 2026-12-27
+
+**PASS WITH LIMITATIONS** (scoped evaluation; gate PASS). Independent review covered REQ-0025–0026. Project 08's clipboard and dial were reviewed with mocked clipboard behavior; real clipboard integration and physical-device behavior were not independently established. Project 09's redesigned source, animation lifecycle, reduced-motion and fallback boundaries were inspected. A separate headless Chromium/SwiftShader mobile check at 375px confirmed the 3D canvas was the hit target, its `touch-action` was `pan-y`, a horizontal emulated touch produced a pointermove and a vertical swipe scrolled the page without horizontal overflow or runtime exceptions. This does not establish physical touch/GPU behavior, Safari compatibility, or real-device performance. Security, CI and Vercel deployment remain separate.
+
+## Historical Project 08 visual polish evaluation metadata
+
+Run `ER-C1-P08-POLISH-20261226`, timestamp `2026-12-26T13:28:55Z`, policy reference `N/A`, gate status `PASS`. Thresholds were independent scoped source review and independent model-loading checks, both passed with limitations. Security, CI, live deployment and physical-device verification remained separate.
 
 ## Project 08 visual polish — 2026-12-26
 

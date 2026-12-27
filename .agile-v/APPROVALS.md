@@ -1,5 +1,7 @@
 # Approvals
 
+- 2026-12-26: User approved the Project 08 polish and Project 09 redesign plan, including recreation of preview-branch, under C1-P08-P09-SHOWCASE-20261226 (REQ-0025–0026); publication is separate.
+
 - 2026-12-26: User approved Project 08 visual polish and recreation of preview-branch under C1-P08-POLISH-20261226 (REQ-0024); publication remains separate.
 
 - 2026-12-26: User approved the Project 08 showcase continuation plan in this conversation under C1-P08-SHOWCASE-20261226 (REQ-0022–0023); publication remains separate.
