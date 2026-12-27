@@ -1,6 +1,6 @@
 # State: collection consolidation
 
-- Project 08 polish and Project 09 redesign (2026-12-26): User approved C1-P08-P09-SHOWCASE-20261226 (REQ-0025–0026) and recreation of preview-branch. Implementation and scoped independent verification are complete locally with limitations. Node 26, Chromium and security evidence is recorded in VALIDATION_SUMMARY.md, EVAL_RESULTS.md and SECURITY_REVIEW.md. User authorized the PR, squash merge and branch cleanup; verify actual CI and GitHub outcomes.
+- Projects 08/09 showcase (2026-12-27): Scoped verification is complete with limitations. See APPROVALS.md, VALIDATION_SUMMARY.md, EVAL_RESULTS.md and SECURITY_REVIEW.md. Next: verify CI and complete the authorized PR and branch cleanup.
 
 - Project 08 visual polish (2026-12-26): User approved C1-P08-POLISH-20261226 (REQ-0024) and recreation of `preview-branch` from main. Dial, cartoon portraits and deferred rigged developer model are independently verified locally with limitations. Node 26 and scoped Chromium evidence is in VALIDATION_SUMMARY.md; the scoped independent evaluation and security review are recorded in EVAL_RESULTS.md and SECURITY_REVIEW.md. The user authorized PR, squash merge and branch cleanup; verify CI and actual GitHub outcomes.
 
