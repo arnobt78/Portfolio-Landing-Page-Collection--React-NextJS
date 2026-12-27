@@ -1,16 +1,24 @@
 ---
-eval_run_id: ER-C1-P10-STUDIO-20261227
-eval_timestamp: 2026-12-27T20:37:16Z
+eval_run_id: ER-C1-P10-ASSETS-P11-COSMIC-20261227
+eval_timestamp: 2026-12-27T20:58:49Z
 policy_version_ref: N/A
 eval_gate_status: PASS
 eval_gate_rationale: >-
-  Scoped independent review of REQ-0028 passed with limitations. Physical
-  devices, other browsers, screen readers, CI and deployment remain unverified.
+  Scoped independent review of REQ-0029–0030 passed with limitations. Physical
+  devices, other browsers, screen readers, configured delivery, CI and deployment remain unverified.
 thresholds:
-  independent_project_10_studio_review: pass with limitations
+  independent_project_10_11_review: pass with limitations
 ---
 
 # Evaluation results
+
+## Project 10 assets and Project 11 cosmic redesign — 2026-12-27
+
+**PASS WITH LIMITATIONS** (scoped evaluation; gate PASS). Independent source review and headless Chromium/SwiftShader checks covered REQ-0029–0030 on local development servers. At 320, 375 and 1440 px, no horizontal overflow was observed. Project 10's saved clip and poster loaded; playback started in view and paused for reduced motion. Its new section's Outfit 400/500/600 and Syne 700/800 computed weights were checked at 320 px. Project 11's hero video played, the 3D canvas mounted, the mobile menu opened, the skills link navigated and offscreen media stopped, and the concept reel advanced. Reduced motion stopped the video and reel, removed the 3D canvas and selected the still image. Forcing WebGL unavailable preserved the hero, poster and contact section without an uncaught runtime exception. Contact and newsletter demo submissions reported they were not sent or stored; no HTTP error or uncaught runtime exception was observed in the scoped normal runs. Tests used local demo configuration and did not send real messages. Configured service delivery, physical devices, GPUs, Safari, screen readers, production performance and deployment remain unverified. Security review and CI are separate.
+
+## Historical Project 10 studio evaluation metadata
+
+Run `ER-C1-P10-STUDIO-20261227`, timestamp `2026-12-27T20:37:16Z`, policy reference `N/A`, gate status `PASS`. Scoped independent review passed with limitations; see the Project 10 studio evaluation below.
 
 ## Project 10 studio — 2026-12-27
 

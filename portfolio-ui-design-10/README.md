@@ -13,3 +13,5 @@ Use Node 26, then run `npm ci`, `npm run dev`, `npm run lint`, and `npm run buil
 GSAP scroll effects and the deferred React Three Fiber scene are disabled for reduced motion or data saver; the still poster remains available. The scene and video stop when the hero is offscreen. The eight-second silent loop was procedurally animated from original generated artwork; the separately existing `hero.mp4` and `hero-poster.jpg` are preserved but unused. The locally hosted Space Grotesk font includes its SIL Open Font License in `public/fonts/space-grotesk/OFL.txt`.
 
 The site is a client-rendered single page. It does not claim server rendering, working project applications, real endorsements, or real-time data. Browser, device and deployment behavior should be verified for the target environment.
+
+The “Space between ideas” section also uses the saved silent `hero.mp4` and `hero-poster.jpg`, with offscreen and reduced-motion handling. Outfit and Syne font files include their SIL OFL notices in `src/assets/fonts/`.

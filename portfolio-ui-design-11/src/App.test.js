@@ -7,3 +7,14 @@ test("renders contact heading", () => {
   const headingElement = screen.getByRole("heading", { name: /get in touch/i });
   expect(headingElement).toBeInTheDocument();
 });
+
+test("concept reel moves forward and backward", async () => {
+  const { default: userEvent } = await import("@testing-library/user-event");
+  const user = userEvent.setup();
+  render(<App />);
+  expect(screen.getByAltText(/artwork for NOVA/i)).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: /next concept/i }));
+  expect(screen.getByAltText(/artwork for PULSE/i)).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: /previous concept/i }));
+  expect(screen.getByAltText(/artwork for NOVA/i)).toBeInTheDocument();
+});

@@ -145,6 +145,68 @@ function HeroVisual({ motion }) {
     </div>
   );
 }
+function SavedMotionSection({ motion }) {
+  const container = useRef(null);
+  const video = useRef(null);
+  useEffect(() => {
+    const node = container.current;
+    const element = video.current;
+    if (!node || !element || !("IntersectionObserver" in window)) return;
+    let visible = false;
+    const sync = () => {
+      if (motion && visible && !document.hidden) element.play().catch(() => {});
+      else if (!element.paused) element.pause();
+    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      },
+      { rootMargin: "100px" },
+    );
+    observer.observe(node);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      if (!element.paused) element.pause();
+    };
+  }, [motion]);
+  return (
+    <section
+      ref={container}
+      className="saved-motion wrap"
+      aria-labelledby="saved-motion-title"
+    >
+      <video
+        ref={video}
+        poster="/media/hero-poster.jpg"
+        muted
+        playsInline
+        loop
+        preload="none"
+        aria-hidden="true"
+      >
+        <source src="/media/hero.mp4" type="video/mp4" />
+      </video>
+      <div className="saved-motion-content">
+        <p className="eyebrow">
+          <span />
+          THE SPACE BETWEEN IDEAS
+        </p>
+        <h2 id="saved-motion-title">
+          Made to move.
+          <br />
+          <em>Made to matter.</em>
+        </h2>
+        <p>Thoughtful motion gives every detail a little more life.</p>
+        <a className="text-link" href="#contact">
+          Let’s create together <FiArrowUpRight />
+        </a>
+      </div>
+    </section>
+  );
+}
 function SectionHeading({ eyebrow, title, text }) {
   return (
     <div className="section-heading reveal">
@@ -174,35 +236,31 @@ function App() {
         const gsap = g.gsap;
         gsap.registerPlugin(s.ScrollTrigger);
         context = gsap.context(() => {
-          gsap.utils
-            .toArray(".reveal")
-            .forEach((item) =>
-              gsap.from(item, {
-                y: 24,
-                opacity: 0.7,
-                duration: 0.85,
-                ease: "power3.out",
-                scrollTrigger: { trigger: item, start: "top 90%", once: true },
-              }),
-            );
-          gsap.utils
-            .toArray(".parallax-image")
-            .forEach((item) =>
-              gsap.fromTo(
-                item,
-                { yPercent: -4 },
-                {
-                  yPercent: 4,
-                  ease: "none",
-                  scrollTrigger: {
-                    trigger: item.parentElement,
-                    start: "top bottom",
-                    end: "bottom top",
-                    scrub: 1,
-                  },
+          gsap.utils.toArray(".reveal").forEach((item) =>
+            gsap.from(item, {
+              y: 24,
+              opacity: 0.7,
+              duration: 0.85,
+              ease: "power3.out",
+              scrollTrigger: { trigger: item, start: "top 90%", once: true },
+            }),
+          );
+          gsap.utils.toArray(".parallax-image").forEach((item) =>
+            gsap.fromTo(
+              item,
+              { yPercent: -4 },
+              {
+                yPercent: 4,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: item.parentElement,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: 1,
                 },
-              ),
-            );
+              },
+            ),
+          );
         }, root);
       })
       .catch(() => {});
@@ -440,6 +498,7 @@ function App() {
             </div>
           </div>
         </section>
+        <SavedMotionSection motion={motion} />
         <section className="section process">
           <div className="wrap">
             <SectionHeading

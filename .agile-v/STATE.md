@@ -1,5 +1,7 @@
 # State: collection consolidation
 
+- Project 10 assets and Project 11 cosmic redesign (2026-12-27): Approved C1-P10-ASSETS-P11-COSMIC-20261227 (REQ-0029–0030) is implemented and independently reviewed on preview-branch from 4a90885. Node 26 lint/build/audit passed for both projects and Project 11's 13 tests passed; scoped browser and security limitations are in VALIDATION_SUMMARY.md, EVAL_RESULTS.md and SECURITY_REVIEW.md. User authorized the PR and squash-merge workflow; check CI and actual merge outcome. Project 10 PR #48 and Project 09 PR #47 were merged; prior pending-release notes below are historical.
+
 - Project 10 studio redesign (2026-12-27): Approved C1-P10-STUDIO-20261227 (REQ-0028) is implemented and independently reviewed on preview-branch based on 7994d00. See VALIDATION_SUMMARY.md, SECURITY_REVIEW.md and EVAL_RESULTS.md. Preserve the pre-existing unused fonts and media; complete the authorized PR workflow and verify CI before merging. Project 09 ticker PR #47 was squash-merged as 7994d00.
 
 - Project 09 ticker (2026-12-27): Approved C1-P09-TICKER-20261227 (REQ-0027) is implemented on preview-branch. Node 26 checks and scoped independent verification/security review passed with limitations; see VALIDATION_SUMMARY.md, EVAL_RESULTS.md and SECURITY_REVIEW.md. Next: complete the authorized PR workflow, preserving the unrelated Project 10 work.

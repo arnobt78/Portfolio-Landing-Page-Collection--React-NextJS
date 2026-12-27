@@ -1,5 +1,7 @@
 # C1 security review
 
+- Project 10 assets and Project 11 cosmic redesign (2026-12-27): Independent scoped review found no concrete new vulnerability; fresh Node 26 audits reported zero advisories for both projects. Project 11's unchanged public contact API requires deployment-side abuse controls, and its Mailchimp JSONP origin must be trusted. Real provider configuration, delivery and hosting controls were not assessed.
+
 - Project 10 studio (2026-12-27): Independent scoped review found no concrete new vulnerability. Static local assets and a fixed mailto introduce no new API or user-input trust boundary. A fresh Node 26 npm audit reported zero advisories; a targeted diff scan found no high-confidence credential patterns. Hosting/account configuration and unrelated components were not assessed.
 
 - Project 09 ticker (2026-12-27): Independent scoped review found no concrete security issue in the static text and resize lifecycle; no new trust boundary or dependency was added. A fresh Node 26 npm audit reported zero advisories. Hosting configuration and unrelated application code were outside this review.

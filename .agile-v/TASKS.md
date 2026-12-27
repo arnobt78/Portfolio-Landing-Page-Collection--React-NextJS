@@ -1,5 +1,11 @@
 # Prioritized tasks
 
+## Project 10 assets and Project 11 redesign — C1-P10-ASSETS-P11-COSMIC-20261227
+
+1. REQ-0029: Integrate the saved clip and licensed fonts in a new Project 10 section.
+2. REQ-0030: Redesign Project 11 with original visual assets and accessible motion while preserving configured contact/newsletter behavior.
+3. Validate affected projects, perform independent review and record deployment limitations.
+
 ## Project 10 studio redesign — approved C1-P10-STUDIO-20261227
 
 1. REQ-0028: Build responsive studio sections with honest demo content, local artwork and silent motion; retain existing media.
