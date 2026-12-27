@@ -9,7 +9,7 @@
 
 A modern, single-page developer portfolio built with React, Vite, and Tailwind CSS. It features a 3D hero scene (React Three Fiber), animated project showcase, tools and workflow cards, interface principles, and a contact form powered by EmailJS—ideal for learning full-stack frontend patterns and reusing sections in your own projects.
 
-- **Deployment URL:** [https://portfolio-ui-8.vercel.app/](https://portfolio-ui-8.vercel.app/) (deployment of these changes is unverified)
+- **Live Demo:** [https://portfolio-ui-8.vercel.app/](https://portfolio-ui-8.vercel.app/)
 
 ![Screenshot 2026-03-07 at 11 56 52](https://github.com/user-attachments/assets/3aa9cc89-20d2-43d9-b6cc-dbc8f0288bfe)
 ![Screenshot 2026-03-07 at 11 57 06](https://github.com/user-attachments/assets/0323a20c-780a-4ac0-9abc-2d2a83492d68)

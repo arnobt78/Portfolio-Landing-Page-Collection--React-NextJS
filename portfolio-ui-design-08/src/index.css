@@ -231,11 +231,12 @@ body {
 .rotary-dial { width: 170px; height: 170px; transform: rotateX(42deg); }
 .rotary-wheel { position: relative; width: 100%; height: 100%; border-radius: 50%; border: 2px solid #44444d; background: radial-gradient(circle, #25252b 0 30%, #111116 31% 66%, #313139 68%, #09090c 72%); box-shadow: inset 0 2px 8px #ffffff18, 0 8px 18px #0009; animation: rotary-wheel-08 8s ease-in-out infinite; }
 .rotary-number { position: absolute; width: 35px; height: 35px; display: grid; place-items: center; border-radius: 50%; background: #17171c; border: 1px solid #3b3b44; color: #d7d7dc; font-size: 13px; box-shadow: inset 0 1px 5px #000a; }
-.rotary-number-0 { top: 7%; left: 40%; }
+.rotary-number-0 { top: 7%; left: 40%; animation: rotary-press-08 8s ease-in-out infinite; }
 .rotary-number-1 { top: 29%; right: 7%; }
 .rotary-number-2 { bottom: 10%; right: 19%; }
 .rotary-number-3 { bottom: 10%; left: 19%; }
 .rotary-number-4 { top: 29%; left: 7%; }
 .rotary-hub { position: absolute; inset: 40%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #666671, #292930 55%, #101014); border: 1px solid #66666f; }
+@keyframes rotary-press-08 { 0%, 36%, 58%, 100% { transform: scale(1); box-shadow: inset 0 1px 5px #000a; } 42%, 55% { transform: scale(.88); box-shadow: inset 0 3px 8px #000, 0 0 8px #8e7bf655; } }
 @keyframes rotary-wheel-08 { 0%, 12%, 100% { transform: rotate(0); } 46%, 56% { transform: rotate(110deg); } 80% { transform: rotate(0); } }
-@media (prefers-reduced-motion: reduce) { .rotary-wheel { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .rotary-wheel, .rotary-number-0 { animation: none; } }

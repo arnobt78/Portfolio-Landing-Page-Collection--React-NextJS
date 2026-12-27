@@ -1,5 +1,11 @@
 # Prioritized tasks
 
+## Project 08 polish and Project 09 redesign — approved C1-P08-P09-SHOWCASE-20261226
+
+1. REQ-0025: Refine dial and clipboard feedback; correct live URL documentation.
+2. REQ-0026: Redesign every Project 09 section with original demo artwork, accessible GSAP motion and a deferred interactive 3D centerpiece.
+3. Run scoped Node 26 and browser checks, preserving API and navigation contracts; independent verification and publication remain separate.
+
 ## Project 08 visual polish — approved C1-P08-POLISH-20261226
 
 1. REQ-0024: Replace the flattened dial with a rotating layered dial and create cartoon versions of the existing portraits.

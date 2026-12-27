@@ -8,6 +8,8 @@ const Globe = lazy(() => import('react-globe.gl'));
 
 const About = () => {
   const [copyStatus, setCopyStatus] = useState('');
+  const copyTimer = useRef(null);
+  useEffect(() => () => window.clearTimeout(copyTimer.current), []);
   const [showGlobe, setShowGlobe] = useState(false);
   const globeContainer = useRef(null);
   const globe = useRef(null);
@@ -39,7 +41,10 @@ const About = () => {
     try {
       await navigator.clipboard.writeText('contact@arnobmahmud.com');
       setCopyStatus('Email copied.');
+      window.clearTimeout(copyTimer.current);
+      copyTimer.current = window.setTimeout(() => setCopyStatus(''), 2000);
     } catch {
+      window.clearTimeout(copyTimer.current);
       setCopyStatus('Unable to copy. Please select the email address.');
     }
   };
@@ -124,7 +129,7 @@ const About = () => {
             <div className="dial-display" aria-hidden="true">
               <div className="rotary-dial">
                 <div className="rotary-wheel">
-                  {['8', '7', '8', '9', '10'].map((number, index) => (
+                  {['8', '9', '0', '6', '7'].map((number, index) => (
                     <span className={`rotary-number rotary-number-${index}`} key={index}>{number}</span>
                   ))}
                   <span className="rotary-hub" />
@@ -136,9 +141,9 @@ const About = () => {
               <p className="grid-subtext text-center">Contact me</p>
               <button type="button" className="copy-container mx-auto" onClick={handleCopy} aria-label="Copy email address">
                 <img src={copyStatus === 'Email copied.' ? 'assets/tick.svg' : 'assets/copy.svg'} alt="" />
-                <span className="lg:text-2xl md:text-xl font-medium text-gray_gradient text-white">contact@arnobmahmud.com</span>
+                <span className="grid-subtext">contact@arnobmahmud.com</span>
               </button>
-              <p role="status" className="text-center text-white-600">{copyStatus}</p>
+              <p role="status" className={copyStatus === 'Email copied.' ? 'sr-only' : 'text-center text-white-600'}>{copyStatus}</p>
             </div>
           </div>
         </div>
