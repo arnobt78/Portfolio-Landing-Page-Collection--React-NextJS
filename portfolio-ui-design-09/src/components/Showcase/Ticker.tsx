@@ -17,6 +17,7 @@ export default function Ticker() {
     const update = () => {
       const cycleWidth = sample.getBoundingClientRect().width;
       if (!cycleWidth) return;
+      node.style.setProperty('--ticker-distance', `${cycleWidth}px`);
       setRepetitions(Math.max(1, Math.ceil(node.clientWidth / cycleWidth)));
       setReady(true);
     };

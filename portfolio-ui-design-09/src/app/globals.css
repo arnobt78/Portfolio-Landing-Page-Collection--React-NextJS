@@ -55,7 +55,7 @@ h1, h2, h3, p { margin: 0; }
 .ticker-track[data-ready="true"] { animation-play-state: running; }
 .ticker:focus .ticker-track { animation-play-state: paused; }
 @media (hover: hover) and (pointer: fine) { .ticker:hover .ticker-track { animation-play-state: paused; } }
-@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes marquee { to { transform: translateX(calc(-1 * var(--ticker-distance, 0px))); } }
 .section { padding-block: clamp(90px, 10vw, 150px); }
 .section-heading { display: flex; justify-content: space-between; gap: 50px; align-items: end; margin-bottom: 56px; }
 .section-heading h2, .approach-copy h2, .contact-section h2, .perspective-card h2 { font-size: clamp(43px, 5.2vw, 76px); line-height: 1.04; letter-spacing: -.065em; font-weight: 600; }
