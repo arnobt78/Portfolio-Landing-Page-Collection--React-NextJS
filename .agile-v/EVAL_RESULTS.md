@@ -1,19 +1,25 @@
 ---
-eval_run_id: ER-C1-P08-P09-SHOWCASE-20261227
-eval_timestamp: 2026-12-27T13:15:43Z
+eval_run_id: ER-C1-P09-TICKER-20261227
+eval_timestamp: 2026-12-27T20:02:51Z
 policy_version_ref: N/A
 eval_gate_status: PASS
 eval_gate_rationale: >-
-  Scoped independent reviews of Project 08 and Project 09 passed with limitations.
-  Project 08 clipboard behavior was tested with a mock; Project 09's mobile
-  3D canvas received emulated touch and allowed vertical scrolling. CI, live
-  deployment, physical-device and other-browser verification remain separate.
+  Scoped independent review of REQ-0027 passed with limitations. Touch users
+  without reduced motion have no direct pause control; physical devices, other
+  browsers, screen readers, CI and deployment remain unverified.
 thresholds:
-  independent_project_08_review: pass with limitations
-  independent_project_09_review: pass with limitations
+  independent_project_09_ticker_review: pass with limitations
 ---
 
 # Evaluation results
+
+## Project 09 ticker — 2026-12-27
+
+**PASS WITH LIMITATIONS** (scoped evaluation; gate PASS). Independent review inspected the ticker implementation against REQ-0027 and exercised it in headless Chrome via DevTools. Following a review finding that resizing changed the animation phase, the revised single-cycle translation was independently retested in the development server: while paused halfway through the animation, resizing through 320, 1440, 3840 and 6000 pixels and back to 320 preserved the same -326.742px transform; repeated content covered the viewport, and the measured wrap difference one millisecond before the end remained under 0.02px. Fine-pointer hover paused and leaving resumed; reduced motion disabled animation and disabling JavaScript left server-rendered text populated and paused. Keyboard focus pause was verified in the earlier production-build check and remains unchanged. This test does not establish physical-device, other-browser or screen-reader behavior. At the user's request, the visible pause button was removed; touch users without reduced-motion preference have no direct pause control, a potential accessibility limitation. Security review, CI and deployment are separate gates.
+
+## Historical Projects 08 and 09 showcase evaluation metadata
+
+Run `ER-C1-P08-P09-SHOWCASE-20261227`, timestamp `2026-12-27T13:15:43Z`, policy reference `N/A`, gate status `PASS`. Independent Project 08 and 09 reviews passed with limitations. CI, live deployment, physical-device and other-browser verification remained separate.
 
 ## Projects 08 and 09 showcase — 2026-12-27
 

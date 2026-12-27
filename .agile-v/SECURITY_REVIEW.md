@@ -1,5 +1,7 @@
 # C1 security review
 
+- Project 09 ticker (2026-12-27): Independent scoped review found no concrete security issue in the static text and resize lifecycle; no new trust boundary or dependency was added. A fresh Node 26 npm audit reported zero advisories. Hosting configuration and unrelated application code were outside this review.
+
 - Projects 08/09 showcase (2026-12-27): Independent security review found no new concrete blocking issue. Node 26 lockfile audits reported zero vulnerabilities in both projects. Project 09 retains local-only image optimization and its local Space Grotesk font includes its OFL license. Project 08's existing browser-visible EmailJS identifiers still require provider-side abuse controls; live configuration and delivery were not verified.
 
 - Project 08 visual polish (2026-12-26): Independent review found no new concrete blocking security issue. Node 26 lockfile audit reported zero vulnerabilities. The existing EmailJS public configuration depends on provider-side abuse controls; live delivery, provider configuration and external globe/font availability were not tested. No external service or deployment settings were changed.

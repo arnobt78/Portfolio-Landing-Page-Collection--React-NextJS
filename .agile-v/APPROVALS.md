@@ -1,5 +1,7 @@
 # Approvals
 
+- 2026-12-27: User approved the Project 09 seamless ticker plan and preview-branch recreation under C1-P09-TICKER-20261227 (REQ-0027), including verification, PR, squash merge and branch cleanup.
+
 - 2026-12-26: User approved the Project 08 polish and Project 09 redesign plan, including recreation of preview-branch, under C1-P08-P09-SHOWCASE-20261226 (REQ-0025–0026); publication is separate.
 
 - 2026-12-26: User approved Project 08 visual polish and recreation of preview-branch under C1-P08-POLISH-20261226 (REQ-0024); publication remains separate.

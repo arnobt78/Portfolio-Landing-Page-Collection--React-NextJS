@@ -28,3 +28,4 @@
 | REQ-0024 | Polish Project 08 rotary dial, cartoon portrait tiles and animated humanoid workflow scene. | Verify desktop/mobile rendering, animation and interaction, reduced motion, asset failures and accessible fallbacks. |
 | REQ-0025 | Refine Project 08 dial, copy feedback and live URL documentation. | Verify dial sequencing, clipboard success/reset/failure, reduced motion and documentation. |
 | REQ-0026 | Redesign Project 09 as an accessible animated demo showcase with dimensional artwork and interactive 3D. | Verify server content, responsive motion, 3D fallbacks, navigation, demo content and deployment readiness. |
+| REQ-0027 | Make Project 09’s decorative ticker seamless at different viewport widths and pause on pointer hover or keyboard focus, with reduced-motion support. | Check looping and resize at mobile, desktop and wide widths; verify hover, focus, reduced motion and disabled JavaScript. |
