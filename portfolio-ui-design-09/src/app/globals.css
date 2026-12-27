@@ -46,12 +46,15 @@ h1, h2, h3, p { margin: 0; }
 .visual-corner-top { top: 24px; left: 25px; }.visual-corner-bottom { bottom: 24px; left: 25px; display: flex; align-items: center; gap: 8px; }
 .visual-index { position: absolute; right: 24px; bottom: 24px; font-size: 11px; letter-spacing: .1em; color: #f4efff; pointer-events: none; }.visual-index span { color: #8d879d; }
 .ticker { position: relative; overflow: hidden; border-block: 1px solid var(--line); background: #12111b; padding: 18px 0; }
-.ticker-track { width: max-content; color: #b8b2ca; font-size: 10px; font-weight: 700; letter-spacing: .19em; animation: marquee 35s linear infinite; }
-.ticker-track span { color: #9a80db; margin-inline: 32px; font-size: 15px; }
-.ticker-track { animation-play-state: paused; }
-.ticker-track[data-ready="true"][data-paused="false"] { animation-play-state: running; }
-.ticker-toggle { position: absolute; right: 0; top: 0; height: 100%; padding: 0 20px 0 40px; border: 0; color: #d7d0e7; background: linear-gradient(90deg, transparent, #12111b 30%); font: inherit; font-size: 11px; cursor: pointer; }
-.ticker-toggle:focus-visible { outline-offset: -4px; }
+.ticker:focus-visible { outline: 2px solid var(--cyan); outline-offset: -3px; }
+.ticker-track { display: flex; width: max-content; color: #b8b2ca; font-size: 10px; font-weight: 700; letter-spacing: .19em; animation: marquee 35s linear infinite paused; }
+.ticker-segment { display: flex; flex: 0 0 auto; align-items: center; white-space: nowrap; }
+.ticker-cycle { display: inline-flex; flex: 0 0 auto; align-items: center; }
+.ticker-item { display: inline-flex; align-items: center; }
+.ticker-separator { color: #9a80db; margin-inline: 32px; font-size: 15px; }
+.ticker-track[data-ready="true"] { animation-play-state: running; }
+.ticker:focus .ticker-track { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) { .ticker:hover .ticker-track { animation-play-state: paused; } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .section { padding-block: clamp(90px, 10vw, 150px); }
 .section-heading { display: flex; justify-content: space-between; gap: 50px; align-items: end; margin-bottom: 56px; }
@@ -78,4 +81,4 @@ h1, h2, h3, p { margin: 0; }
 @media (max-width: 1000px) { .shell { width: min(100% - 64px, 1360px); }.hero { min-height: auto; }.hero-visual { min-height: 480px; }.skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }.hero-note { margin-top: 45px; } }
 @media (max-width: 800px) { .shell { width: min(100% - 40px, 1360px); }.site-header { min-height: 88px; flex-wrap: wrap; padding-block: 18px; gap: 18px; }.main-nav { order: 3; width: 100%; justify-content: space-between; }.header-contact { padding: 10px 14px; }.hero { grid-template-columns: 1fr; padding-block: 65px 70px; gap: 40px; }.hero h1 { font-size: clamp(57px, 11vw, 90px); }.hero-visual { min-height: 440px; }.visual-corner-bottom { display: none; }.section-heading { align-items: start; flex-direction: column; gap: 25px; }.projects-grid { gap: 50px 20px; }.approach-section { grid-template-columns: 1fr; }.contact-section { align-items: start; flex-direction: column; }.hero-note { margin-top: 45px; } }
 @media (max-width: 560px) { .hero-visual { min-height: 345px; }.hero-actions { gap: 20px; }.projects-grid, .skills-grid { grid-template-columns: 1fr; }.project-image { aspect-ratio: 1.25; }.skill-card { min-height: 220px; }.skill-card h3 { margin-top: 35px; }.perspective-star { opacity: .5; right: 2%; }.contact-email { gap: 7px; }.footer { align-items: flex-start; }.footer p { width: 100%; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; }.ticker-track { animation: none; }.ticker-toggle { display: none; }.project-image img, .project-arrow, .skill-card, .button-primary { transition: none; }.skill-card:hover, .button-primary:hover, .project-card:hover .project-image img, .project-card:hover .project-arrow { transform: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; }.ticker-track { animation: none; }.project-image img, .project-arrow, .skill-card, .button-primary { transition: none; }.skill-card:hover, .button-primary:hover, .project-card:hover .project-image img, .project-card:hover .project-arrow { transform: none; } }

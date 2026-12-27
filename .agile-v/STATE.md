@@ -1,5 +1,7 @@
 # State: collection consolidation
 
+- Project 09 ticker (2026-12-27): Approved C1-P09-TICKER-20261227 (REQ-0027) is implemented on preview-branch. Node 26 checks and scoped independent verification/security review passed with limitations; see VALIDATION_SUMMARY.md, EVAL_RESULTS.md and SECURITY_REVIEW.md. Next: complete the authorized PR workflow, preserving the unrelated Project 10 work.
+
 - Projects 08/09 showcase (2026-12-27): Scoped verification is complete with limitations. See APPROVALS.md, VALIDATION_SUMMARY.md, EVAL_RESULTS.md and SECURITY_REVIEW.md. Next: verify CI and complete the authorized PR and branch cleanup.
 
 - Project 08 visual polish (2026-12-26): User approved C1-P08-POLISH-20261226 (REQ-0024) and recreation of `preview-branch` from main. Dial, cartoon portraits and deferred rigged developer model are independently verified locally with limitations. Node 26 and scoped Chromium evidence is in VALIDATION_SUMMARY.md; the scoped independent evaluation and security review are recorded in EVAL_RESULTS.md and SECURITY_REVIEW.md. The user authorized PR, squash merge and branch cleanup; verify CI and actual GitHub outcomes.

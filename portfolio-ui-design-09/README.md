@@ -9,7 +9,7 @@ The project cards are illustrative concept studies, not claims about delivered c
 ## Features
 
 - Server-rendered page content with responsive work, expertise, approach and contact sections.
-- GSAP scroll reveals and parallax, with reduced-motion support and visible content when JavaScript is unavailable.
+- GSAP scroll reveals and parallax, with reduced-motion support and visible content when JavaScript is unavailable. The decorative ticker pauses on pointer hover or keyboard focus; reduced motion and disabled JavaScript keep it still.
 - A client-only React Three Fiber scene that loads near the viewport. The hero artwork remains visible when reduced motion is enabled or WebGL is unavailable.
 - Local generated artwork served through Next.js Image, with remote image optimization disabled.
 - Space Grotesk is stored locally under the SIL Open Font License; see `public/fonts/space-grotesk/OFL.txt`.

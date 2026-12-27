@@ -1,5 +1,10 @@
 # Prioritized tasks
 
+## Project 09 seamless ticker — approved C1-P09-TICKER-20261227
+
+1. REQ-0027: Add viewport-filling repeated segments with hover/focus pause and accessible motion fallbacks.
+2. Verify responsive behavior, accessibility, build and security; publish through the authorized PR workflow after applicable gates.
+
 ## Project 08 polish and Project 09 redesign — approved C1-P08-P09-SHOWCASE-20261226
 
 1. REQ-0025: Refine dial and clipboard feedback; correct live URL documentation.
