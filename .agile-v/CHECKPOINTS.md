@@ -2,6 +2,7 @@
 
 | Checkpoint | Status | Resume token | Required decision |
 | --- | --- | --- | --- |
+| Project 10 studio redesign | APPROVED | C1-P10-STUDIO-20261227 | User approved the scoped plan and subsequent verification/release workflow. |
 | Project 08 showcase continuation | APPROVED | C1-P08-SHOWCASE-20261226 | User approved the continuation plan on 2026-12-26. |
 | Project 08 visual polish | APPROVED | C1-P08-POLISH-20261226 | User approved the scoped plan and recreation of preview-branch. |
 | Project 08 and 09 showcase | APPROVED | C1-P08-P09-SHOWCASE-20261226 | User approved scoped implementation and preview-branch recreation. |

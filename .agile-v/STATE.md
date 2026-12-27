@@ -1,5 +1,7 @@
 # State: collection consolidation
 
+- Project 10 studio redesign (2026-12-27): Approved C1-P10-STUDIO-20261227 (REQ-0028) is implemented and independently reviewed on preview-branch based on 7994d00. See VALIDATION_SUMMARY.md, SECURITY_REVIEW.md and EVAL_RESULTS.md. Preserve the pre-existing unused fonts and media; complete the authorized PR workflow and verify CI before merging. Project 09 ticker PR #47 was squash-merged as 7994d00.
+
 - Project 09 ticker (2026-12-27): Approved C1-P09-TICKER-20261227 (REQ-0027) is implemented on preview-branch. Node 26 checks and scoped independent verification/security review passed with limitations; see VALIDATION_SUMMARY.md, EVAL_RESULTS.md and SECURITY_REVIEW.md. Next: complete the authorized PR workflow, preserving the unrelated Project 10 work.
 
 - Projects 08/09 showcase (2026-12-27): Scoped verification is complete with limitations. See APPROVALS.md, VALIDATION_SUMMARY.md, EVAL_RESULTS.md and SECURITY_REVIEW.md. Next: verify CI and complete the authorized PR and branch cleanup.

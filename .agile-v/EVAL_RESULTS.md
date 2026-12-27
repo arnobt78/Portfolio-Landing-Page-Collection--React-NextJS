@@ -1,17 +1,24 @@
 ---
-eval_run_id: ER-C1-P09-TICKER-20261227
-eval_timestamp: 2026-12-27T20:02:51Z
+eval_run_id: ER-C1-P10-STUDIO-20261227
+eval_timestamp: 2026-12-27T20:37:16Z
 policy_version_ref: N/A
 eval_gate_status: PASS
 eval_gate_rationale: >-
-  Scoped independent review of REQ-0027 passed with limitations. Touch users
-  without reduced motion have no direct pause control; physical devices, other
-  browsers, screen readers, CI and deployment remain unverified.
+  Scoped independent review of REQ-0028 passed with limitations. Physical
+  devices, other browsers, screen readers, CI and deployment remain unverified.
 thresholds:
-  independent_project_09_ticker_review: pass with limitations
+  independent_project_10_studio_review: pass with limitations
 ---
 
 # Evaluation results
+
+## Project 10 studio — 2026-12-27
+
+**PASS WITH LIMITATIONS** (scoped evaluation; gate PASS). Independent review inspected the React motion, media and navigation implementation and exercised the development server in headless Chrome with SwiftShader. At 320, 375 and 1440 px, no horizontal overflow was observed and local concept artwork loaded. At 375 px the menu opened and closed with `aria-expanded` updated; selecting Expertise navigated to `#skills`, scrolled to its target, paused the offscreen video and removed the 3D canvas. The hero video played when in view; the canvas was a pointer hit target in the 375 and 1440 px checks. Forced WebGL failure left the hero and poster visible without an uncaught runtime exception. Live reduced-motion emulation removed the canvas, paused video, disabled the marquee animation and selected the static GIF alternative. The explicit marquee button switched between paused and running states; a fresh page reload showed no HTTP errors or uncaught runtime exceptions. This does not establish physical-device, actual touch gesture, physical GPU, Safari, screen-reader, performance or production deployment behavior. Security review and CI are separate gates.
+
+## Historical Project 09 ticker evaluation metadata
+
+Run `ER-C1-P09-TICKER-20261227`, timestamp `2026-12-27T20:02:51Z`, policy reference `N/A`, gate status `PASS`. Scoped ticker review passed with limitations, including no dedicated touch pause control without reduced motion.
 
 ## Project 09 ticker — 2026-12-27
 

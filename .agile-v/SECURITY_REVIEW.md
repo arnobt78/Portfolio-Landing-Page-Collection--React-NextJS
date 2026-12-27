@@ -1,5 +1,7 @@
 # C1 security review
 
+- Project 10 studio (2026-12-27): Independent scoped review found no concrete new vulnerability. Static local assets and a fixed mailto introduce no new API or user-input trust boundary. A fresh Node 26 npm audit reported zero advisories; a targeted diff scan found no high-confidence credential patterns. Hosting/account configuration and unrelated components were not assessed.
+
 - Project 09 ticker (2026-12-27): Independent scoped review found no concrete security issue in the static text and resize lifecycle; no new trust boundary or dependency was added. A fresh Node 26 npm audit reported zero advisories. Hosting configuration and unrelated application code were outside this review.
 
 - Projects 08/09 showcase (2026-12-27): Independent security review found no new concrete blocking issue. Node 26 lockfile audits reported zero vulnerabilities in both projects. Project 09 retains local-only image optimization and its local Space Grotesk font includes its OFL license. Project 08's existing browser-visible EmailJS identifiers still require provider-side abuse controls; live configuration and delivery were not verified.
