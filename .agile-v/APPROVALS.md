@@ -1,5 +1,7 @@
 # Approvals
 
+- 2026-12-27: User approved C1-P10-STUDIO-20261227 (REQ-0028), including the dark emerald demo, labeled concepts and sample testimonials, original silent loop, preservation of existing media, and recreation of preview-branch after Project 09 release. The user subsequently requested verification and the PR release workflow.
+
 - 2026-12-27: User approved the Project 09 seamless ticker plan and preview-branch recreation under C1-P09-TICKER-20261227 (REQ-0027), including verification, PR, squash merge and branch cleanup.
 
 - 2026-12-26: User approved the Project 08 polish and Project 09 redesign plan, including recreation of preview-branch, under C1-P08-P09-SHOWCASE-20261226 (REQ-0025–0026); publication is separate.

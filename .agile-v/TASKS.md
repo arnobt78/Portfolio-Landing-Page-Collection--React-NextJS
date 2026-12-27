@@ -1,5 +1,10 @@
 # Prioritized tasks
 
+## Project 10 studio redesign — approved C1-P10-STUDIO-20261227
+
+1. REQ-0028: Build responsive studio sections with honest demo content, local artwork and silent motion; retain existing media.
+2. Verify motion preferences, 3D fallback, navigation, responsive rendering, accessibility, build and security; independently review before authorized release.
+
 ## Project 09 seamless ticker — approved C1-P09-TICKER-20261227
 
 1. REQ-0027: Add viewport-filling repeated segments with hover/focus pause and accessible motion fallbacks.
