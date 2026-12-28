@@ -1,5 +1,10 @@
 # Prioritized tasks
 
+## Project 12 workshop redesign — C1-P12-WORKSHOP-20261228
+
+1. REQ-0034: Implemented responsive blueprint workshop, original media, motion and frontend-only contact.
+2. Scoped local checks and independent browser review completed with limitations; see VALIDATION_SUMMARY.md and EVAL_RESULTS.md. Publication and complete all-21 comparison remain separate.
+
 ## Project 11 frontend-only forms — C1-P11-FRONTEND-20261228
 
 1. REQ-0033: Remove SMTP and provider submission paths; retain truthful local-only form demos.

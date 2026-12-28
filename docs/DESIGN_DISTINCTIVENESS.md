@@ -7,8 +7,9 @@ Each project in this collection is intended to showcase a recognizably different
 - **09 — Creative Index:** warm ivory editorial magazine, serif masthead, paper collage, asymmetric article layouts, cobalt and orange accents.
 - **10 — Studio 10:** dark emerald cinematic studio with dimensional glass artwork.
 - **11 — Arnob.exe:** pastel retro desktop, window chrome, folder cards, toy-like computer art and interface-inspired interactions.
+- **12 — Creative Workshop:** warm drafting paper, cobalt technical grids, terracotta objects, diagram annotations and gallery-style concept studies. Its blueprint workshop layout differs from 09’s magazine masthead and collage, 10’s dark glass studio and 11’s desktop windows.
 
-Project 10's existing saved media and font work is included in open PR #49. Projects 09 and 11 are being redesigned locally on the same branch and are not represented by the current remote PR head until separately published.
+The 09 and 11 redesigns were integrated on main before the Project 12 work. The Project 12 direction is currently local to the development branch.
 
 ## Comparison coverage (2026-12-28)
 

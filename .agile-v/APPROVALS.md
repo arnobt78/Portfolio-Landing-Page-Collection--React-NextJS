@@ -1,5 +1,9 @@
 # Approvals
 
+- 2026-12-28: User authorized Project 12 deep verification, security review, push, PR and squash merge into main, followed by cleanup of the integrated preview branch. Deployment status remains subject to actual checks.
+
+- 2026-12-28: User approved C1-P12-WORKSHOP-20261228 (REQ-0034), including recreation of preview-branch and the blueprint/gallery/tactile design. Publication remains separate.
+
 - 2026-12-27: User approved C1-P09-P11-DISTINCT-20261227 (REQ-0031–0032): light editorial Project 09, retro desktop Project 11 and local-only work on preview-branch. Preserve Project 10 and keep PR #49 unmerged.
 
 - 2026-12-27: User requested final verification and security review and authorized the preview-branch push, PR, squash merge and branch cleanup for REQ-0029–0030.

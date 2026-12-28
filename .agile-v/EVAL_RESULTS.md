@@ -1,21 +1,33 @@
 ---
-eval_run_id: ER-C1-P11-FRONTEND-20261228
-eval_timestamp: 2026-12-28T13:52:11Z
+eval_run_id: ER-C1-P12-WORKSHOP-20261228
+eval_timestamp: 2026-12-28T19:20:29Z
 policy_version_ref: N/A
 eval_gate_status: PASS
 eval_gate_rationale: >-
-  Scoped independent behavior checks of REQ-0031–0033 passed with limitations.
-  The user deferred the incomplete all-21 visual comparison under C1-P11-FRONTEND-20261228;
-  security, CI, deployment, physical devices, Safari and screen readers are separate.
+  Independent scoped verification of REQ-0034 passed with limitations, reusing
+  still-applicable browser evidence and adding independent release source review.
+  A complete visual comparison against all 21 projects, hardware WebGL, physical
+  devices, Safari, screen readers, CI and production deployment remain unverified.
 thresholds:
-  independent_project_09_11_behavior: pass with limitations
-  project_11_frontend_only_forms: pass with limitations
-  collection_wide_visual_comparison: waived by user; deferred, not completed
+  independent_project_12_behavior: pass with limitations
+  frontend_only_contact_security: pass within reviewed source scope
+  complete_collection_visual_comparison: incomplete; not claimed
+  hardware_webgl_and_live_deployment: not verified
 ---
 
 # Evaluation results
 
+## Project 12 creative workshop — 2026-12-28
+
+Independent follow-up inspected the data-saver change listener and cleanup and reviewed its false-to-true-to-false regression test; no blocking issue found. The test does not directly exercise hardware video or canvas teardown.
+
+Independent follow-up checked the existing local variable WOFF2 font change in the production preview at 320px: no horizontal overflow, normal/bold font faces loaded, and the heading, menu and card layout remained intact. Physical devices and Safari were not tested.
+
+**Scoped independent behavior PASS WITH LIMITATIONS** for REQ-0034. An independent reviewer inspected the local-only form and exercised headless Chromium at 320, 375 and 1440 px: mobile menu and anchor, concept viewer including all three images, demo form, reduced motion, motion pause, and disabled-GPU fallback. No horizontal overflow or failed network events were observed in the checked scenarios. The reviewer found noisy failed WebGL initialization; a WebGL2 availability check was added before mounting the optional scene and the fallback was rechecked. This does not establish hardware WebGL behavior, other browsers, physical devices, screen-reader results, live deployment, CI, or a full visual comparison against all 21 projects. The current front matter records the scoped Project 12 evaluation; its PASS does not establish the unverified items or authorize a deployment.
+
 ## Project 11 frontend-only forms — 2026-12-28
+
+Historical evaluation metadata: `ER-C1-P11-FRONTEND-20261228`, 2026-12-28T13:52:11Z, gate status `PASS`; this run covered REQ-0031–0033 only.
 
 **PASS WITH LIMITATIONS** for scoped independent verification of REQ-0033. Source inspection found that both form handlers prevent default submission and provide local demo feedback, without provider calls; the server and its dependencies are removed. A headless Chromium test exercised actual browser submissions against both the normal production preview and a production rebuild supplied with synthetic legacy contact and Mailchimp environment values. Empty forms failed native validation and showed no success status. Valid submissions preserved the entered values and explicitly reported that data was not sent or stored. Network instrumentation observed zero requests following either form submission and no uncaught exceptions. No real third-party provider was contacted. The requested all-21 visual comparison was explicitly deferred under approval `C1-P11-FRONTEND-20261228`; it is waived for this evaluation and remains incomplete. Physical devices, Safari, screen readers, CI and deployment are separate limitations.
 
