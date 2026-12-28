@@ -1,5 +1,7 @@
 # C1 security review
 
+- Project 13 polish (2026-12-28, REQ-0035–0036): Independent scoped security review found no blocking vulnerability in the changed frontend. Contact validates and updates local demo state without provider calls or storage; the EmailJS dependency and provider environment reads are removed. A fresh Node 26 npm audit found zero vulnerabilities. Existing Google Fonts requests and placeholder Google destinations remain external dependencies; hosting/provider controls and unrelated projects were not assessed.
+
 - Project 12 workshop (2026-12-28, REQ-0034): Independent scoped source review found no blocking security issue. The demo form prevents submission and does not store or transmit input; fixed local assets and links are used, and the EmailJS dependency is removed. A fresh Node 26 npm audit reported zero advisories. Hosting settings, provider accounts and unrelated applications were not assessed.
 
 - Project 11 frontend-only decision (2026-12-28, REQ-0033): Independent review verified that both forms prevent default submission, only update local state and do not read provider configuration or call fetch, XHR, beacon or JSONP. The server, example backend configuration and direct SMTP/provider dependencies were removed. Focused configured-environment tests passed (4 tests); fresh full npm audit reported zero advisories. The earlier SMTP abuse finding below is historical for the removed server. Production hosting remains unverified.

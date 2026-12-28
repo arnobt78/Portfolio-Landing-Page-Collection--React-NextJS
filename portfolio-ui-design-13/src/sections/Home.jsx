@@ -1,10 +1,11 @@
+import useReducedMotionPreference from "../hooks/useReducedMotionPreference";
 /**
  * Home: hero section with typing effect (roles cycle), avatar, CTAs, and social links.
  * forwardRef allows parent to pass a ref (e.g. for scroll or measurements). ParticleBackground + gradient blobs for atmosphere.
  */
 import React, { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
-import avatar from "../assets/avator.png";
+import avatar from "../assets/avatar-optimized.webp";
 import { FaXTwitter, FaLinkedinIn, FaGithub } from "react-icons/fa6";
 import { FaYoutube, FaInstagram } from "react-icons/fa6";
 import ParticleBackground from "../components/ParticlesBackground";
@@ -56,12 +57,14 @@ const Home = React.forwardRef((props, ref) => {
     () => ["Software Developer", "Web Developer", "Content Creator"],
     [],
   );
+  const reducedMotion = useReducedMotionPreference();
   const [index, setIndex] = useState(0);       /* which role string is active */
   const [subIndex, setSubIndex] = useState(0); /* current character index within that string */
   const [deleting, setDeleting] = useState(false); /* true when backspacing */
 
   /* Typing effect: type forward, pause at end, then delete and switch to next role in cycle. */
   useEffect(() => {
+    if (reducedMotion) return;
     const current = roles[index];
     let pause;
     const timeout = setTimeout(
@@ -78,7 +81,7 @@ const Home = React.forwardRef((props, ref) => {
       deleting ? 40 : 60,
     ); // original typing speed
     return () => { clearTimeout(timeout); clearTimeout(pause); };
-  }, [subIndex, deleting, index, roles]);
+  }, [subIndex, deleting, index, roles, reducedMotion]);
 
   return (
     <section
@@ -130,9 +133,9 @@ const Home = React.forwardRef((props, ref) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.6 }}
             >
-              <span>{roles[index].substring(0, subIndex)}</span>
+              <span>{reducedMotion ? roles[0] : roles[index].substring(0, subIndex)}</span>
               <span
-                className="inline-block w-[2px] ml-1 bg-white animate-pulse align-middle"
+                className="motion-reduce:hidden inline-block w-[2px] ml-1 bg-white animate-pulse align-middle"
                 style={{ height: "1em" }}
               />
             </motion.div>

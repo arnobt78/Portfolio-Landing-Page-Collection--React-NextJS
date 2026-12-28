@@ -75,3 +75,16 @@ body,
     overflow-x: clip;
   }
 }
+
+/* Shared visual polish retains the existing black, cyan and emerald palette. */
+.polish-card { transition: border-color .3s ease, box-shadow .3s ease; }
+.polish-card:hover { border-color: rgba(28,216,210,.48); box-shadow: 0 16px 42px rgba(0,191,143,.16); }
+.about-portrait img { transition: transform .7s cubic-bezier(.22,1,.36,1); }
+.about-portrait:hover img { transform: scale(1.035); }
+:focus-visible { outline: 2px solid #5eead4; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .animated-gradient, .animate-pulse, .floating-card { animation: none !important; }
+  .about-portrait img, .polish-card { transition: none; }
+  .about-portrait:hover img { transform: none; }
+}
