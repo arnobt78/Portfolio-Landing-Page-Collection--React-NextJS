@@ -1,29 +1,37 @@
 ---
-eval_run_id: ER-C1-P12-WORKSHOP-20261228
-eval_timestamp: 2026-12-28T19:20:29Z
+eval_run_id: ER-C1-P13-POLISH-20261228
+eval_timestamp: 2026-12-28T20:16:33Z
 policy_version_ref: N/A
 eval_gate_status: PASS
 eval_gate_rationale: >-
-  Independent scoped verification of REQ-0034 passed with limitations, reusing
-  still-applicable browser evidence and adding independent release source review.
-  A complete visual comparison against all 21 projects, hardware WebGL, physical
-  devices, Safari, screen readers, CI and production deployment remain unverified.
+  Independent scoped verification of REQ-0035 and REQ-0036 passed with limitations.
+  Physical devices, Safari, screen readers, real audio playback, CI and production
+  deployment of this revision are not established by this evaluation.
 thresholds:
-  independent_project_12_behavior: pass with limitations
-  frontend_only_contact_security: pass within reviewed source scope
-  complete_collection_visual_comparison: incomplete; not claimed
-  hardware_webgl_and_live_deployment: not verified
+  project_13_browser_behavior: pass with limitations
+  frontend_only_contact: pass within reviewed scope
+  accessibility_and_physical_devices: partial; not fully assessed
+  ci_and_deployment: not verified
 ---
 
 # Evaluation results
 
+## Project 13 polish — 2026-12-28
+
+Independent static follow-up confirmed the initial black background and white text are present in both source and production HTML. Rendering with deliberately stalled JavaScript or CSS was not exercised.
+
+**Scoped independent behavior PASS WITH LIMITATIONS** for REQ-0035–0036. Independent Chromium production-preview checks at 320, 375 and 1440 px covered seven section anchors, mobile navigation open/close and focus, About artwork, footer sizing, directional testimonial entry and final visibility, and normal/reduced-motion layouts. Live reduced-motion changes were checked in both directions: Projects and Experience switch between scroll-driven and static layouts; the role typing stops with a full label and hidden caret under reduced motion. A valid contact demo submission preserved the input, displayed truthful feedback and triggered zero new network requests. Optimized hero, About, contact, testimonial and mobile project images loaded. No uncaught exceptions, failed requests or console errors were observed in the checked scenarios. An independent source check confirmed the provider call was removed. The music player was not actually played, and physical devices, Safari, screen readers, CI and deployment of this revision remain unverified. A complete visual comparison across the collection was not performed.
+
+
 ## Project 12 creative workshop — 2026-12-28
+
+Historical evaluation metadata: `ER-C1-P12-WORKSHOP-20261228`, 2026-12-28T19:20:29Z, scoped gate status `PASS`; this run covered REQ-0034.
 
 Independent follow-up inspected the data-saver change listener and cleanup and reviewed its false-to-true-to-false regression test; no blocking issue found. The test does not directly exercise hardware video or canvas teardown.
 
 Independent follow-up checked the existing local variable WOFF2 font change in the production preview at 320px: no horizontal overflow, normal/bold font faces loaded, and the heading, menu and card layout remained intact. Physical devices and Safari were not tested.
 
-**Scoped independent behavior PASS WITH LIMITATIONS** for REQ-0034. An independent reviewer inspected the local-only form and exercised headless Chromium at 320, 375 and 1440 px: mobile menu and anchor, concept viewer including all three images, demo form, reduced motion, motion pause, and disabled-GPU fallback. No horizontal overflow or failed network events were observed in the checked scenarios. The reviewer found noisy failed WebGL initialization; a WebGL2 availability check was added before mounting the optional scene and the fallback was rechecked. This does not establish hardware WebGL behavior, other browsers, physical devices, screen-reader results, live deployment, CI, or a full visual comparison against all 21 projects. The current front matter records the scoped Project 12 evaluation; its PASS does not establish the unverified items or authorize a deployment.
+**Scoped independent behavior PASS WITH LIMITATIONS** for REQ-0034. An independent reviewer inspected the local-only form and exercised headless Chromium at 320, 375 and 1440 px: mobile menu and anchor, concept viewer including all three images, demo form, reduced motion, motion pause, and disabled-GPU fallback. No horizontal overflow or failed network events were observed in the checked scenarios. The reviewer found noisy failed WebGL initialization; a WebGL2 availability check was added before mounting the optional scene and the fallback was rechecked. This does not establish hardware WebGL behavior, other browsers, physical devices, screen-reader results, live deployment, CI, or a full visual comparison against all 21 projects. That scoped Project 12 PASS did not establish its unverified items or authorize a deployment.
 
 ## Project 11 frontend-only forms — 2026-12-28
 

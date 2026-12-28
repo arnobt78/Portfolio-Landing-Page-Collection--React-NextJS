@@ -1,3 +1,4 @@
+import useReducedMotionPreference from "../hooks/useReducedMotionPreference";
 /**
  * Projects: scroll-driven project showcase. Section height = N * 100vh (one screen per project).
  * useScroll + thresholds drive activeIndex; sticky content shows one project at a time with AnimatePresence for title.
@@ -12,8 +13,8 @@ import img1 from "../assets/img1.JPG";
 import img2 from "../assets/img2.JPG";
 import img3 from "../assets/img3.JPG";
 import photo1 from "../assets/photo1.JPG";
-import photo2 from "../assets/photo2.PNG";
-import photo3 from "../assets/photo3.png";
+import photo2 from "../assets/photo2-optimized.webp";
+import photo3 from "../assets/photo3-optimized.webp";
 
 const MH3 = motion.h3;
 // Shortcut for <motion.h3> for easier typing
@@ -42,6 +43,7 @@ const useIsMobile = (query = "(max-width: 639px)") => {
 
 export default function Projects() {
   const isMobile = useIsMobile();
+  const reducedMotion = useReducedMotionPreference();
   // Detect if the user is on a mobile screen
 
   // 🔹 List of project objects (dynamic images based on screen size)
@@ -98,6 +100,15 @@ export default function Projects() {
 
   const activeProject = projects[activeIndex];
   // Currently displayed project
+
+  if (reducedMotion) return (
+    <section id="projects" className="bg-[#0d4d3d] px-6 py-24 text-white">
+      <h2 className="mb-12 text-center text-3xl font-semibold">My Work</h2>
+      <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2">
+        {projects.map((project) => <article key={project.title} className="polish-card overflow-hidden rounded-xl border border-white/15 bg-black/20"><img src={project.image} alt={project.title} loading="lazy" className="aspect-video w-full object-cover" /><div className="p-6"><h3 className="text-2xl font-semibold">{project.title}</h3><a href={project.link} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block rounded-lg bg-white px-5 py-3 font-semibold text-black" aria-label={`View ${project.title}`}>View Project</a></div></article>)}
+      </div>
+    </section>
+  );
 
   return (
     <section

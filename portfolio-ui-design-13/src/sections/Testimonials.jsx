@@ -1,3 +1,4 @@
+import useReducedMotionPreference from "../hooks/useReducedMotionPreference";
 /**
  * Testimonials: grid of cards (avatar, quote, name, role). Data in testimonials array;
  * each card uses whileInView for staggered fade-in. Replace images and copy for your own testimonials.
@@ -6,10 +7,10 @@
 import React from "react";
 
 // Importing image assets for the testimonials section
-import m1 from "../assets/m1.PNG"; // Male testimonial image 1
-import m2 from "../assets/m2.PNG"; // Male testimonial image 2
-import w1 from "../assets/w1.PNG"; // Female testimonial image 1
-import w2 from "../assets/w2.PNG"; // Female testimonial image 2
+import m1 from "../assets/testimonial-m1.webp"; // Male testimonial image 1
+import m2 from "../assets/testimonial-m2.webp"; // Male testimonial image 2
+import w1 from "../assets/testimonial-w1.webp"; // Female testimonial image 1
+import w2 from "../assets/testimonial-w2.webp"; // Female testimonial image 2
 
 // Importing Framer Motion for smooth animations
 import { motion } from "framer-motion";
@@ -52,6 +53,8 @@ const testimonials = [
 
 // Functional component for Testimonials section
 function Testimonials() {
+  const reduced = useReducedMotionPreference();
+  const directions = [[-42, -32], [42, -32], [-42, 32], [42, 32]];
   return (
     // Section wrapper with styling
     <section
@@ -61,25 +64,27 @@ function Testimonials() {
     >
       {/* Animated Section Title */}
       <MH2
-        initial={{ opacity: 0, y: -50 }} // Start invisible & slightly above
-        animate={{ opacity: 1, y: 0 }} // Fade in & slide down
+        initial={reduced ? false : { opacity: 0, y: -25 }}
+        whileInView={{ opacity: 1, y: 0 }} // Fade in when visible
         transition={{ duration: 0.6 }} // Animation duration is 0.6s
         className="text-4xl font-bold mb-16" // Styling for title
       >
         What People Say
       </MH2>
 
+      <p className="-mt-10 mb-12 max-w-xl text-center text-sm text-gray-400">Sample testimonials shown for this portfolio demo.</p>
       {/* Grid for all testimonial cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-10 max-w-6xl w-full">
         {/* Looping through testimonials array to create each card */}
         {testimonials.map((testi, idx) => (
           <MDiv
             key={testi.name + idx} // Unique key for React rendering
-            initial={{ opacity: 0, y: 50 }} // Start invisible & slightly below
-            whileInView={{ opacity: 1, y: 0 }} // Animate when in viewport
-            transition={{ duration: 0.5, delay: idx * 0.2 }} // Stagger effect based on index
-            viewport={{ once: true }} // Animate only the first time it's visible
-            className="bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl p-6 flex flex-col items-center text-center transform transition duration-500 hover:scale-105 hover:-rotate-1"
+            initial={reduced ? false : { opacity: 0, x: directions[idx][0], y: directions[idx][1] }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
+            whileHover={reduced ? undefined : { y: -4 }}
+            transition={{ duration: 0.7, delay: reduced ? 0 : idx * 0.12, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, amount: 0.15 }}
+            className="polish-card bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl p-6 flex flex-col items-center text-center"
             // Glass effect card, rounded corners, hover animation
           >
             {/* Person Image */}

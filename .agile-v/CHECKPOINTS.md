@@ -50,3 +50,4 @@ This checkpoint approves the specified metadata cleanup and the project 04 and 0
 | Project 06 testimonial refinement | APPROVED | C1-P06-SLIDE-20261222 | User approved the carousel timing, stable layout and animated indicator plan. |
 
 | Project 07 frontend showcase follow-up | APPROVED | C1-P07-SHOWCASE-20261222 | User approved the animation, local portraits, auto-rotation and mailto contact plan. |
+| Project 13 polish | IMPLEMENTED | C1-P13-POLISH-20261228 | Approved work completed locally; independent scoped review passed with limitations. Publication remains separate. |

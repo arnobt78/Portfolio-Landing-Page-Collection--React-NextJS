@@ -1,5 +1,9 @@
 # Approvals
 
+- 2026-12-28: User authorized Project 13 deep verification, security review, push, PR and squash merge into main, with integrated preview-branch cleanup. Actual CI and production deployment require separate verification.
+
+- 2026-12-28: User approved C1-P13-POLISH-20261228, including About cartoon, footer-only name sizing, local-only contact, and recreation of preview-branch. Publication remains separate.
+
 - 2026-12-28: User authorized Project 12 deep verification, security review, push, PR and squash merge into main, followed by cleanup of the integrated preview branch. Deployment status remains subject to actual checks.
 
 - 2026-12-28: User approved C1-P12-WORKSHOP-20261228 (REQ-0034), including recreation of preview-branch and the blueprint/gallery/tactile design. Publication remains separate.

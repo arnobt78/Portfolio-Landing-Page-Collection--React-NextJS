@@ -3,6 +3,9 @@
  * introDone state controls whether IntroAnimation is shown; Home receives it for optional reveal logic.
  */
 import { useEffect, useState } from "react";
+import { MotionConfig } from "framer-motion";
+import useReducedMotionPreference from "./hooks/useReducedMotionPreference";
+import useSectionAccents from "./hooks/useSectionAccents";
 import IntroAnimation from "./components/IntroAnimation";
 import Navbar from "./components/Navbar";
 import CustomCursor from "./components/CustomCursor";
@@ -18,6 +21,8 @@ import MusicPlayer from "./components/MusicPlayer";
 
 export default function App() {
   const [introDone, setIntroDone] = useState(false);
+  const reducedMotion = useReducedMotionPreference();
+  useSectionAccents(reducedMotion);
 
   // React mounts the section anchors after the browser's initial hash lookup.
   useEffect(() => {
@@ -28,6 +33,7 @@ export default function App() {
   }, []);
 
   return (
+    <MotionConfig reducedMotion={reducedMotion ? "always" : "never"}>
     <div className="relative animated-gradient text-white">
       <CustomCursor />
       <Navbar />
@@ -47,5 +53,6 @@ export default function App() {
       <Contact />
       <Footer />
     </div>
+    </MotionConfig>
   );
 }

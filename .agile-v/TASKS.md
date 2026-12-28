@@ -1,5 +1,11 @@
 # Prioritized tasks
 
+## Project 13 polish — C1-P13-POLISH-20261228
+
+1. REQ-0035: Preserve the existing design while polishing About, testimonial and section motion, original art and footer.
+2. REQ-0036: Convert contact to local-only demo, retain validation, remove provider dependency and update docs.
+3. Run scoped tests, build, accessibility and browser checks; obtain independent review and record deployment limits.
+
 ## Project 12 workshop redesign — C1-P12-WORKSHOP-20261228
 
 1. REQ-0034: Implemented responsive blueprint workshop, original media, motion and frontend-only contact.

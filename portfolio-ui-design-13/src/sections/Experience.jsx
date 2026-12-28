@@ -1,3 +1,4 @@
+import useReducedMotionPreference from "../hooks/useReducedMotionPreference";
 /**
  * Experience: timeline of jobs (role, company, duration, description). Desktop = horizontal line with alternating
  * cards above/below; mobile = vertical line with cards to the right. useScroll + useTransform tie marker and card
@@ -68,7 +69,7 @@ function ExperienceItem({ exp, idx, start, end, scrollYProgress, layout }) {
         />
         {/* Experience card with role, company, duration, description */}
         <motion.article
-          className={`absolute ${isAbove ? "bottom-12" : "top-12"} bg-gray-900/80 backdrop-blur border border-gray-700/70 rounded-xl p-7 w-[320px] shadow-lg`}
+          className={`absolute ${isAbove ? "bottom-12" : "top-12"} polish-card bg-gray-900/80 backdrop-blur border border-gray-700/70 rounded-xl p-7 w-[320px] shadow-lg`}
           style={{ opacity: cardOpacity, y: cardY, maxWidth: "90vw" }}
           transition={{ duration: 0.4, delay: idx * 0.15 }}
         >
@@ -90,7 +91,7 @@ function ExperienceItem({ exp, idx, start, end, scrollYProgress, layout }) {
       />
       {/* Experience card (mobile version) */}
       <motion.article
-        className="bg-gray-900/80 backdrop-blur border border-gray-700/70 rounded-xl p-5 w-[90vw] max-w-sm ml-6 shadow-lg"
+        className="polish-card bg-gray-900/80 backdrop-blur border border-gray-700/70 rounded-xl p-5 w-[90vw] max-w-sm ml-6 shadow-lg"
         style={{ opacity: cardOpacity, x: cardX }}
         transition={{ duration: 0.4, delay: idx * 0.15 }}
       >
@@ -104,6 +105,7 @@ function ExperienceItem({ exp, idx, start, end, scrollYProgress, layout }) {
 
 // Main Experience component
 const Experience = () => {
+  const reducedMotion = useReducedMotionPreference();
   const sceneRef = React.useRef(null); // Ref for the scrolling section
   const [isMobile, setIsMobile] = React.useState(false); // State to track if device is mobile
 
@@ -132,6 +134,15 @@ const Experience = () => {
   const lineWidth = useTransform(scrollYProgress, (v) => `${v * 100}%`);
   const lineHeight = useTransform(scrollYProgress, (v) => `${v * 100}%`);
 
+  if (reducedMotion) return (
+    <section id="experience" className="relative bg-black px-6 py-24 text-white">
+      <h2 className="text-center text-4xl font-semibold sm:text-5xl">Experience</h2><p className="mt-3 text-center text-sm text-gray-400">Illustrative experience for this portfolio demo.</p>
+      <div className="mx-auto mt-12 grid max-w-6xl gap-5 md:grid-cols-3">
+        {experiences.map((exp) => <article key={`${exp.company}-${exp.role}`} className="polish-card rounded-xl border border-gray-700/70 bg-gray-900/80 p-6"><h3 className="text-xl font-semibold">{exp.role}</h3><p className="mb-3 text-gray-400">{exp.company} | {exp.duration}</p><p className="text-gray-300">{exp.description}</p></article>)}
+      </div>
+    </section>
+  );
+
   return (
     <section id="experience" className="relative bg-black text-white">
       {/* Main container with dynamic height */}
@@ -139,7 +150,7 @@ const Experience = () => {
         <div className="sticky top-0 h-screen flex flex-col">
           {/* Section Title */}
           <div className="shrink-0 px-6 pt-8">
-            <h2 className="text-4xl sm:text-5xl font-semibold mt-5 text-center">Experience</h2>
+            <h2 className="text-4xl sm:text-5xl font-semibold mt-5 text-center">Experience</h2><p className="mt-3 text-center text-sm text-gray-400">Illustrative experience for this portfolio demo.</p>
           </div>
           {/* Timeline container */}
           <div className="flex-1 flex items-center justify-center px-6 pb-10">

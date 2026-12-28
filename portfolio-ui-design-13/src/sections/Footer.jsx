@@ -80,20 +80,7 @@ const Footer = () => {
         {/* --- Personal Name / Branding --- */}
         {/* Change text to your name or brand */}
         <div className="w-full">
-          <h1
-            className="font-bangers font-semibold leading-none text-white text-center select-none"
-            style={{
-              fontSize: "clamp(3rem, 5vw, 14rem)", // Responsive scaling
-              letterSpacing: "0.02em",
-              lineHeight: 0.9,
-              paddingLeft: "3vw",
-              paddingRight: "3vw",
-              whiteSpace: "nowrap",
-              textShadow: "0 2px 18px rgba(0,0,0,0.45)",
-            }}
-          >
-            John Doe
-          </h1>
+          <p className="text-2xl sm:text-3xl font-medium tracking-wide text-white">John Doe</p>
         </div>
 
         {/* --- Accent underline --- */}
