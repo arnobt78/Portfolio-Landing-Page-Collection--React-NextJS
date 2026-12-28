@@ -2,6 +2,7 @@
 
 | Checkpoint | Status | Resume token | Required decision |
 | --- | --- | --- | --- |
+| Project 09 and 11 distinct redesigns | APPROVED | C1-P09-P11-DISTINCT-20261227 | User approved the scoped plan and local-only work. |
 | Project 10 assets and Project 11 cosmic redesign | APPROVED | C1-P10-ASSETS-P11-COSMIC-20261227 | User approved the scoped plan and preview-branch recreation. |
 | Project 10 studio redesign | APPROVED | C1-P10-STUDIO-20261227 | User approved the scoped plan and subsequent verification/release workflow. |
 | Project 08 showcase continuation | APPROVED | C1-P08-SHOWCASE-20261226 | User approved the continuation plan on 2026-12-26. |

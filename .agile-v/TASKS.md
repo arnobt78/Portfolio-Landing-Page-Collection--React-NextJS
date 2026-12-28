@@ -1,5 +1,17 @@
 # Prioritized tasks
 
+## Project 11 frontend-only forms — C1-P11-FRONTEND-20261228
+
+1. REQ-0033: Remove SMTP and provider submission paths; retain truthful local-only form demos.
+2. Verify configured-environment behavior, browser network activity, build and security; record the user's deferral of all-21 comparison without claiming it was completed.
+3. Update existing PR #49 and complete the authorized release workflow subject to actual applicable protections and verified checks.
+
+## Project 09 and 11 distinct redesigns — C1-P09-P11-DISTINCT-20261227
+
+1. REQ-0031: Compare collection designs and create the light editorial magazine while preserving navigation, API and ticker behavior.
+2. REQ-0032: Build a playful retro desktop with preserved Project 11 contact/newsletter integration.
+3. Independently validate affected projects, document visual comparison and limitations; leave PR #49 unchanged remotely.
+
 ## Project 10 assets and Project 11 redesign — C1-P10-ASSETS-P11-COSMIC-20261227
 
 1. REQ-0029: Integrate the saved clip and licensed fonts in a new Project 10 section.

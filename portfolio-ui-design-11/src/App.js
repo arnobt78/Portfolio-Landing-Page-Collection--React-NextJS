@@ -2,26 +2,28 @@ import { Component, Suspense, lazy, useEffect, useRef, useState } from "react";
 import {
   ArrowDownRight,
   ArrowUpRight,
+  Box,
   Braces,
   CodeSlash,
-  Layers,
-  List,
+  Folder2Open,
+  Heart,
+  House,
+  LightningCharge,
+  Palette,
   Stars,
-  X,
 } from "react-bootstrap-icons";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
 import { Contact } from "./components/Contact";
 import { MailchimpForm } from "./components/MailchimpForm";
-
-const OrbitScene = lazy(() => import("./components/OrbitScene"));
-const work = [
+const DesktopScene = lazy(() => import("./components/OrbitScene"));
+const projects = [
   {
     id: "01",
     name: "NOVA",
     label: "DIGITAL EXPERIENCE",
     text: "A concept for a more considered creative workspace.",
-    image: "/media/cosmic-work.jpg",
+    image: "/media/desktop-studio.jpg",
     tags: "ART DIRECTION / WEB",
   },
   {
@@ -29,7 +31,7 @@ const work = [
     name: "PULSE",
     label: "PRODUCT CONCEPT",
     text: "A playful interface for ideas that refuse to stand still.",
-    image: "/media/cosmic-hero.jpg",
+    image: "/media/desktop-friend.jpg",
     tags: "PRODUCT / MOTION",
   },
   {
@@ -37,25 +39,25 @@ const work = [
     name: "ORBIT",
     label: "CREATIVE TECHNOLOGY",
     text: "An experiment in depth, interaction and exploration.",
-    image: "/media/cosmic-work.jpg",
+    image: "/media/desktop-studio.jpg",
     tags: "3D / CREATIVE CODE",
   },
 ];
-const services = [
+const tools = [
   {
-    icon: Layers,
-    title: "Thoughtful interfaces",
-    text: "Clear visual systems and intuitive details that make digital spaces feel welcoming.",
+    icon: Palette,
+    title: "Interface design",
+    text: "Friendly visual systems and thoughtful details.",
   },
   {
     icon: CodeSlash,
-    title: "Creative development",
-    text: "Responsive experiences built with reusable components and a care for craft.",
+    title: "Creative code",
+    text: "Responsive experiences built with reusable components.",
   },
   {
     icon: Braces,
-    title: "Motion & dimension",
-    text: "Purposeful interactions and playful depth that bring an idea to life.",
+    title: "Motion & play",
+    text: "Interactions with a little personality and purpose.",
   },
 ];
 class SceneBoundary extends Component {
@@ -83,19 +85,18 @@ function useMotionAllowed() {
   }, []);
   return allowed;
 }
-function HeroArt({ motion }) {
-  const area = useRef(null);
+function DesktopArt({ motion }) {
+  const node = useRef(null);
   const video = useRef(null);
   const [visible, setVisible] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
   useEffect(() => {
-    const node = area.current;
-    if (!node || !("IntersectionObserver" in window)) return;
+    if (!node.current || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(
       ([entry]) => setVisible(entry.isIntersecting),
       { rootMargin: "100px" },
     );
-    observer.observe(node);
+    observer.observe(node.current);
     return () => observer.disconnect();
   }, []);
   useEffect(() => {
@@ -114,50 +115,43 @@ function HeroArt({ motion }) {
     };
   }, [motion, visible, pageVisible]);
   return (
-    <div ref={area} className="cosmic-art">
+    <div ref={node} className="desktop-art">
       <video
         ref={video}
-        poster="/media/cosmic-hero.jpg"
+        poster="/media/desktop-friend.jpg"
         muted
         playsInline
         loop
         preload="none"
         aria-hidden="true"
       >
-        <source src="/media/cosmic-motion.mp4" type="video/mp4" />
+        <source src="/media/desktop-motion.mp4" type="video/mp4" />
       </video>
-      <div className="art-shade" />
       {motion && visible && pageVisible && (
         <SceneBoundary>
           <Suspense fallback={null}>
-            <OrbitScene />
+            <DesktopScene />
           </Suspense>
         </SceneBoundary>
       )}
-      <div className="art-caption">
-        <span>AN EXPERIMENT IN POSSIBILITY</span>
-        <span>✳ / 11</span>
-      </div>
+      <span className="art-caption">YOUR CREATIVE COMPANION ✳</span>
     </div>
   );
 }
-function Heading({ label, children, description }) {
+function WindowTitle({ title, icon: Icon }) {
   return (
-    <div className="section-head reveal">
-      <div>
-        <p className="eyebrow">
-          <span />
-          {label}
-        </p>
-        <h2>{children}</h2>
-      </div>
-      {description && <p className="section-description">{description}</p>}
+    <div className="window-title">
+      <span>
+        <Icon /> {title}
+      </span>
+      <span className="window-controls" aria-hidden="true">
+        — □ ×
+      </span>
     </div>
   );
 }
 function App() {
   const root = useRef(null);
-  const [menu, setMenu] = useState(false);
   const [paused, setPaused] = useState(false);
   const [active, setActive] = useState(0);
   const motion = useMotionAllowed();
@@ -175,31 +169,14 @@ function App() {
             .toArray(".reveal")
             .forEach((item, index) =>
               gsap.from(item, {
-                y: 28,
+                y: 25,
+                rotation: index % 2 ? 0.5 : -0.5,
                 opacity: 0.7,
                 duration: 0.8,
                 delay: (index % 3) * 0.06,
                 ease: "power3.out",
                 scrollTrigger: { trigger: item, start: "top 90%", once: true },
               }),
-            );
-          gsap.utils
-            .toArray(".parallax")
-            .forEach((item) =>
-              gsap.fromTo(
-                item,
-                { yPercent: -4 },
-                {
-                  yPercent: 4,
-                  ease: "none",
-                  scrollTrigger: {
-                    trigger: item.parentElement,
-                    start: "top bottom",
-                    end: "bottom top",
-                    scrub: 1,
-                  },
-                },
-              ),
             );
         }, root);
       })
@@ -210,87 +187,86 @@ function App() {
     };
   }, [motion]);
   return (
-    <div className="cosmos" ref={root}>
+    <div ref={root} className="desktop">
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <header className="site-nav shell">
-        <a href="#home" className="brand">
-          <span>✳</span> ARNOB <b>/ 11</b>
+      <header className="taskbar">
+        <a className="start-button" href="#home">
+          <span>✳</span> ARNOB.EXE
         </a>
-        <button
-          type="button"
-          className="menu-button"
-          aria-label={menu ? "Close menu" : "Open menu"}
-          aria-expanded={menu}
-          aria-controls="site-navigation"
-          onClick={() => setMenu(!menu)}
-        >
-          {menu ? <X /> : <List />}
-        </button>
-        <nav
-          id="site-navigation"
-          className={menu ? "nav-links open" : "nav-links"}
-          aria-label="Main navigation"
-        >
-          {[
-            ["#projects", "Work"],
-            ["#skills", "Expertise"],
-            ["#about", "Approach"],
-          ].map(([href, label]) => (
-            <a key={href} href={href} onClick={() => setMenu(false)}>
-              {label}
-            </a>
-          ))}
-          <a
-            className="nav-button"
-            href="#connect"
-            onClick={() => setMenu(false)}
-          >
-            Let’s connect <ArrowUpRight />
-          </a>
+        <nav aria-label="Main navigation">
+          <a href="#projects">Work</a>
+          <a href="#skills">Skills</a>
+          <a href="#about">About</a>
+          <a href="#connect">Contact ↗</a>
         </nav>
+        <span className="taskbar-status">✦ AVAILABLE FOR IDEAS</span>
       </header>
       <main id="main">
-        <section id="home" className="hero shell">
-          <div className="hero-copy">
-            <p className="eyebrow">
-              <span />A CREATIVE DEVELOPER PORTFOLIO
-            </p>
-            <h1>
-              Ideas worth
-              <br />
-              <em>exploring.</em>
-            </h1>
-            <p className="hero-lead">
-              I’m Arnob. I bring design, code and curiosity together to create
-              digital experiences with a little more life.
-            </p>
-            <div className="hero-actions">
-              <a className="primary-button" href="#projects">
-                Explore the work <ArrowDownRight />
-              </a>
-              <a className="plain-link" href="#about">
-                Discover the approach <ArrowUpRight />
-              </a>
-            </div>
-            <p className="hero-note">
-              <picture>
-                <img
-                  src={
-                    motion
-                      ? "/media/cosmic-orbit.gif"
-                      : "/media/cosmic-hero.jpg"
-                  }
-                  alt=""
-                  width="64"
-                  height="40"
-                />
-              </picture>
-              <Stars /> BUILT WITH CURIOSITY <span>✳</span> DESIGNED TO CONNECT
-            </p>
+        <section id="home" className="desktop-home shell">
+          <div className="desktop-icons" aria-hidden="true">
+            <span>
+              <House /> HOME
+            </span>
+            <span>
+              <Folder2Open /> PROJECTS
+            </span>
+            <span>
+              <Heart /> IDEAS
+            </span>
           </div>
-          <HeroArt motion={motion} />
+          <div className="welcome-window window">
+            <WindowTitle title="welcome.exe" icon={Stars} />
+            <div className="welcome-inner">
+              <div className="welcome-copy">
+                <p className="chip">✳ HELLO, INTERNET!</p>
+                <h1>
+                  Good ideas
+                  <br />
+                  <em>start here.</em>
+                </h1>
+                <p>
+                  I’m Arnob, a developer making thoughtful digital experiences
+                  with curiosity, color and a little bit of play.
+                </p>
+                <div className="hero-actions">
+                  <a className="button button-dark" href="#projects">
+                    OPEN MY WORK <ArrowDownRight />
+                  </a>
+                  <a className="button button-light" href="#about">
+                    ABOUT ME ↗
+                  </a>
+                </div>
+                <span className="tiny-status">
+                  <img
+                    src={
+                      motion && !paused
+                        ? "/media/desktop-sticker.gif"
+                        : "/media/desktop-friend.jpg"
+                    }
+                    alt=""
+                    width="52"
+                    height="32"
+                  />{" "}
+                  ● READY TO CREATE SOMETHING GOOD
+                </span>
+              </div>
+              <DesktopArt motion={motion && !paused} />
+            </div>
+            <div className="window-status">
+              <span>WELCOME TO MY CREATIVE DESKTOP</span>
+              <span>✦ ALWAYS A WORK IN PROGRESS</span>
+            </div>
+          </div>
+          <div className="floating-note">
+            IDEAS
+            <br />
+            IN
+            <br />
+            <em>PROGRESS!</em>
+            <span>✳</span>
+          </div>
         </section>
         <div className="reel">
           <div
@@ -302,148 +278,152 @@ function App() {
           >
             {Array.from({ length: 4 }, (_, i) => (
               <span key={i}>
-                DESIGN WITH INTENTION <b>✳</b> BUILD WITH CURIOSITY <b>✳</b>{" "}
-                MAKE IT FEEL ALIVE <b>✳</b>
+                MAKE SOMETHING GOOD <b>✳</b> STAY CURIOUS <b>✳</b> PLAY WITH
+                PURPOSE <b>✳</b>
               </span>
             ))}
           </div>
           {motion && (
-            <button className="reel-control" onClick={() => setPaused(!paused)}>
+            <button className="reel-control" aria-pressed={paused} onClick={() => setPaused((value) => !value)}>
               {paused ? "Resume motion" : "Pause motion"}
             </button>
           )}
         </div>
         <section id="projects" className="section shell">
-          <Heading
-            label="SELECTED CONCEPTS / 01—03"
-            description="Fictional concept studies exploring what happens when thoughtful design meets creative technology."
-          >
-            Made to be
-            <br />
-            <em>remembered.</em>
-          </Heading>
-          <div className="work-grid">
-            {work.map((item) => (
-              <article key={item.id} className="work-card reveal">
-                <div className="work-image">
-                  <img
-                    className="parallax"
-                    src={item.image}
-                    alt=""
-                    loading="lazy"
-                  />
-                  <span>CONCEPT STUDY</span>
-                  <small>{item.id} / 03</small>
+          <div className="section-heading reveal">
+            <div>
+              <p className="section-label">01 / THE PROJECT FOLDER</p>
+              <h2>
+                Selected <em>files.</em>
+              </h2>
+            </div>
+            <p>
+              Fictional concept studies exploring what happens when thoughtful
+              design meets creative technology.
+            </p>
+          </div>
+          <div className="project-folders">
+            {projects.map((item, index) => (
+              <article
+                key={item.id}
+                className={`project-folder folder-${index} reveal`}
+              >
+                <div className="folder-tab">
+                  <Folder2Open /> {item.id} / CONCEPT STUDY <span>↗</span>
                 </div>
-                <div className="work-meta">
-                  <div>
-                    <p className="micro">{item.label}</p>
-                    <h3>{item.name}</h3>
-                    <p>{item.text}</p>
-                  </div>
-                  <Stars aria-hidden="true" />
+                <div className="folder-image">
+                  <img src={item.image} alt="" loading="lazy" />
                 </div>
-                <p className="work-tags">{item.tags}</p>
+                <div className="folder-copy">
+                  <p>{item.label}</p>
+                  <h3>{item.name}</h3>
+                  <span>{item.text}</span>
+                  <small>{item.tags}</small>
+                </div>
               </article>
             ))}
           </div>
         </section>
-        <section id="skills" className="section panel">
+        <section id="skills" className="section tools-section">
           <div className="shell">
-            <Heading
-              label="WHAT I BRING"
-              description="From the first sketch to the finishing detail, every choice has a reason."
-            >
-              A little strategy.
-              <br />
-              <em>A lot of craft.</em>
-            </Heading>
-            <div className="skill-grid">
-              {services.map(({ icon: Icon, title, text }, i) => (
-                <article className="skill-card reveal" key={title}>
-                  <div className="skill-top">
-                    <Icon />
-                    <span>0{i + 1} / 03</span>
+            <div className="section-heading reveal">
+              <div>
+                <p className="section-label">02 / TOOLBOX.EXE</p>
+                <h2>
+                  What’s in <em>my toolkit?</em>
+                </h2>
+              </div>
+              <p>
+                A little strategy, a lot of care, and plenty of room to
+                experiment.
+              </p>
+            </div>
+            <div className="tool-grid">
+              {tools.map(({ icon: Icon, title, text }, i) => (
+                <article className={`tool-window tool-${i} reveal`} key={title}>
+                  <WindowTitle title={`tool-0${i + 1}.app`} icon={Icon} />
+                  <div>
+                    <Icon className="tool-icon" />
+                    <h3>{title}</h3>
+                    <p>{text}</p>
                   </div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                  <div className="card-line" />
                 </article>
               ))}
             </div>
           </div>
         </section>
-        <section id="about" className="section shell about">
-          <div className="about-image reveal">
-            <img
-              src="/media/cosmic-work.jpg"
-              alt="An abstract blue and violet glass sculpture"
-              loading="lazy"
-            />
-            <span>
-              CURIOUS BY NATURE
-              <br />✳<br />
-              CREATIVE BY DESIGN
-            </span>
-          </div>
-          <div className="about-copy reveal">
-            <p className="eyebrow">
-              <span />A LITTLE ABOUT ME
-            </p>
-            <h2>
-              Making space
-              <br />
-              <em>for good ideas.</em>
-            </h2>
-            <p>
-              I’m a developer who enjoys turning complex ideas into useful,
-              expressive experiences. I care about how things work, how they
-              feel, and the people on the other side of the screen.
-            </p>
-            <p>
-              My approach is collaborative, curious and grounded in the small
-              details that make a product easier to use.
-            </p>
-            <a className="plain-link" href="#connect">
-              Let’s make something <ArrowUpRight />
-            </a>
-            <div className="values">
-              <span>Curiosity first</span>
-              <span>Thoughtful by design</span>
-              <span>Always learning</span>
+        <section id="about" className="section shell about-grid">
+          <div className="about-window window reveal">
+            <WindowTitle title="about-me.txt" icon={Heart} />
+            <div className="about-body">
+              <p className="section-label">03 / THE HUMAN BEHIND THE PIXELS</p>
+              <h2>
+                Curiosity is
+                <br />
+                <em>my favorite tool.</em>
+              </h2>
+              <p>
+                I’m a developer who enjoys turning complex ideas into useful,
+                expressive experiences. I care about how things work, how they
+                feel, and the people on the other side of the screen.
+              </p>
+              <a className="button button-dark" href="#connect">
+                SAY HELLO <ArrowUpRight />
+              </a>
             </div>
           </div>
-        </section>
-        <section className="section panel">
-          <div className="shell">
-            <Heading
-              label="THE PROCESS"
-              description="Good work is a conversation. Here’s how an idea finds its way into the world."
-            >
-              From spark
+          <div className="sticker-board reveal">
+            <span>
+              ALWAYS
               <br />
-              <em>to experience.</em>
-            </Heading>
-            <div className="process-grid">
+              LEARNING ✳
+            </span>
+            <span>
+              MADE
+              <br />
+              WITH CARE ♥
+            </span>
+            <span>
+              LET’S
+              <br />
+              MAKE IT FUN!
+            </span>
+          </div>
+        </section>
+        <section className="section process-section">
+          <div className="shell">
+            <div className="section-heading reveal">
+              <div>
+                <p className="section-label">04 / THE PROCESS</p>
+                <h2>
+                  From idea <em>to icon.</em>
+                </h2>
+              </div>
+              <p>
+                Good work is a conversation, with room for exploration at every
+                step.
+              </p>
+            </div>
+            <div className="steps">
               {[
                 [
                   "01",
                   "Discover",
-                  "Understand the people, the context and the problem worth solving.",
+                  "Ask good questions and understand the people and problem.",
                 ],
                 [
                   "02",
-                  "Explore",
-                  "Shape a direction through prototypes, feedback and experimentation.",
+                  "Play",
+                  "Sketch, prototype and explore the interesting possibilities.",
                 ],
                 [
                   "03",
-                  "Create",
-                  "Build with care, refine the details and keep improving.",
+                  "Build",
+                  "Bring it to life with care, clarity and iteration.",
                 ],
               ].map(([n, title, text]) => (
-                <article className="process-card reveal" key={n}>
-                  <span>{n} /</span>
+                <article className="step reveal" key={n}>
+                  <span>{n}</span>
                   <h3>{title}</h3>
                   <p>{text}</p>
                 </article>
@@ -452,84 +432,104 @@ function App() {
           </div>
         </section>
         <section className="section shell">
-          <Heading
-            label="IN MOTION / CONCEPT REEL"
-            description="Explore a few perspectives from the concept collection."
-          >
-            A different
-            <br />
-            <em>point of view.</em>
-          </Heading>
-          <div className="image-reel reveal">
-            <img
-              src={work[active].image}
-              alt={`Abstract artwork for ${work[active].name}, a concept project`}
-              loading="lazy"
-            />
-            <div className="reel-info">
-              <span>CONCEPT {work[active].id} / 03</span>
-              <h3>{work[active].name}</h3>
-              <div className="reel-buttons">
-                <button
-                  type="button"
-                  aria-label="Previous concept"
-                  onClick={() =>
-                    setActive((active + work.length - 1) % work.length)
-                  }
-                >
-                  ←
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next concept"
-                  onClick={() => setActive((active + 1) % work.length)}
-                >
-                  →
-                </button>
+          <div className="section-heading reveal">
+            <div>
+              <p className="section-label">05 / CONCEPT VIEWER</p>
+              <h2>
+                A different <em>view.</em>
+              </h2>
+            </div>
+            <p>Use the arrows to explore the concept collection.</p>
+          </div>
+          <div className="viewer window reveal">
+            <WindowTitle title="concept-viewer.app" icon={Box} />
+            <div className="viewer-body">
+              <img
+                src={projects[active].image}
+                alt={`Abstract artwork for ${projects[active].name}, a concept project`}
+                loading="lazy"
+              />
+              <div>
+                <p className="section-label">
+                  CONCEPT {projects[active].id} / 03
+                </p>
+                <h3>{projects[active].name}</h3>
+                <p>{projects[active].text}</p>
+                <div className="viewer-buttons">
+                  <button
+                    type="button"
+                    aria-label="Previous concept"
+                    onClick={() =>
+                      setActive(
+                        (active + projects.length - 1) % projects.length,
+                      )
+                    }
+                  >
+                    ←
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next concept"
+                    onClick={() => setActive((active + 1) % projects.length)}
+                  >
+                    →
+                  </button>
+                </div>
               </div>
             </div>
           </div>
         </section>
-        <section className="section shell">
-          <Heading
-            label="KIND WORDS / DEMO"
-            description="Illustrative sample testimonials for this portfolio demonstration, not client endorsements."
-          >
-            Thoughtful work.
-            <br />
-            <em>Thoughtful words.</em>
-          </Heading>
-          <div className="quotes">
-            {[
-              [
-                "A thoughtful approach that made every detail feel considered.",
-                "SAMPLE TESTIMONIAL / CREATIVE PARTNER",
-              ],
-              [
-                "A beautiful balance of clarity, craft and a little bit of magic.",
-                "SAMPLE TESTIMONIAL / PRODUCT COLLABORATOR",
-              ],
-            ].map(([quote, by]) => (
-              <blockquote className="quote reveal" key={by}>
-                <span>✳ ✳ ✳ ✳ ✳</span>
-                <p>“{quote}”</p>
-                <footer>{by}</footer>
-              </blockquote>
-            ))}
+        <section className="section testimonials">
+          <div className="shell">
+            <div className="section-heading reveal">
+              <div>
+                <p className="section-label">KIND WORDS / DEMO</p>
+                <h2>
+                  Little notes.
+                  <br />
+                  <em>Big smiles.</em>
+                </h2>
+              </div>
+              <p>
+                Illustrative sample testimonials for this portfolio
+                demonstration, not client endorsements.
+              </p>
+            </div>
+            <div className="quotes">
+              {[
+                [
+                  "A thoughtful approach that made every detail feel considered.",
+                  "SAMPLE TESTIMONIAL / CREATIVE PARTNER",
+                ],
+                [
+                  "A beautiful balance of clarity, craft and a little bit of magic.",
+                  "SAMPLE TESTIMONIAL / PRODUCT COLLABORATOR",
+                ],
+              ].map(([quote, by]) => (
+                <blockquote className="quote reveal" key={by}>
+                  <span>✳ ✳ ✳ ✳ ✳</span>
+                  <p>“{quote}”</p>
+                  <footer>{by}</footer>
+                </blockquote>
+              ))}
+            </div>
           </div>
         </section>
         <Contact />
       </main>
       <footer className="site-footer shell">
-        <div className="newsletter-wrap">
-          <MailchimpForm />
+        <div className="newsletter-wrap window">
+          <WindowTitle title="newsletter.exe" icon={LightningCharge} />
+          <div className="newsletter-inner">
+            <MailchimpForm />
+          </div>
         </div>
         <div className="footer-bottom">
-          <a href="#home" className="brand">
-            <span>✳</span> ARNOB <b>/ 11</b>
+          <a href="#home" className="start-button">
+            ✳ ARNOB.EXE
           </a>
-          <p>Designed with curiosity. Built with intention.</p>
-          <a href="#home">Back to top ↑</a>
+          <p>MADE WITH CURIOSITY & A LITTLE BIT OF PLAY.</p>
+          <a href="#home">BACK TO TOP ↑</a>
           <small>
             © {new Date().getFullYear()} Arnob Mahmud · Portfolio demo
           </small>
