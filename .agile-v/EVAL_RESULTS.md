@@ -19,6 +19,8 @@ thresholds:
 
 ## Project 12 creative workshop — 2026-12-28
 
+Independent follow-up inspected the data-saver change listener and cleanup and reviewed its false-to-true-to-false regression test; no blocking issue found. The test does not directly exercise hardware video or canvas teardown.
+
 Independent follow-up checked the existing local variable WOFF2 font change in the production preview at 320px: no horizontal overflow, normal/bold font faces loaded, and the heading, menu and card layout remained intact. Physical devices and Safari were not tested.
 
 **Scoped independent behavior PASS WITH LIMITATIONS** for REQ-0034. An independent reviewer inspected the local-only form and exercised headless Chromium at 320, 375 and 1440 px: mobile menu and anchor, concept viewer including all three images, demo form, reduced motion, motion pause, and disabled-GPU fallback. No horizontal overflow or failed network events were observed in the checked scenarios. The reviewer found noisy failed WebGL initialization; a WebGL2 availability check was added before mounting the optional scene and the fallback was rechecked. This does not establish hardware WebGL behavior, other browsers, physical devices, screen-reader results, live deployment, CI, or a full visual comparison against all 21 projects. The current front matter records the scoped Project 12 evaluation; its PASS does not establish the unverified items or authorize a deployment.

@@ -2,6 +2,7 @@
 import React from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -13,13 +14,11 @@ import App from "../App";
 beforeEach(() => {
   vi.stubGlobal(
     "matchMedia",
-    vi
-      .fn()
-      .mockReturnValue({
-        matches: true,
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-      }),
+    vi.fn().mockReturnValue({
+      matches: true,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }),
   );
 });
 afterEach(() => {
@@ -52,4 +51,34 @@ it("exposes functional navigation and honours reduced motion", () => {
   fireEvent.click(screen.getByRole("link", { name: "Work" }));
   expect(menu.getAttribute("aria-expanded")).toBe("false");
   expect(screen.queryByRole("button", { name: "Pause motion" })).toBeNull();
+});
+
+it("updates motion when the data-saver preference changes", () => {
+  const connection = new EventTarget();
+  connection.saveData = false;
+  Object.defineProperty(navigator, "connection", {
+    value: connection,
+    configurable: true,
+  });
+  window.matchMedia.mockReturnValue({
+    matches: false,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  });
+  try {
+    render(<App />);
+    expect(screen.getByRole("button", { name: "Pause motion" })).toBeTruthy();
+    act(() => {
+      connection.saveData = true;
+      connection.dispatchEvent(new Event("change"));
+    });
+    expect(screen.queryByRole("button", { name: "Pause motion" })).toBeNull();
+    act(() => {
+      connection.saveData = false;
+      connection.dispatchEvent(new Event("change"));
+    });
+    expect(screen.getByRole("button", { name: "Pause motion" })).toBeTruthy();
+  } finally {
+    delete navigator.connection;
+  }
 });

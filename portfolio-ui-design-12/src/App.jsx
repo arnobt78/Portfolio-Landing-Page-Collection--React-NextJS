@@ -62,11 +62,15 @@ function useMotionAllowed() {
   useEffect(() => {
     if (!window.matchMedia) return;
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () =>
-      setAllowed(!query.matches && !navigator.connection?.saveData);
+    const connection = navigator.connection;
+    const update = () => setAllowed(!query.matches && !connection?.saveData);
     update();
     query.addEventListener?.("change", update);
-    return () => query.removeEventListener?.("change", update);
+    connection?.addEventListener?.("change", update);
+    return () => {
+      query.removeEventListener?.("change", update);
+      connection?.removeEventListener?.("change", update);
+    };
   }, []);
   return allowed;
 }
