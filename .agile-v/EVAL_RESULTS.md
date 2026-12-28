@@ -1,16 +1,41 @@
 ---
-eval_run_id: ER-C1-P10-STUDIO-20261227
-eval_timestamp: 2026-12-27T20:37:16Z
+eval_run_id: ER-C1-P11-FRONTEND-20261228
+eval_timestamp: 2026-12-28T13:52:11Z
 policy_version_ref: N/A
 eval_gate_status: PASS
 eval_gate_rationale: >-
-  Scoped independent review of REQ-0028 passed with limitations. Physical
-  devices, other browsers, screen readers, CI and deployment remain unverified.
+  Scoped independent behavior checks of REQ-0031–0033 passed with limitations.
+  The user deferred the incomplete all-21 visual comparison under C1-P11-FRONTEND-20261228;
+  security, CI, deployment, physical devices, Safari and screen readers are separate.
 thresholds:
-  independent_project_10_studio_review: pass with limitations
+  independent_project_09_11_behavior: pass with limitations
+  project_11_frontend_only_forms: pass with limitations
+  collection_wide_visual_comparison: waived by user; deferred, not completed
 ---
 
 # Evaluation results
+
+## Project 11 frontend-only forms — 2026-12-28
+
+**PASS WITH LIMITATIONS** for scoped independent verification of REQ-0033. Source inspection found that both form handlers prevent default submission and provide local demo feedback, without provider calls; the server and its dependencies are removed. A headless Chromium test exercised actual browser submissions against both the normal production preview and a production rebuild supplied with synthetic legacy contact and Mailchimp environment values. Empty forms failed native validation and showed no success status. Valid submissions preserved the entered values and explicitly reported that data was not sent or stored. Network instrumentation observed zero requests following either form submission and no uncaught exceptions. No real third-party provider was contacted. The requested all-21 visual comparison was explicitly deferred under approval `C1-P11-FRONTEND-20261228`; it is waived for this evaluation and remains incomplete. Physical devices, Safari, screen readers, CI and deployment are separate limitations.
+
+## Project 09 and 11 distinct redesigns — 2026-12-28
+
+**Scoped behavior PASS WITH LIMITATIONS; gate was pending at the time of this review.** Independent source inspection and headless Chromium/SwiftShader checks covered Project 09 production build and Project 11 local development server at 320, 375 and 1440 px. No horizontal overflow, broken hash targets, normal-run HTTP errors or uncaught exceptions were observed. Project 09's existing `/api/hello` returned its existing JSON; its ticker paused on actual keyboard focus, stopped under reduced motion and remained paused with JavaScript disabled while server-rendered projects remained visible. Project 11's concept viewer advanced and its motion control paused and resumed correctly. Reduced motion paused videos and disabled 3D and marquee animations. Forced unavailable WebGL left both pages' hero, poster and contact visible without uncaught exceptions. Project 11 contact and newsletter demo submissions reported that data was not sent or stored; network was blocked/mocked. This review compared Projects 09–11 only and did not verify distinctness against all 21 projects. No physical devices, physical GPUs, Safari, screen readers, real service delivery, deployed performance, CI or production deployment were tested. Security review is separate.
+
+**Incremental independent verification, 2026-12-28:** On Project 09 production and Project 11 production preview, Chromium/SwiftShader at 320, 375 and 1440 px showed no horizontal overflow or missing in-page hash targets, and observed no HTTP responses of 400 or greater or uncaught exceptions. Project 09 `/api/hello` returned its existing JSON; its ticker paused when focused in the active browser tab. Project 11's Next concept control changed NOVA to PULSE. Its revised pause control stopped the visible hero video and ticker, unmounted the canvas, switched the GIF to a still and exposed `aria-pressed=true`; resuming reversed these effects. Emulated reduced motion stopped the videos and marquee and removed the canvases. Project 11's source metadata now references the retro artwork rather than the earlier cosmic image; the referenced image exists. An active-tab, cache-disabled localhost sample of Project 11's production preview recorded response start 4 ms, DOMContentLoaded 33 ms, load 34 ms and approximately 1.90 MB resource transfers after seven seconds, including the video and 3D bundle. These are single local observations, not deployed performance or real-device guarantees. The existing THREE.Clock deprecation warning remains. Project 09's ticker has no dedicated touch pause control for users who have not enabled reduced motion, reflecting the earlier explicit removal request. The collection-wide comparison remains incomplete and was subsequently deferred by the user as described above.
+
+## Historical Project 10 assets and Project 11 cosmic evaluation metadata
+
+Run `ER-C1-P10-ASSETS-P11-COSMIC-20261227`, timestamp `2026-12-27T20:58:49Z`, gate status `PASS` for the previous design only.
+
+## Project 10 assets and Project 11 cosmic redesign — 2026-12-27
+
+**PASS WITH LIMITATIONS** (scoped evaluation; gate PASS). Independent source review and headless Chromium/SwiftShader checks covered REQ-0029–0030 on local development servers. At 320, 375 and 1440 px, no horizontal overflow was observed. Project 10's saved clip and poster loaded; playback started in view and paused for reduced motion. Its new section's Outfit 400/500/600 and Syne 700/800 computed weights were checked at 320 px. Project 11's hero video played, the 3D canvas mounted, the mobile menu opened, the skills link navigated and offscreen media stopped, and the concept reel advanced. Reduced motion stopped the video and reel, removed the 3D canvas and selected the still image. Forcing WebGL unavailable preserved the hero, poster and contact section without an uncaught runtime exception. Contact and newsletter demo submissions reported they were not sent or stored; no HTTP error or uncaught runtime exception was observed in the scoped normal runs. Tests used local demo configuration and did not send real messages. Configured service delivery, physical devices, GPUs, Safari, screen readers, production performance and deployment remain unverified. Security review and CI are separate.
+
+## Historical Project 10 studio evaluation metadata
+
+Run `ER-C1-P10-STUDIO-20261227`, timestamp `2026-12-27T20:37:16Z`, policy reference `N/A`, gate status `PASS`. Scoped independent review passed with limitations; see the Project 10 studio evaluation below.
 
 ## Project 10 studio — 2026-12-27
 

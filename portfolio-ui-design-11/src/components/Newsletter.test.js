@@ -1,27 +1,34 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { Newsletter } from "./Newsletter";
+import userEvent from "@testing-library/user-event";
+import { MailchimpForm } from "./MailchimpForm";
 
-test("keeps newsletter email on failure and clears only after success", () => {
-  const submit = vi.fn();
-  const { rerender } = render(<Newsletter configured onValidated={submit} />);
-  const input = screen.getByRole("textbox", { name: /newsletter email/i });
-  fireEvent.change(input, { target: { value: "visitor@example.com" } });
-  fireEvent.submit(input.closest("form"));
-  fireEvent.submit(input.closest("form"));
-  expect(submit).toHaveBeenCalledOnce();
-  rerender(<Newsletter configured onValidated={submit} status="error" message="Failed" />);
-  expect(input).toHaveValue("visitor@example.com");
-  fireEvent.submit(input.closest("form"));
-  expect(submit).toHaveBeenCalledTimes(2);
-  rerender(<Newsletter configured onValidated={submit} status="success" message="Done" />);
-  expect(input).toHaveValue("");
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
 });
 
-test("does not submit without newsletter configuration", () => {
-  render(<Newsletter configured={false} />);
+test("newsletter remains a local demo even when provider values are configured", async () => {
+  vi.stubEnv("VITE_MAILCHIMP_URL", "https://example.test/post");
+  vi.stubEnv("VITE_MAILCHIMP_U", "user");
+  vi.stubEnv("VITE_MAILCHIMP_ID", "id");
+  const request = vi.fn();
+  vi.stubGlobal("fetch", request);
+  const { container } = render(<MailchimpForm />);
+  expect(screen.getByText(/demo form: subscriptions are not submitted or stored/i)).toBeInTheDocument();
   const input = screen.getByRole("textbox", { name: /newsletter email/i });
   fireEvent.change(input, { target: { value: "visitor@example.com" } });
-  fireEvent.submit(input.closest("form"));
-  expect(screen.getByRole("status")).toHaveTextContent(/demo only.*not submitted or stored/i);
+  await userEvent.click(screen.getByRole("button", { name: "Submit" }));
+  expect(screen.getByRole("status")).toHaveTextContent(/not submitted or stored/i);
   expect(input).toHaveValue("visitor@example.com");
+  expect(request).not.toHaveBeenCalled();
+  expect(container.querySelector("script")).not.toBeInTheDocument();
+});
+
+test("newsletter requires a valid email address", async () => {
+  render(<MailchimpForm />);
+  const input = screen.getByRole("textbox", { name: /newsletter email/i });
+  fireEvent.change(input, { target: { value: "invalid" } });
+  expect(input).toBeInvalid();
+  await userEvent.click(screen.getByRole("button", { name: "Submit" }));
+  expect(screen.queryByRole("status")).not.toBeInTheDocument();
 });

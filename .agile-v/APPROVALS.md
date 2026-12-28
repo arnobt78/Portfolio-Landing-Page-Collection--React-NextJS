@@ -1,5 +1,11 @@
 # Approvals
 
+- 2026-12-27: User approved C1-P09-P11-DISTINCT-20261227 (REQ-0031–0032): light editorial Project 09, retro desktop Project 11 and local-only work on preview-branch. Preserve Project 10 and keep PR #49 unmerged.
+
+- 2026-12-27: User requested final verification and security review and authorized the preview-branch push, PR, squash merge and branch cleanup for REQ-0029–0030.
+
+- 2026-12-27: User approved C1-P10-ASSETS-P11-COSMIC-20261227 (REQ-0029–0030), including recreation of preview-branch, saved Project 10 assets, and the Project 11 cosmic redesign while preserving configured and demo integrations. Publication is separate.
+
 - 2026-12-27: User approved C1-P10-STUDIO-20261227 (REQ-0028), including the dark emerald demo, labeled concepts and sample testimonials, original silent loop, preservation of existing media, and recreation of preview-branch after Project 09 release. The user subsequently requested verification and the PR release workflow.
 
 - 2026-12-27: User approved the Project 09 seamless ticker plan and preview-branch recreation under C1-P09-TICKER-20261227 (REQ-0027), including verification, PR, squash merge and branch cleanup.
@@ -77,3 +83,7 @@ The user approved the listed Git metadata cleanup and execution of the complete 
 - 2026-12-04: User approved collection-wide dependency remediation, Studio migration, safe demo form behavior, verification, cleanup and one combined preview-branch PR with squash merge (C1-COLLECTION-20261204). Live deployments and provider changes remain outside scope.
 
 - 2026-12-06: User requested removal of the remaining Project 01 CLI advisory and Studio schema-warning causes. Project 01 uses the user’s Git-based Vercel deployment workflow; the optional local CLI deploy command is removed. The Studio retains embedded `workExperience` data but no longer exposes standalone `workExperience` editing; stored data is not deleted. The previously authorized combined PR and squash merge remain in scope; live deployment remains separate.
+
+# User decision — Project 11 frontend-only and deferred comparison (2026-12-28)
+
+Approval reference `C1-P11-FRONTEND-20261228`: user specified frontend-only showcases for the collection, requested Project 11's forms not use real SMTP/backend, and explicitly deferred the all-21 visual comparison. Other existing projects are not represented as already converted. The user authorized verification, security review, push, PR update and squash merge after verification. This decision does not assert that external checks passed or override repository protections.

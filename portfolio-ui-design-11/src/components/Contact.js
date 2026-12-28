@@ -1,10 +1,10 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import contactImg from "../assets/img/contact-img.svg";
 import 'animate.css';
 import TrackVisibility from './Visibility';
 
-// Contact section: demo by default; an explicitly configured endpoint can receive submissions.
+// This portfolio is a frontend-only demonstration; form data stays in the page.
 export const Contact = () => {
   const formInitialDetails = {
     firstName: '',
@@ -14,8 +14,6 @@ export const Contact = () => {
     message: ''
   }
   const [formDetails, setFormDetails] = useState(formInitialDetails);
-  const [sending, setSending] = useState(false);
-  const submitting = useRef(false);
   const [status, setStatus] = useState({}); // { success: boolean, message: string } after submit.
 
   const onFormUpdate = (category, value) => {
@@ -25,33 +23,9 @@ export const Contact = () => {
       }))
   }
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    if (submitting.current) return;
-    const endpoint = import.meta.env.VITE_CONTACT_API_URL;
-    if (!endpoint) {
-      setStatus({ success: true, message: "Demo only: your message was not sent or stored." });
-      return;
-    }
-    submitting.current = true;
-    setSending(true);
-    setStatus({});
-    try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formDetails),
-      });
-      const result = await response.json();
-      if (!response.ok || result.code !== 200) throw new Error("Contact request failed");
-      setFormDetails(formInitialDetails);
-      setStatus({ success: true, message: "Message sent successfully" });
-    } catch {
-      setStatus({ success: false, message: "Something went wrong, please try again later." });
-    } finally {
-      submitting.current = false;
-      setSending(false);
-    }
+    setStatus({ success: true, message: "Demo only: your message was not sent or stored." });
   };
 
   return (
@@ -70,23 +44,24 @@ export const Contact = () => {
               {({ isVisible }) =>
                 <div className={isVisible ? "animate__animated animate__fadeIn" : ""}>
                 <h2>Get In Touch</h2>
+                <p>Demo form: messages are not sent or stored.</p>
                 <form onSubmit={handleSubmit}>
                   <Row>
                     <Col size={12} sm={6} className="px-1">
-                      <input aria-label="First Name" required maxLength={100} disabled={sending} type="text" value={formDetails.firstName} placeholder="First Name" onChange={(e) => onFormUpdate('firstName', e.target.value)} />
+                      <input aria-label="First Name" required maxLength={100} type="text" value={formDetails.firstName} placeholder="First Name" onChange={(e) => onFormUpdate('firstName', e.target.value)} />
                     </Col>
                     <Col size={12} sm={6} className="px-1">
-                      <input aria-label="Last Name" required maxLength={100} disabled={sending} type="text" value={formDetails.lastName} placeholder="Last Name" onChange={(e) => onFormUpdate('lastName', e.target.value)}/>
+                      <input aria-label="Last Name" required maxLength={100} type="text" value={formDetails.lastName} placeholder="Last Name" onChange={(e) => onFormUpdate('lastName', e.target.value)}/>
                     </Col>
                     <Col size={12} sm={6} className="px-1">
-                      <input aria-label="Email Address" required maxLength={254} disabled={sending} type="email" value={formDetails.email} placeholder="Email Address" onChange={(e) => onFormUpdate('email', e.target.value)} />
+                      <input aria-label="Email Address" required maxLength={254} type="email" value={formDetails.email} placeholder="Email Address" onChange={(e) => onFormUpdate('email', e.target.value)} />
                     </Col>
                     <Col size={12} sm={6} className="px-1">
-                      <input aria-label="Phone No." maxLength={40} disabled={sending} type="tel" value={formDetails.phone} placeholder="Phone No." onChange={(e) => onFormUpdate('phone', e.target.value)}/>
+                      <input aria-label="Phone No." maxLength={40} type="tel" value={formDetails.phone} placeholder="Phone No." onChange={(e) => onFormUpdate('phone', e.target.value)}/>
                     </Col>
                     <Col size={12} className="px-1">
-                      <textarea aria-label="Message" required maxLength={5000} disabled={sending} rows="6" value={formDetails.message} placeholder="Message" onChange={(e) => onFormUpdate('message', e.target.value)}></textarea>
-                      <button type="submit" disabled={sending}><span>{sending ? "Sending..." : "Send"}</span></button>
+                      <textarea aria-label="Message" required maxLength={5000} rows="6" value={formDetails.message} placeholder="Message" onChange={(e) => onFormUpdate('message', e.target.value)}></textarea>
+                      <button type="submit"><span>Send</span></button>
                     </Col>
                     {
                       status.message &&
