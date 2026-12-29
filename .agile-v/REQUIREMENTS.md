@@ -39,3 +39,6 @@
 
 | REQ-0035 | Polish Project 13 with accessible coordinated viewport motion, a complementary About illustration, four directional testimonial reveals and smaller footer branding, retaining its existing identity. | Verify section navigation, responsive motion, accessibility, original media and build readiness. |
 | REQ-0036 | Make Project 13 contact a local-only demo with no EmailJS transmission even when legacy configuration exists. | Test validation, honest feedback and no provider requests. |
+
+| REQ-0037 | Polish Project 14 with accessible, coordinated viewport motion and a continuous full-width work reel with original local cartoon concept art, retaining existing 3D and identity. | Verify looping, hover/focus/touch pauses, reduced motion, navigation and 3D fallback on desktop and mobile. |
+| REQ-0038 | Apply Project 14 Vercel guardrails appropriate to a static Vite site, validate a patched Node 26 and review compatible dependency updates without changing firewall settings. | Run audit, lint, tests and build; assess applicable hosting and document residual risks. |

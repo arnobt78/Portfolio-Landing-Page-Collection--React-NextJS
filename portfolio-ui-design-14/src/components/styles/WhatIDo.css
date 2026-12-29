@@ -396,3 +396,8 @@
   outline: 2px solid var(--accentColor);
   outline-offset: 4px;
 }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .what-content { transition: box-shadow .35s ease, border-color .35s ease; }
+  .what-content:hover { box-shadow: 0 0 36px rgba(194,164,255,.14); }
+}

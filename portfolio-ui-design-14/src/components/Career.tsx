@@ -11,6 +11,7 @@ const Career = () => {
           My career <span>&</span>
           <br /> experience
         </h2>
+        <p className="career-demo-note">Illustrative milestones for this portfolio demo.</p>
         <div className="career-info">
           <div className="career-timeline">
             <div className="career-dot"></div>
@@ -18,43 +19,40 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Position In Company</h4>
-                <h5>Company Name</h5>
+                <h4>Explore</h4>
+                <h5>Learn and experiment</h5>
               </div>
-              <h3>20XX</h3>
+              <h3>01</h3>
             </div>
             <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim
-              labore sit non ipsum temporibus quidem, deserunt eaque officiis
-              mollitia ratione suscipit repellat.
+              Explore new tools and ideas through experiments, curiosity and
+              an ongoing love of learning.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Position In Company</h4>
-                <h5>Company Name</h5>
+                <h4>Build</h4>
+                <h5>Make ideas tangible</h5>
               </div>
-              <h3>20XX</h3>
+              <h3>02</h3>
             </div>
             <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim
-              labore sit non ipsum temporibus quidem, deserunt eaque officiis
-              mollitia ratione suscipit repellat.
+              Turn sketches into responsive projects that balance visual
+              character with practical functionality.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Position In Company</h4>
-                <h5>Company Name</h5>
+                <h4>Refine</h4>
+                <h5>Keep improving</h5>
               </div>
-              <h3>NOW</h3>
+              <h3>03</h3>
             </div>
             <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim
-              labore sit non ipsum temporibus quidem, deserunt eaque officiis
-              mollitia ratione suscipit repellat.
+              Test, improve and polish the small details that make digital
+              experiences feel clear and engaging.
             </p>
           </div>
         </div>

@@ -148,16 +148,16 @@ const TechStack = () => {
   }, []);
 
   useEffect(() => {
-    /** Enable physics interaction only after user has scrolled past #work */
+    /** Enable physics as the section following #work approaches the viewport. */
     const handleScroll = () => {
-      const scrollY = window.scrollY || document.documentElement.scrollTop;
-      const threshold = document.getElementById("work")?.getBoundingClientRect().top ?? Infinity;
-      setIsActive(scrollY > threshold);
+      const workBottom = document.getElementById("work")?.getBoundingClientRect().bottom ?? Infinity;
+      setIsActive(workBottom <= window.innerHeight);
     };
     // Scroll fires during both manual and smooth navigation; no polling is needed.
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
     handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => { window.removeEventListener("scroll", handleScroll); window.removeEventListener("resize", handleScroll); };
   }, []);
   const materials = useMemo(() => {
     return textures.map(

@@ -1,20 +1,26 @@
 ---
-eval_run_id: ER-C1-P13-POLISH-20261228
-eval_timestamp: 2026-12-28T20:16:33Z
+eval_run_id: ER-C1-P14-POLISH-20261229
+eval_timestamp: 2026-12-29T15:05:54Z
 policy_version_ref: N/A
 eval_gate_status: PASS
 eval_gate_rationale: >-
-  Independent scoped verification of REQ-0035 and REQ-0036 passed with limitations.
-  Physical devices, Safari, screen readers, real audio playback, CI and production
-  deployment of this revision are not established by this evaluation.
+  Independent scoped browser and source verification of Project 14 REQ-0037–0038
+  passed with limitations. Physical devices, physical GPUs, Safari, screen readers,
+  live deployment and CI were not verified.
 thresholds:
-  project_13_browser_behavior: pass with limitations
-  frontend_only_contact: pass within reviewed scope
+  project_14_reel_and_motion: pass with limitations
+  three_dimensional_scene: software WebGL verified; physical GPU unverified
   accessibility_and_physical_devices: partial; not fully assessed
   ci_and_deployment: not verified
 ---
-
 # Evaluation results
+
+## Project 14 polish — 2026-12-29
+
+**Scoped independent behavior PASS WITH LIMITATIONS** for REQ-0037–0038. Source inspection and Chromium production-preview checks at 320, 375, 1440 and 3840 CSS pixels covered the continuous work reel, six locally loaded images, dynamic clone count and an approximately 0.04 px loop-boundary difference, with no horizontal page overflow. The duplicate cycle was hidden from accessibility APIs. Actual pointer hover and exit paused and resumed the reel; keyboard focus paused it, and actual keyboard and emulated touch activation paused and resumed it. After correcting a focus-related resume defect, a fresh document confirmed that actual mouse pause and resume work without moving focus. Reduced-motion changes stopped the animation and showed all six cards, and reverting restored it. Scrolling the reel offscreen and simulating document visibility changes paused it and returning resumed it. A SwiftShader software-WebGL run displayed the character and confirmed the technology scene activates after the work section boundary; the no-3D continuation was exercised separately. No failed requests or uncaught exceptions occurred in the final stable reel run. One transient stale-chunk 404 occurred across a concurrent rebuild and disappeared on a fresh stable preview. Source inspection also confirmed external social links have descriptive placeholder labels and `noopener noreferrer`. Physical touch hardware, Safari, screen readers, physical GPUs, production deployment and CI were not tested. Security, full performance and collection-wide visual distinctness were not established by this evaluation.
+
+Historical evaluation metadata: `ER-C1-P13-POLISH-20261228`, 2026-12-28T20:16:33Z, scoped gate status `PASS`; this run covered REQ-0035–0036.
+
 
 ## Project 13 polish — 2026-12-28
 

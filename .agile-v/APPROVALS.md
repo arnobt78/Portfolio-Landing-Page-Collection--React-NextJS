@@ -1,5 +1,7 @@
 # Approvals
 
+- 2026-12-29: User approved C1-P14-POLISH-20261229, recreation of preview-branch, original cartoon concept reel, and Project 14-only guardrail/dependency work. Publication and firewall changes remain separate.
+
 - 2026-12-28: User authorized Project 13 deep verification, security review, push, PR and squash merge into main, with integrated preview-branch cleanup. Actual CI and production deployment require separate verification.
 
 - 2026-12-28: User approved C1-P13-POLISH-20261228, including About cartoon, footer-only name sizing, local-only contact, and recreation of preview-branch. Publication remains separate.

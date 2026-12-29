@@ -84,8 +84,8 @@ const WhatIDo = () => {
               <h3>DEVELOP</h3>
               <h4>Description</h4>
               <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas
-                quia aliquid laboriosam ducimus sit molestiae.
+                Build responsive, reliable interfaces with a focus on clear
+                structure, performance and the details that make them useful.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
@@ -125,8 +125,8 @@ const WhatIDo = () => {
               <h3>DESIGN</h3>
               <h4>Description</h4>
               <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas
-                quia aliquid laboriosam ducimus sit molestiae
+                Shape ideas into expressive visual experiences through
+                thoughtful layouts, playful motion and careful interaction.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">

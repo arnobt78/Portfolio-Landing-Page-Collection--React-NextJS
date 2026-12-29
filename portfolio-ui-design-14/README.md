@@ -92,7 +92,7 @@ portfolio-ui-14/
 │   │   ├── About.tsx
 │   │   ├── WhatIDo.tsx
 │   │   ├── Career.tsx
-│   │   ├── Work.tsx            # Horizontal scroll section (GSAP pin + scrub)
+│   │   ├── Work.tsx            # Accessible continuous concept-project reel
 │   │   ├── Contact.tsx
 │   │   ├── TechStack.tsx       # 3D canvas with physics spheres (Rapier)
 │   │   ├── Loading.tsx         # Loader UI; exports setProgress for character load
@@ -100,7 +100,7 @@ portfolio-ui-14/
 │   │   ├── Cursor.tsx          # Custom cursor
 │   │   ├── SocialIcons.tsx
 │   │   ├── HoverLinks.tsx      # Reusable hover link text effect
-│   │   ├── WorkImage.tsx       # Work item image (optional video on hover)
+│   │   ├── WorkImage.tsx       # Legacy optional image/video component (not used by the reel)
 │   │   ├── Character/          # 3D character
 │   │   │   ├── index.tsx       # Wraps Scene
 │   │   │   ├── Scene.tsx      # Three.js scene, camera, renderer, character load, animations
@@ -120,7 +120,7 @@ portfolio-ui-14/
 
 ### Prerequisites
 
-- **Node.js** 26.x
+- **Node.js** 26.15.1 or newer within the 26.x line
 - **npm** and Git LFS (for the tracked GLB asset)
 
 ### Install and run
@@ -162,7 +162,7 @@ npm run lint
 This project **does not use any environment variables** in the source code. There are no `import.meta.env` or `process.env` references for app configuration.
 
 - You **do not need** a `.env` file to run or build the project.
-- For deployment (e.g. Vercel), you can leave environment variables empty unless you add your own (e.g. analytics IDs, feature flags).
+- For deployment on Vercel, use this folder as the project root, `npm run build` and `dist`. The project is a static Vite frontend; it has no API or Next.js image optimizer. Firewall settings are managed separately in Vercel and are not changed by this repository.
 - If you later add env vars (e.g. `VITE_ANALYTICS_ID`), create a `.env` or `.env.local` and prefix them with `VITE_` so Vite exposes them to the client. Never commit secrets to the repo.
 
 ---
@@ -203,7 +203,7 @@ This project **does not use any environment variables** in the source code. Ther
 - **About** – Section with title “About Me” and paragraph.
 - **WhatIDo** – “What I Do” title and content boxes; touch devices get click-to-expand behavior.
 - **Career** – Timeline-style list of roles and descriptions.
-- **Work** – Horizontal scrolling gallery of work items (GSAP ScrollTrigger pin + scrub).
+- **Work** – Continuous full-width reel of locally hosted, illustrative concept projects. Hovering a card, focusing the reel or using its pause control stops motion; reduced motion shows a stationary gallery.
 - **TechStack** – R3F canvas with physics-enabled spheres and tech logos; desktop only.
 - **Contact** – Email, phone, social links, and “Designed and Developed by John Doe”.
 
@@ -212,7 +212,7 @@ This project **does not use any environment variables** in the source code. Ther
 - **Loading** – Progress-based loader; exports `setProgress` so the character loader can update the same progress.
 - **HoverLinks** – Text link with hover “clone” effect; used in Navbar and SocialIcons.
 - **SocialIcons** – Side social links + resume button.
-- **WorkImage** – Image (and optional video on hover) for work items.
+- **WorkImage** – Legacy optional image/video component; the current work reel does not use it.
 
 ### Character (3D)
 
@@ -238,7 +238,7 @@ There are **no routes** in this project. It is a single-page application:
 | **Loading screen**     | `LoadingProvider` shows `<Loading>` until percent reaches 100 and post-load animation runs; character loader calls `setProgress(callback)` to update the same percent. |
 | **3D character**       | Loaded in `Character/Scene` (GLB), with lighting, intro animation, and head tracking (mouse/touch). Desktop only.                                                      |
 | **Tech stack 3D**      | R3F + Rapier physics; spheres with tech logos; N8AO post-processing. Lazy-loaded, desktop only.                                                                        |
-| **Scroll animations**  | GSAP ScrollTrigger on character position/rotation, career timeline, work horizontal scroll; `splitText`/`splitTextFree` for text reveal on `.para` and `.title`.       |
+| **Scroll animations**  | GSAP ScrollTrigger on character position/rotation, career timeline, work-section reveals; `splitText`/`splitTextFree` for text reveal on `.para` and `.title`.       |
 | **Landing animations** | After load, `initialFX` runs: split text on landing, GSAP timelines, and “Designer / Developer” loop.                                                                  |
 | **Custom cursor**      | `Cursor` component; `requestAnimationFrame` + GSAP for smooth follow; `data-cursor` for state.                                                                         |
 | **Responsive**         | Sections reflow; character and TechStack hidden on small screens; WhatIDo uses touch-friendly click.                                                                   |
@@ -251,7 +251,7 @@ There are **no routes** in this project. It is a single-page application:
 2. **Loading:** `LoadingProvider` shows the loader; `setProgress` is passed to the character loader so the same 0–100 value updates the UI. When the model is ready, `progress.loaded()` resolves and intro animations run; then `setIsLoading(false)` hides the loader.
 3. **Sections:** All sections live in one scroll. Navbar links use `data-href="#about"` (etc.) and smooth-scroll to the corresponding section. No router.
 4. **3D:** Character uses a single Three.js scene/renderer in `Scene.tsx`; TechStack uses a separate R3F `<Canvas>` with physics. Both are optional on small screens.
-5. **Animations:** GSAP + ScrollTrigger drive scroll-linked timelines (e.g. character move, work horizontal scroll); `splitText` / `splitTextFree` split text for reveal animations; `initialFX` runs once after load for landing text effects.
+5. **Animations:** GSAP + ScrollTrigger drive scroll-linked timelines (e.g. character move, work-section reveals); `splitText` / `splitTextFree` split text for reveal animations; `initialFX` runs once after load for landing text effects.
 
 ---
 
@@ -340,3 +340,5 @@ If you have any questions or want to share your work, reach out via GitHub or my
 **Enjoy building and learning!** 🚀
 
 Thank you! 😊
+
+The six work images are original generated concept illustrations. The reel pauses when offscreen or when the page is hidden. Existing character assets are preserved.
