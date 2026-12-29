@@ -1,17 +1,23 @@
 ---
-eval_run_id: ER-C1-CURATION-20261229
+eval_run_id: ER-C1-RENUMBER-20261229
 eval_timestamp: 2026-12-29
 policy_version_ref: N/A
 eval_gate_status: PASS
 eval_gate_rationale: >-
-  Independent archive and repository review passed, and the six Vercel
-  project IDs were deleted and confirmed absent. GitHub CI remains separate.
+  Independent scoped review verified project mapping and local configuration
+  preservation. CI, Vercel deployments and target URL ownership remain separate.
 thresholds:
-  archives_and_collection: pass
-  vercel_deletion: verified absent
-  github_release: pending
+  local_mapping_and_lfs: pass
+  environment_file_preservation: pass
+  ci_and_target_urls: pending
 ---
 # Evaluation results
+
+## Project renumbering — REQ-0040
+
+Independent review confirmed all 1,923 tracked project files map to the correct folders, and checked manifests, lockfiles, CI, README, metadata, local ignored environment files and the Git LFS model. Reviewer-identified stale project labels were fixed and rechecked. Offline clean-install dry-runs passed for new Projects 11 and 12; the primary agent separately ran builds. No Vercel deployment or production URL was verified by this review.
+
+Historical curation evaluation: `ER-C1-CURATION-20261229`, gate PASS; the six archived Vercel projects were deleted and confirmed absent.
 
 ## Collection curation — REQ-0039
 
