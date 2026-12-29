@@ -11,21 +11,15 @@ These are frontend demos; optional provider integrations require separate config
 | `portfolio-ui-design-01` | `https://github.com/arnobt78/portfolio-ui-1.git` | Next.js | `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`, `SENTRY_PROJECT` |
 | `portfolio-ui-design-02` | `https://github.com/arnobt78/portfolio-ui-2.git` | React/Vite | None found in templates |
 | `portfolio-ui-design-03` | `https://github.com/arnobt78/portfolio-ui-3.git` | React/Vite | None found in templates |
-| `portfolio-ui-design-04` | `https://github.com/arnobt78/portfolio-ui-4.git` | React/Vite | `VITE_APP_EMAILJS_PUBLIC_KEY`, `VITE_APP_EMAILJS_SERVICE_ID`, `VITE_APP_EMAILJS_TEMPLATE_ID` |
 | `portfolio-ui-design-05` | `https://github.com/arnobt78/portfolio-ui-5.git` | React/Vite | None found in templates |
 | `portfolio-ui-design-06` | `https://github.com/arnobt78/portfolio-ui-6.git` | React/Vite | None found in templates |
 | `portfolio-ui-design-07` | `https://github.com/arnobt78/portfolio-ui-7.git` | React/Vite | None found in templates |
 | `portfolio-ui-design-08` | `https://github.com/arnobt78/portfolio-ui-8.git` | React/Vite | None found in templates |
 | `portfolio-ui-design-09` | `https://github.com/arnobt78/portfolio-ui-9.git` | Next.js | None found in templates |
-| `portfolio-ui-design-10` | `https://github.com/arnobt78/10-tailwind-portfolio.git` | React/Vite | None found in templates |
 | `portfolio-ui-design-11` | `https://github.com/arnobt78/portfolio-ui-11--not-.git` | React/Vite | `EMAIL_PASS`, `EMAIL_TO`, `EMAIL_USER`, `PORT`, `VITE_MAILCHIMP_ID`, `VITE_MAILCHIMP_U`, `VITE_MAILCHIMP_URL` |
-| `portfolio-ui-design-12` | `https://github.com/arnobt78/portfolio-ui-12.git` | React/Vite | None found in templates |
 | `portfolio-ui-design-13` | `https://github.com/arnobt78/portfolio-ui-13.git` | React/Vite | `VITE_PUBLIC_KEY`, `VITE_SERVICE_ID`, `VITE_TEMPLATE_ID` |
 | `portfolio-ui-design-14` | `https://github.com/arnobt78/portfolio-ui-14.git` | React/Vite | None found in templates |
-| `portfolio-ui-design-15` | `https://github.com/arnobt78/portfolio-ui-15.git` | React/Vite | None found in templates |
-| `portfolio-ui-design-16` | `https://github.com/arnobt78/portfolio-ui-16.git` | React/Vite | `DISABLE_ESLINT_PLUGIN`, `GENERATE_SOURCEMAP` |
 | `portfolio-ui-design-17` | `https://github.com/arnobt78/portfolio-ui-17.git` | Next.js | `GITHUB_TOKEN`, `LOOPS_API_KEY`, `NEXT_PUBLIC_SUPABASE_ANON`, `NEXT_PUBLIC_SUPABASE_URL`, `PAGESPEED_API_KEY`, `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN`, `SUPABASE_SERVICE_ROLE_KEY` |
-| `portfolio-ui-design-18` | `https://github.com/arnobt78/portfolio-ui-18.git` | Next.js | None found in templates |
 | `portfolio-ui-design-19` | `https://github.com/arnobt78/portfolio-ui-19.git` | Next.js | `NEXT_PUBLIC_GITHUB_STATS_URL`, `NEXT_PUBLIC_GITHUB_STREAK_STATS_URL`, `NEXT_PUBLIC_PUBLIC_KEY`, `NEXT_PUBLIC_SERVICE_ID`, `NEXT_PUBLIC_TEMPLATE_ID` |
 | `portfolio-ui-design-20` | `https://github.com/arnobt78/portfolio-ui-20.git` | Next.js | None found in templates |
 | `portfolio-ui-design-21` | `https://github.com/arnobt78/portfolio-ui-21.git` | Next.js | None found in templates |

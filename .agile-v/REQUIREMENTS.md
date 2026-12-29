@@ -2,7 +2,8 @@
 
 | ID | Requirement | Evidence / acceptance |
 | --- | --- | --- |
-| REQ-0001 | Preserve the 21 independent applications and their existing working files, including uncommitted changes. | Compare the saved working-tree inventory before and after cleanup; investigate missing LFS content. |
+| REQ-0039 | Archive Projects 04, 10, 12, 15, 16 and 18 locally, remove them from the current collection and matching Vercel projects, and preserve Git history. | Six individually verified ZIPs including Project 16 local configuration; remaining 15-project inventory and CI; confirmed GitHub and Vercel outcomes. |
+| REQ-0001 | Historically preserve the 21 independent applications and their existing working files, including uncommitted changes; REQ-0039 supersedes the collection count for the six approved removals. | Compare the saved working-tree inventory before and after cleanup; investigate missing LFS content. |
 | REQ-0002 | Preserve local Git history and remove only approved nested metadata after verified backup and explicit approval. | Verify backups and approved targets; confirm no nested repositories remain and one root repository exists. |
 | REQ-0003 | Initialize a simple root collection and accurately document projects, licensing, setup, security, and contribution practices. | Review root files against actual projects and license texts; no shared application tooling by default. |
 | REQ-0004 | Exclude secrets and generated files from the root repository without excluding legitimate source or lockfiles. | Test ignore rules and inspect prospective staged contents without revealing secrets. |
