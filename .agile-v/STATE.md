@@ -1,6 +1,6 @@
 # State: collection consolidation
 
-- Collection curation (REQ-0039): User approved archiving Projects 04, 10, 12, 15, 16 and 18 outside the repository, including Project 16 local configuration; remove them from the current collection and matching Vercel projects while retaining Git history. Six ZIPs were verified file-by-file. Vercel authentication is pending. Use preview-branch and the approved PR workflow.
+- Collection curation (REQ-0039): User approved archiving Projects 04, 10, 12, 15, 16 and 18 outside the repository, including Project 16 local configuration; remove them from the current collection and matching Vercel projects while retaining Git history. Six ZIPs were verified file-by-file. The six matching Vercel projects were deleted and confirmed absent; complete the approved preview-branch PR workflow and verify CI.
 
 - Collection curation Vercel inventory: In team `arnob9`, the six matching project roots use Node 26.x and the collection Git repository. The Vercel names are `portfolio-ui-design-04`, `portfolio-ui-design-10`, `portfolio-ui-design-12`, `portfolio-ui-design-15`, `portfolio-ui-16`, and `portfolio-ui-18`; each has its corresponding `portfolio-ui-N.vercel.app` domain. All use Vite except 18, which uses Next.js; 12 and 16 specify `dist`, and the others use default output settings. No project environment variables were listed. This inventory precedes deletion and contains no secret values.
 

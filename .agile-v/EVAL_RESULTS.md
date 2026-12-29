@@ -2,20 +2,20 @@
 eval_run_id: ER-C1-CURATION-20261229
 eval_timestamp: 2026-12-29
 policy_version_ref: N/A
-eval_gate_status: PENDING
+eval_gate_status: PASS
 eval_gate_rationale: >-
-  Independent archive and repository review passed, but Vercel project
-  identification and deletion and the GitHub release remain pending.
+  Independent archive and repository review passed, and the six Vercel
+  project IDs were deleted and confirmed absent. GitHub CI remains separate.
 thresholds:
   archives_and_collection: pass
-  vercel_deletion: pending authentication
+  vercel_deletion: verified absent
   github_release: pending
 ---
 # Evaluation results
 
 ## Collection curation — REQ-0039
 
-Independent review passed for six archive integrity checks, tracked-file inventory and content, Project 16 local configuration presence, and the matching 15-project folder, README, CI matrix and migration inventory. Four SVGs preserve checkout line endings rather than Git-normalized bytes. Vercel and GitHub release are pending.
+Independent review passed for six archive integrity checks, tracked-file inventory and content, Project 16 local configuration presence, and the matching 15-project folder, README, CI matrix and migration inventory. Four SVGs preserve checkout line endings rather than Git-normalized bytes. The six matching Vercel project IDs were deleted and confirmed absent; GitHub release remains pending.
 
 Historical Project 14 evaluation metadata: `ER-C1-P14-POLISH-20261229`, gate PASS; physical devices, GPUs, Safari and screen readers unverified.
 
