@@ -1,3 +1,7 @@
+import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 /**
  * Contact section: email, phone, social links, and footer credit.
  * Links use data-cursor="disable" so the custom cursor does not switch to icon mode.
@@ -5,9 +9,19 @@
 import { MdArrowOutward, MdCopyright } from "react-icons/md";
 import "./styles/Contact.css";
 
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
 const Contact = () => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  useGSAP(() => {
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(".contact-box", { y: 20, opacity: 0.65, duration: 0.7, stagger: 0.12, ease: "power2.out", scrollTrigger: { trigger: ".contact-flex", start: "top 90%", once: true } });
+    });
+    return () => media.revert();
+  }, { scope: sectionRef });
   return (
-    <div className="contact-section section-container" id="contact">
+    <div className="contact-section section-container" id="contact" ref={sectionRef}>
       <div className="contact-container">
         <h3>Contact</h3>
         <div className="contact-flex">
@@ -30,6 +44,7 @@ const Contact = () => {
             <a
               href="https://google.com"
               target="_blank"
+              rel="noopener noreferrer"
               data-cursor="disable"
               className="contact-social"
             >
@@ -38,6 +53,7 @@ const Contact = () => {
             <a
               href="https://google.com"
               target="_blank"
+              rel="noopener noreferrer"
               data-cursor="disable"
               className="contact-social"
             >
@@ -46,6 +62,7 @@ const Contact = () => {
             <a
               href="https://google.com"
               target="_blank"
+              rel="noopener noreferrer"
               data-cursor="disable"
               className="contact-social"
             >
@@ -54,6 +71,7 @@ const Contact = () => {
             <a
               href="https://google.com"
               target="_blank"
+              rel="noopener noreferrer"
               data-cursor="disable"
               className="contact-social"
             >

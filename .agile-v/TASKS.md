@@ -1,5 +1,11 @@
 # Prioritized tasks
 
+## Project 14 polish — C1-P14-POLISH-20261229
+
+1. REQ-0037: Implemented accessible original-art work reel and coordinated motion while preserving the character.
+2. REQ-0038: Validated patched Node 26 and compatible dependency updates; firewall settings remain unchanged.
+3. Completed scoped lint, tests, build, audit and independent browser checks; see validation and evaluation records. Publication and firewall changes are separate.
+
 ## Project 13 polish — C1-P13-POLISH-20261228
 
 1. REQ-0035: Preserve the existing design while polishing About, testimonial and section motion, original art and footer.

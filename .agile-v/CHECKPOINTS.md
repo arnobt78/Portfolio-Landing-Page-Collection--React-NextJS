@@ -51,3 +51,5 @@ This checkpoint approves the specified metadata cleanup and the project 04 and 0
 
 | Project 07 frontend showcase follow-up | APPROVED | C1-P07-SHOWCASE-20261222 | User approved the animation, local portraits, auto-rotation and mailto contact plan. |
 | Project 13 polish | IMPLEMENTED | C1-P13-POLISH-20261228 | Approved work completed locally; independent scoped review passed with limitations. Publication remains separate. |
+
+| Project 14 polish | IMPLEMENTED | C1-P14-POLISH-20261229 | Approved scope complete locally; independent verification passed with limitations. Publication remains separate. |

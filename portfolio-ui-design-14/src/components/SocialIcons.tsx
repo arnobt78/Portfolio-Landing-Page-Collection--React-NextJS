@@ -64,22 +64,22 @@ const SocialIcons = () => {
     <div className="icons-section">
       <div className="social-icons" data-cursor="icons" id="social">
         <span>
-          <a href="https://google.com" target="_blank">
+          <a href="https://google.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub (placeholder link)">
             <FaGithub />
           </a>
         </span>
         <span>
-          <a href="https://google.com" target="_blank">
+          <a href="https://google.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (placeholder link)">
             <FaLinkedinIn />
           </a>
         </span>
         <span>
-          <a href="https://google.com" target="_blank">
+          <a href="https://google.com" target="_blank" rel="noopener noreferrer" aria-label="X (placeholder link)">
             <FaXTwitter />
           </a>
         </span>
         <span>
-          <a href="https://google.com" target="_blank">
+          <a href="https://google.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram (placeholder link)">
             <FaInstagram />
           </a>
         </span>
