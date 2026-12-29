@@ -1,5 +1,11 @@
 # Prioritized tasks
 
+## Collection curation — REQ-0039
+
+1. Six private ZIP archives verified independently; remove archived folders and align the current 15-project inventory and CI.
+2. Authenticate Vercel, verify project identities and domains, then delete only the six approved projects.
+3. Complete independent release gate, authorized PR checks and squash merge; clean up the merged preview branch.
+
 ## Project 14 polish — C1-P14-POLISH-20261229
 
 1. REQ-0037: Implemented accessible original-art work reel and coordinated motion while preserving the character.

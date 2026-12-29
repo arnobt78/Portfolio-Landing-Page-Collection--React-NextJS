@@ -1,19 +1,23 @@
 ---
-eval_run_id: ER-C1-P14-POLISH-20261229
-eval_timestamp: 2026-12-29T15:05:54Z
+eval_run_id: ER-C1-CURATION-20261229
+eval_timestamp: 2026-12-29
 policy_version_ref: N/A
-eval_gate_status: PASS
+eval_gate_status: PENDING
 eval_gate_rationale: >-
-  Independent scoped browser and source verification of Project 14 REQ-0037–0038
-  passed with limitations. Physical devices, physical GPUs, Safari, screen readers,
-  live deployment and CI were not verified.
+  Independent archive and repository review passed, but Vercel project
+  identification and deletion and the GitHub release remain pending.
 thresholds:
-  project_14_reel_and_motion: pass with limitations
-  three_dimensional_scene: software WebGL verified; physical GPU unverified
-  accessibility_and_physical_devices: partial; not fully assessed
-  ci_and_deployment: not verified
+  archives_and_collection: pass
+  vercel_deletion: pending authentication
+  github_release: pending
 ---
 # Evaluation results
+
+## Collection curation — REQ-0039
+
+Independent review passed for six archive integrity checks, tracked-file inventory and content, Project 16 local configuration presence, and the matching 15-project folder, README, CI matrix and migration inventory. Four SVGs preserve checkout line endings rather than Git-normalized bytes. Vercel and GitHub release are pending.
+
+Historical Project 14 evaluation metadata: `ER-C1-P14-POLISH-20261229`, gate PASS; physical devices, GPUs, Safari and screen readers unverified.
 
 ## Project 14 polish — 2026-12-29
 

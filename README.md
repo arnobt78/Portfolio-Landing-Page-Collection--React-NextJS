@@ -5,7 +5,7 @@
 [![Next.js](https://img.shields.io/badge/Next.js-Apps-black)](https://nextjs.org/)
 [![Vite](https://img.shields.io/badge/Vite-Apps-646CFF)](https://vite.dev/)
 
-A collection of 21 standalone portfolio and landing-page projects for exploring React, Next.js, Vite, animation, 3D graphics, and responsive interfaces. Each folder has its own source, dependencies, assets, and README.
+A collection of 15 standalone portfolio and landing-page projects for exploring React, Next.js, Vite, animation, 3D graphics, and responsive interfaces. Each folder has its own source, dependencies, assets, and README.
 
 ---
 
@@ -18,21 +18,15 @@ Choose a project to read its setup guide, feature walkthrough, and screenshots. 
 | [01](portfolio-ui-design-01/README.md) | [![Next.js](https://img.shields.io/badge/Next.js-black)](https://nextjs.org/) Next.js, TypeScript, Tailwind CSS | Animated developer portfolio with a 3D globe and project sections.      | [portfolio-ui-1.vercel.app](https://portfolio-ui-1.vercel.app/)             |
 | [02](portfolio-ui-design-02/README.md) | [![Vite](https://img.shields.io/badge/Vite-646CFF)](https://vite.dev/) React/Vite, JavaScript, Tailwind CSS     | 3D astronaut portfolio with interactive sections and a contact form.    | [portfolio-ui-02.vercel.app](https://portfolio-ui-02.vercel.app/)           |
 | [03](portfolio-ui-design-03/README.md) | [![Vite](https://img.shields.io/badge/Vite-646CFF)](https://vite.dev/) React/Vite, JavaScript, Tailwind CSS     | 3D portfolio with animation and a contact form.                         | [portfolio-ui-3.vercel.app](https://portfolio-ui-3.vercel.app/)             |
-| [04](portfolio-ui-design-04/README.md) | [![Vite](https://img.shields.io/badge/Vite-646CFF)](https://vite.dev/) React/Vite, JavaScript, Tailwind CSS     | Developer portfolio with 3D visuals and an experience timeline.         | [portfolio-ui-4.vercel.app](https://portfolio-ui-4.vercel.app/)             |
 | [05](portfolio-ui-design-05/README.md) | [![Vite](https://img.shields.io/badge/Vite-646CFF)](https://vite.dev/) React/Vite, JavaScript, Tailwind CSS     | Portfolio with 3D visuals and scroll-triggered animation.               | [portfolio-ui-5.vercel.app](https://portfolio-ui-5.vercel.app/)             |
 | [06](portfolio-ui-design-06/README.md) | [![Vite](https://img.shields.io/badge/Vite-646CFF)](https://vite.dev/) React/Vite, JavaScript, Tailwind CSS     | Dark-themed portfolio with a contact form.                              | [portfolio-ui-6.vercel.app](https://portfolio-ui-6.vercel.app/)             |
 | [07](portfolio-ui-design-07/README.md) | [![Vite](https://img.shields.io/badge/Vite-646CFF)](https://vite.dev/) React/Vite, JavaScript                   | Animated section-based portfolio using mock data.                       | [portfolio-ui-7.vercel.app](https://portfolio-ui-7.vercel.app/)   |
 | [08](portfolio-ui-design-08/README.md) | [![Vite](https://img.shields.io/badge/Vite-646CFF)](https://vite.dev/) React/Vite, JavaScript, Tailwind CSS     | 3D developer portfolio with project showcases and workflow cards.            | [portfolio-ui-8.vercel.app](https://portfolio-ui-8.vercel.app/) |
 | [09](portfolio-ui-design-09/README.md) | [![Next.js](https://img.shields.io/badge/Next.js-black)](https://nextjs.org/) Next.js, TypeScript, Tailwind CSS | Light editorial magazine portfolio with collage and scroll motion.                        | [portfolio-ui-9.vercel.app](https://portfolio-ui-9.vercel.app/)   |
-| [10](portfolio-ui-design-10/README.md) | [![Vite](https://img.shields.io/badge/Vite-646CFF)](https://vite.dev/) React/Vite, JavaScript, Tailwind CSS     | Cinematic studio portfolio demo with concept projects and motion.       | [portfolio-ui-10.vercel.app](https://portfolio-ui-10.vercel.app/) |
 | [11](portfolio-ui-design-11/README.md) | [![Vite](https://img.shields.io/badge/Vite-646CFF)](https://vite.dev/) React/Vite, JavaScript                   | Retro desktop portfolio with frontend-only contact and newsletter demos. | [portfolio-ui-11.vercel.app](https://portfolio-ui-11.vercel.app/) |
-| [12](portfolio-ui-design-12/README.md) | [![Vite](https://img.shields.io/badge/Vite-646CFF)](https://vite.dev/) React/Vite, JavaScript                   | Creative workshop portfolio with concept studies and 3D visuals.        | [portfolio-ui-12.vercel.app](https://portfolio-ui-12.vercel.app/) |
 | [13](portfolio-ui-design-13/README.md) | [![Vite](https://img.shields.io/badge/Vite-646CFF)](https://vite.dev/) React/Vite, JavaScript, Tailwind CSS     | Portfolio with animated cards, experience and contact sections.         | [portfolio-ui-13.vercel.app](https://portfolio-ui-13.vercel.app/) |
 | [14](portfolio-ui-design-14/README.md) | [![Vite](https://img.shields.io/badge/Vite-646CFF)](https://vite.dev/) React/Vite, TypeScript                   | 3D character portfolio with physics and scroll animation.               | [portfolio-ui-14.vercel.app](https://portfolio-ui-14.vercel.app/) |
-| [15](portfolio-ui-design-15/README.md) | [![Vite](https://img.shields.io/badge/Vite-646CFF)](https://vite.dev/) React/Vite, JavaScript, Tailwind CSS     | Portfolio with animated sections and data-driven content.               | [portfolio-ui-15.vercel.app](https://portfolio-ui-15.vercel.app/) (planned) |
-| [16](portfolio-ui-design-16/README.md) | [![Vite](https://img.shields.io/badge/Vite-646CFF)](https://vite.dev/) React/Vite, JavaScript                   | Portfolio with project gallery and contact form.                        | [portfolio-ui-16.vercel.app](https://portfolio-ui-16.vercel.app/) (planned) |
 | [17](portfolio-ui-design-17/README.md) | [![Next.js](https://img.shields.io/badge/Next.js-black)](https://nextjs.org/) Next.js, TypeScript, Tailwind CSS | Developer portfolio and MDX blog with optional Supabase integration.    | [portfolio-ui-17.vercel.app](https://portfolio-ui-17.vercel.app/) (planned) |
-| [18](portfolio-ui-design-18/README.md) | [![Next.js](https://img.shields.io/badge/Next.js-black)](https://nextjs.org/) Next.js, TypeScript, Tailwind CSS | Developer portfolio with experience, projects and contact sections.     | [portfolio-ui-18.vercel.app](https://portfolio-ui-18.vercel.app/) (planned) |
 | [19](portfolio-ui-design-19/README.md) | [![Next.js](https://img.shields.io/badge/Next.js-black)](https://nextjs.org/) Next.js, JavaScript, Tailwind CSS | Creative portfolio with 3D visuals and optional contact integration.    | [portfolio-ui-19.vercel.app](https://portfolio-ui-19.vercel.app/) (planned) |
 | [20](portfolio-ui-design-20/README.md) | [![Next.js](https://img.shields.io/badge/Next.js-black)](https://nextjs.org/) Next.js, TypeScript, Tailwind CSS | Portfolio and MDX blog with dynamic Open Graph images.                  | [portfolio-ui-20.vercel.app](https://portfolio-ui-20.vercel.app/) (planned) |
 | [21](portfolio-ui-design-21/README.md) | [![Next.js](https://img.shields.io/badge/Next.js-black)](https://nextjs.org/) Next.js, TypeScript, Tailwind CSS | Portfolio with blog, theme switching and contact integration.           | [portfolio-ui-21.vercel.app](https://portfolio-ui-21.vercel.app/) (planned) |
@@ -43,7 +37,7 @@ Project 01 has been deployed. Addresses marked **planned** follow the requested 
 
 ## How the collection is organized
 
-Each `portfolio-ui-design-01` through `portfolio-ui-design-21` directory is an independent application. There is no root npm workspace or shared dependency install. The projects use different combinations of JavaScript, TypeScript, Tailwind CSS, Three.js, React Three Fiber, GSAP, and Framer Motion.
+Each listed `portfolio-ui-design-*` directory is an independent application; project numbers are retained and are not consecutive. There is no root npm workspace or shared dependency install. The projects use different combinations of JavaScript, TypeScript, Tailwind CSS, Three.js, React Three Fiber, GSAP, and Framer Motion.
 
 ```text
 portfolio-landing-page-collection/

@@ -2,6 +2,7 @@
 
 | Date | Decision | Rationale | Requirements |
 | --- | --- | --- | --- |
+| 2026-12-29 | User approved six local verified archives, removal of Projects 04, 10, 12, 15, 16 and 18 from current collection and Vercel, and preservation of Git history. | REQ-0039 supersedes REQ-0001 collection count; include Project 16 local configuration in its private archive. | REQ-0039 |
 | 2026-11-20 | Treat the user's report of deleted GitHub and Vercel projects as superseding the attached scenario's live-deployment assumption. | Avoid asserting active deployments or recoverable remotes without evidence. | REQ-0001, REQ-0003 |
 | 2026-11-20 | Preserve complete nested Git directories outside the collection before requesting cleanup approval. | Remote deletion makes local history particularly valuable; backups retain refs, reflogs, dangling objects, and the pre-existing invalid ref. | REQ-0001, REQ-0002 |
 | 2026-11-20 | Stop before cleanup and record the missing LFS model and project 11 Git error. | Exact cleanup approval and preservation review are required by the agreed plan. | REQ-0001, REQ-0002, REQ-0006 |

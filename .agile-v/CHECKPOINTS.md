@@ -2,6 +2,7 @@
 
 | Checkpoint | Status | Resume token | Required decision |
 | --- | --- | --- | --- |
+| Collection curation | PENDING | C1-CURATION-20261229 | Archives and local removal verified; Vercel authentication, deletions and authorized GitHub release pending. |
 | Project 12 workshop redesign | IMPLEMENTED | C1-P12-WORKSHOP-20261228 | Approved scope implemented locally; scoped independent review passed with limitations. Publication remains separate. |
 | Project 09 and 11 distinct redesigns | APPROVED | C1-P09-P11-DISTINCT-20261227 | User approved the scoped plan and local-only work. |
 | Project 10 assets and Project 11 cosmic redesign | APPROVED | C1-P10-ASSETS-P11-COSMIC-20261227 | User approved the scoped plan and preview-branch recreation. |
