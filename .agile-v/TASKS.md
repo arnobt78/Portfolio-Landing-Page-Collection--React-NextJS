@@ -1,5 +1,11 @@
 # Prioritized tasks
 
+## Project renumbering — REQ-0040
+
+1. Local paths, documentation and CI renamed; independent mapping review and representative builds passed.
+2. Record Vercel project identities, configure each new root, push the branch and verify preview/CI before merge.
+3. Rename Vercel projects and verify correct production deployments before changing each numbered URL; record any unavailable aliases or external integration limitations.
+
 ## Collection curation — REQ-0039
 
 1. Six private ZIP archives verified independently; remove archived folders and align the current 15-project inventory and CI.
