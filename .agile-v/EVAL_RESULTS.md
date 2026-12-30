@@ -1,17 +1,23 @@
 ---
-eval_run_id: ER-C1-RENUMBER-20261229
-eval_timestamp: 2026-12-29
+eval_run_id: ER-C1-P12-POLISH-20261230
+eval_timestamp: 2026-12-30
 policy_version_ref: N/A
 eval_gate_status: PASS
 eval_gate_rationale: >-
-  Independent scoped review verified project mapping and local configuration
-  preservation. CI, Vercel deployments and target URL ownership remain separate.
+  Independent scoped browser and source verification passed after fixes.
+  Physical devices, external providers, CI and production remain separate.
 thresholds:
-  local_mapping_and_lfs: pass
-  environment_file_preservation: pass
-  ci_and_target_urls: pending
+  local_routes_and_motion: pass with limitations
+  accessibility_and_no_javascript: scoped pass
+  ci_and_deployment: pending
 ---
 # Evaluation results
+
+## Project 12 polish — REQ-0041–0042
+
+Independent Chromium checks at 320 and 1440 px covered all 11 main routes, keyboard navigation, the biography tabs, all speaking portraits, video hover zoom, nine hardware links, reduced motion, no-JavaScript homepage visibility and image optimizer allowed/rejected paths. Fixes addressed a 360px minimum width, mobile clipping, invisible initial profile/portraits, reduced-motion photos and video hover. No local HTTP errors or uncaught exceptions were captured; external requests were blocked. Physical devices, Safari, screen readers, real providers and deployed behavior were not tested.
+
+Historical renumbering evaluation: `ER-C1-RENUMBER-20261229`, gate PASS; deployment and URL cutover were separate.
 
 ## Project renumbering — REQ-0040
 
@@ -157,3 +163,7 @@ Project 04, 2026-12-21: **PASS WITH WARNINGS** (gate PASS). Independent reviewer
 ## Project 06 testimonial refinement — 2026-12-22
 
 **PASS WITH LIMITATIONS** for scoped local verification. Independent source and security reviewers found no blocker; see VALIDATION_SUMMARY.md for Chromium and Node 26 checks. The user-requested absence of a persistent autoplay pause control remains a potential accessibility limitation. Safari, physical devices, external delivery and deployment of this revision remain unverified; PR checks are separate.
+
+## Project 12 PR review follow-up — 2026-12-31
+
+**PASS WITH LIMITATIONS** for targeted local verification after the motion and focus fixes. See VALIDATION_SUMMARY.md. Production deployment and configured provider behavior require separate verification.

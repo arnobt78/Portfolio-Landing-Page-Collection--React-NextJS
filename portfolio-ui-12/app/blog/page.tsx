@@ -66,7 +66,7 @@ export default async function BlogPage({
         <h1 className="mx-auto max-w-2xl text-center text-4xl font-medium leading-tight tracking-tighter text-text-primary md:text-6xl md:leading-[64px]">
           {category
             ? `Articles about ${category}`
-            : "Insightful && helpful content curated for you."}
+            : "Insightful & helpful content curated for you."}
         </h1>
       </GridWrapper>
 

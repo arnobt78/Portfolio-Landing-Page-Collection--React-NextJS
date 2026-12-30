@@ -2,6 +2,7 @@
 
 | Checkpoint | Status | Resume token | Required decision |
 | --- | --- | --- | --- |
+| Project 12 polish | VERIFIED | C1-P12-POLISH-20261230 | Independent local review passed with limits; authorized PR, CI and deployment pending. |
 | Project renumbering | IMPLEMENTED | C1-RENUMBER-20261229 | Local mapping and independent review passed; Vercel and authorized GitHub release remain pending. |
 | Collection curation | PENDING | C1-CURATION-20261229 | Archives and local removal verified; six Vercel projects deleted and confirmed absent. Authorized GitHub release pending. |
 | Project 12 workshop redesign | IMPLEMENTED | C1-P12-WORKSHOP-20261228 | Approved scope implemented locally; scoped independent review passed with limitations. Publication remains separate. |

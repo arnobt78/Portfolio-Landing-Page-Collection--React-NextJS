@@ -2,6 +2,8 @@
 
 | ID | Requirement | Evidence / acceptance |
 | --- | --- | --- |
+| REQ-0041 | Polish Project 12 with accessible viewport motion, card glow, targeted original demo artwork and corrected showcase links while preserving its existing visual identity and internal navigation. | Verify routes, responsive motion, keyboard and reduced motion, artwork and external links. |
+| REQ-0042 | Assess Project 12 Vercel guardrails and compatible security/runtime updates while preserving optional server features. | Node 26 clean install, lint, tests, build, audit, scoped security review and documented hosting limits. |
 | REQ-0040 | Renumber the 15 retained projects in existing order as portfolio-ui-01 through portfolio-ui-15, including repository paths, Vercel project names and matching numbered production URLs. | Preserve source, ignored local configuration, Git LFS assets and project identity; validate mappings, CI, deployment and resulting domains. |
 | REQ-0039 | Archive Projects 04, 10, 12, 15, 16 and 18 locally, remove them from the current collection and matching Vercel projects, and preserve Git history. | Six individually verified ZIPs including Project 16 local configuration; remaining 15-project inventory and CI; confirmed GitHub and Vercel outcomes. |
 | REQ-0001 | Historically preserve the 21 independent applications and their existing working files, including uncommitted changes; REQ-0039 supersedes the collection count for the six approved removals. | Compare the saved working-tree inventory before and after cleanup; investigate missing LFS content. |

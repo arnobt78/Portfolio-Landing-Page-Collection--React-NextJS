@@ -10,6 +10,8 @@ interface BentoCardProps {
   showHoverGradient?: boolean;
   hideOverflow?: boolean;
   linkTo?: string;
+  onFocus?: React.FocusEventHandler<HTMLAnchorElement>;
+  onBlur?: React.FocusEventHandler<HTMLAnchorElement>;
 }
 
 export function BentoCard({
@@ -21,10 +23,12 @@ export function BentoCard({
   showHoverGradient = true,
   hideOverflow = true,
   linkTo,
+  onFocus,
+  onBlur,
 }: BentoCardProps) {
   const cardContent = (
     <div
-      className={`group relative flex flex-col rounded-2xl border border-border-primary bg-bg-primary p-6 hover:bg-white ${
+      className={`showcase-card group relative flex flex-col rounded-2xl border border-border-primary bg-bg-primary p-6 hover:bg-white ${
         hideOverflow && "overflow-hidden"
       } ${height} row-span-${rowSpan} col-span-${colSpan} ${className}`}
     >
@@ -63,7 +67,7 @@ export function BentoCard({
 
   if (linkTo) {
     return linkTo.startsWith("/") ? (
-      <Link href={linkTo} className="block">
+      <Link href={linkTo} className="block" onFocus={onFocus} onBlur={onBlur}>
         {cardContent}
       </Link>
     ) : (
@@ -72,6 +76,8 @@ export function BentoCard({
         target={linkTo.startsWith("mailto:") ? undefined : "_blank"}
         rel={linkTo.startsWith("mailto:") ? undefined : "noopener noreferrer"}
         className="block"
+        onFocus={onFocus}
+        onBlur={onBlur}
       >
         {cardContent}
       </a>

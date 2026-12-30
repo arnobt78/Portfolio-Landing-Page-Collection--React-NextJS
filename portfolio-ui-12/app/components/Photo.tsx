@@ -2,7 +2,8 @@
 
 import { Ref, forwardRef } from "react";
 import Image, { ImageProps } from "next/image";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue } from "framer-motion";
+import { useLiveReducedMotion } from "../hooks/useLiveReducedMotion";
 
 import { cn } from "../lib/utils";
 
@@ -38,6 +39,7 @@ export const Photo = ({
     * (direction === "left" ? -1 : 1);
   const x = useMotionValue(200);
   const y = useMotionValue(200);
+  const reducedMotion = useLiveReducedMotion();
 
   function handleMouse(event) {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -52,20 +54,21 @@ export const Photo = ({
 
   return (
     <motion.div
-      drag
+      drag={!reducedMotion}
       dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
-      whileTap={{ scale: 1.2, zIndex: 9999 }}
-      whileHover={{
+      whileTap={reducedMotion ? undefined : { scale: 1.2, zIndex: 9999 }}
+      whileHover={reducedMotion ? undefined : {
         scale: 1.1,
         rotateZ: 2 * (direction === "left" ? -1 : 1),
         zIndex: 9999,
       }}
-      whileDrag={{
+      whileDrag={reducedMotion ? undefined : {
         scale: 1.1,
         zIndex: 9999,
       }}
-      initial={{ rotate: 0 }}
+      initial={false}
       animate={{ rotate: rotation }}
+      transition={reducedMotion ? { duration: 0 } : undefined}
       style={{
         width,
         height,
@@ -75,7 +78,7 @@ export const Photo = ({
         WebkitTouchCallout: "none",
         WebkitUserSelect: "none",
         userSelect: "none",
-        touchAction: "none",
+        touchAction: "pan-y",
       }}
       className={cn(
         className,

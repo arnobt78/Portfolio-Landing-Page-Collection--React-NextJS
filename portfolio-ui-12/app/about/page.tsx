@@ -45,8 +45,8 @@ export default function AboutPage() {
                     <Photo
                       width={140}
                       height={140}
-                      src="/braydon_speaking_photo.jpeg"
-                      alt="John Doe"
+                      src="/showcase/speaker-one.webp"
+                      alt="Illustrated creative portrait"
                       direction="left"
                     />
                   </div>
@@ -54,8 +54,8 @@ export default function AboutPage() {
                     <Photo
                       width={140}
                       height={140}
-                      src="/braydon_headshot_1.jpeg"
-                      alt="John Doe"
+                      src="/showcase/speaker-two.webp"
+                      alt="Illustrated creative portrait"
                       direction="right"
                     />
                   </div>
@@ -63,8 +63,8 @@ export default function AboutPage() {
                     <Photo
                       width={140}
                       height={140}
-                      src="/braydon_headshot_3.jpg"
-                      alt="John Doe"
+                      src="/showcase/speaker-three.webp"
+                      alt="Illustrated creative portrait"
                       direction="left"
                     />
                   </div>
@@ -105,8 +105,8 @@ export default function AboutPage() {
                     <ShadowBox width={188} height={278}></ShadowBox>
                     <img
                       className="absolute left-0 top-0 h-[270px] w-[180px] rotate-[-8deg] rounded-lg object-cover shadow"
-                      src="/knights_kwest.jpeg"
-                      alt="A headshot"
+                      src="/showcase/speaker-two.webp"
+                      alt="Illustrated creative portrait"
                     />
                   </div>
                 </div>
@@ -127,8 +127,8 @@ export default function AboutPage() {
                   <ShadowBox width={188} height={278}></ShadowBox>
                   <img
                     className="absolute left-0 top-0 h-[270px] w-[180px] rotate-[-8deg] rounded-lg object-cover shadow"
-                    src="/knights_kwest.jpeg"
-                    alt="A headshot"
+                    src="/showcase/speaker-two.webp"
+                    alt="Illustrated creative portrait"
                   />
                 </div>
               </div>
@@ -142,8 +142,8 @@ export default function AboutPage() {
                     <ShadowBox width={188} height={278}></ShadowBox>
                     <img
                       className="absolute left-0 top-0 h-[270px] w-[180px] rotate-[8deg] rounded-lg object-cover shadow"
-                      src="/c3_speaker_head.png"
-                      alt="Speaking at C3 Conf!"
+                      src="/showcase/speaker-one.webp"
+                      alt="Illustrated creative portrait"
                     />
                   </div>
                 </div>
@@ -164,8 +164,8 @@ export default function AboutPage() {
                   <ShadowBox width={188} height={278}></ShadowBox>
                   <img
                     className="absolute left-0 top-0 h-[270px] w-[180px] rotate-[8deg] rounded-lg object-cover shadow"
-                    src="/braydon_headshot_3.jpg"
-                    alt="Speaking at C3 Conf!"
+                    src="/showcase/speaker-three.webp"
+                    alt="Illustrated creative portrait"
                   />
                 </div>
               </div>
@@ -179,8 +179,8 @@ export default function AboutPage() {
                     <ShadowBox width={188} height={278}></ShadowBox>
                     <img
                       className="absolute left-0 top-0 h-[270px] w-[180px] rotate-[-8deg] rounded-lg object-cover shadow"
-                      src="/braydon_and_pj.jpeg"
-                      alt="A headshot"
+                      src="/showcase/speaker-three.webp"
+                      alt="Illustrated creative portrait"
                     />
                   </div>
                 </div>
@@ -206,8 +206,8 @@ export default function AboutPage() {
                   <ShadowBox width={188} height={278}></ShadowBox>
                   <img
                     className="absolute left-0 top-0 h-[270px] w-[180px] rotate-[-8deg] rounded-lg object-cover shadow"
-                    src="/braydon_and_pj.jpeg"
-                    alt="A headshot"
+                    src="/showcase/speaker-three.webp"
+                    alt="Illustrated creative portrait"
                   />
                 </div>
               </div>
@@ -221,8 +221,8 @@ export default function AboutPage() {
                     <ShadowBox width={188} height={278}></ShadowBox>
                     <img
                       className="absolute left-0 top-0 h-[270px] w-[180px] rotate-[8deg] rounded-lg object-cover shadow"
-                      src="/braydon_speaking_photo.jpeg"
-                      alt="A headshot"
+                      src="/showcase/speaker-one.webp"
+                      alt="Illustrated creative portrait"
                     />
                   </div>
                 </div>
@@ -248,8 +248,8 @@ export default function AboutPage() {
                   <ShadowBox width={188} height={278}></ShadowBox>
                   <img
                     className="absolute left-0 top-0 h-[270px] w-[180px] rotate-[8deg] rounded-lg object-cover shadow"
-                    src="/braydon_speaking_photo.jpeg"
-                    alt="A headshot"
+                    src="/showcase/speaker-one.webp"
+                    alt="Illustrated creative portrait"
                   />
                 </div>
               </div>

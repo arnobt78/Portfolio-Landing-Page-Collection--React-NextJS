@@ -2,7 +2,6 @@
 
 import { motion, type Variants } from "framer-motion";
 import { Photo } from "./Photo";
-import { useEffect, useState } from "react";
 
 type Direction = "left" | "right";
 type PhotoPosition = { x: string; y: string; order: number };
@@ -12,29 +11,6 @@ export const PhotoGallery = ({
 }: {
   animationDelay?: number;
 }) => {
-  const [isVisible, setIsVisible] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    // First make the container visible with a fade-in
-    const visibilityTimer = setTimeout(() => {
-      setIsVisible(true);
-    }, animationDelay * 1000);
-
-    // Then start the photo animations after a short delay
-    const animationTimer = setTimeout(
-      () => {
-        setIsLoaded(true);
-      },
-      (animationDelay + 0.4) * 1000,
-    ); // Add 0.4s for the opacity transition
-
-    return () => {
-      clearTimeout(visibilityTimer);
-      clearTimeout(animationTimer);
-    };
-  }, [animationDelay]);
-
   // Animation variants for the container
   const containerVariants: Variants = {
     hidden: { opacity: 1 },
@@ -124,23 +100,21 @@ export const PhotoGallery = ({
     <div className="relative mb-8 hidden h-[350px] w-full items-center justify-center lg:flex">
       <motion.div
         className="relative mx-auto flex w-full max-w-6xl justify-center"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: isVisible ? 1 : 0 }}
-        transition={{ duration: 0.4, ease: "easeOut" }}
+        initial={false}
       >
         <motion.div
           className="relative flex w-full justify-center"
           variants={containerVariants}
-          initial="hidden"
-          animate={isLoaded ? "visible" : "hidden"}
+          initial={false}
+          animate="visible"
         >
           <div className="relative h-[220px] w-[220px]">
             {/* Render photos in reverse order so that higher z-index photos are rendered later in the DOM */}
             {[...photos].reverse().map((photo) => (
               <motion.div
                 key={photo.id}
-                className="absolute left-0 top-0"
-                style={{ zIndex: photo.zIndex }} // Apply z-index directly in style
+                className="hero-gallery-photo absolute left-0 top-0"
+                style={{ zIndex: photo.zIndex, animationDelay: `${animationDelay + photo.order * 0.08}s` }}
                 variants={photoVariants}
                 custom={{
                   x: photo.x,

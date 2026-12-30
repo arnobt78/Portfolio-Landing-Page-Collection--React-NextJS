@@ -40,10 +40,6 @@ body.modal-open {
   --sh-comment: #64758b;
 }
 
-html {
-  min-width: 360px;
-}
-
 @keyframes marquee {
   from {
     transform: translateX(0);
@@ -548,6 +544,100 @@ blockquote p {
    Responsive & Accessibility
    =========================================== */
 
+/* Shared card treatment keeps the existing light palette while adding depth. */
+.showcase-card,
+.showcase-glow {
+  box-shadow: 0 2px 8px rgb(39 46 78 / 0.045);
+  transition: box-shadow 380ms ease, border-color 380ms ease, transform 380ms ease;
+}
+
+.showcase-card {
+  position: relative;
+}
+
+.showcase-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: radial-gradient(circle at 75% 0%, rgb(165 180 252 / 0.18), transparent 58%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 380ms ease;
+}
+
+.showcase-card:hover::after,
+.showcase-card:focus-within::after,
+a:focus-visible .showcase-card::after {
+  opacity: 1;
+}
+
+.showcase-card:hover,
+.showcase-card:focus-within,
+a:focus-visible .showcase-card,
+.showcase-glow:hover,
+.showcase-glow:focus-within,
+a:focus-visible .showcase-glow {
+  border-color: rgb(129 140 248 / 0.65);
+  box-shadow: 0 12px 30px rgb(79 70 229 / 0.12), 0 2px 10px rgb(39 46 78 / 0.07);
+}
+
+.showcase-image-frame {
+  overflow: hidden;
+}
+
+@supports (overflow: clip) {
+  .site-shell {
+    overflow-x: clip;
+  }
+
+  .showcase-image-frame {
+    overflow: clip;
+  }
+}
+
+.showcase-image {
+  transition: transform 650ms cubic-bezier(.22, 1, .36, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .showcase-card:hover {
+    transform: translateY(-3px) rotate(-0.2deg);
+  }
+
+  .showcase-card:hover .showcase-image {
+    transform: scale(1.045);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-gallery-photo {
+    animation: hero-gallery-arrive 650ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+}
+
+@keyframes hero-gallery-arrive {
+  from { translate: 0 12px; }
+  to { translate: 0 0; }
+}
+
+/* Scroll-linked image movement is progressive; unsupported browsers stay static. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .showcase-image-frame .showcase-image {
+      animation: showcase-image-parallax linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+@keyframes showcase-image-parallax {
+  from { translate: 0 -1%; scale: 1.02; }
+  to { translate: 0 1%; scale: 1.02; }
+}
+
 /* Hide on touch devices since hover doesn't work well */
 @media (hover: none) and (pointer: coarse) {
   .link-preview-popover {
@@ -557,6 +647,14 @@ blockquote p {
 
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  .showcase-card,
+  .showcase-glow,
+  .showcase-card::after,
+  .showcase-image {
+    transition: none;
+    animation: none;
+  }
+
   .link-preview-popover {
     transition: none;
   }

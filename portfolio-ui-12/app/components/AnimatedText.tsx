@@ -1,7 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ReactNode } from "react";
+import { useEffect, useRef, type ElementType, type ReactNode } from "react";
 
 type AnimatedTextProps = {
   children: ReactNode;
@@ -18,17 +17,29 @@ export function AnimatedText({
   className = "",
   as = "div",
 }: AnimatedTextProps) {
-  const Component = motion[as];
+  const element = useRef<HTMLElement>(null);
+  const Component = as as ElementType;
+
+  useEffect(() => {
+    const node = element.current;
+    const preference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    if (!node || preference?.matches || typeof node.animate !== "function") return;
+    // The server-rendered heading remains visible even if JavaScript never runs.
+    const animation = node.animate(
+      [{ translate: "0px 10px" }, { translate: "0px 0px" }],
+      { duration: duration * 1000, delay: delay * 1000, fill: "backwards", easing: "cubic-bezier(.22, 1, .36, 1)" },
+    );
+    const stopForReducedMotion = () => { if (preference?.matches) animation.cancel(); };
+    preference?.addEventListener?.("change", stopForReducedMotion);
+    return () => {
+      preference?.removeEventListener?.("change", stopForReducedMotion);
+      animation.cancel();
+    };
+  }, [delay, duration]);
 
   return (
     <Component
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{
-        duration,
-        ease: "easeOut",
-        delay,
-      }}
+      ref={element}
       className={className}
     >
       {children}

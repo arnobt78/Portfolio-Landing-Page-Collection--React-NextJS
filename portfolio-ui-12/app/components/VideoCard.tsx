@@ -25,14 +25,14 @@ export function VideoCard({
   target?: string;
   thumbnailUrl: string;
   videoUrl?: string;
-  duration: number;
+  duration?: number;
   title: string;
   subtitle: string;
 }) {
   let videoRef = useRef<HTMLVideoElement>(null);
 
   return (
-    <Link href={url} target={target}>
+    <Link href={url} target={target} rel={target === "_blank" ? "noopener noreferrer" : undefined} className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">
       {videoUrl ? (
         <div
           onPointerLeave={() => {
@@ -59,22 +59,22 @@ export function VideoCard({
             preload="auto"
             className="hidden aspect-video w-full rounded-lg bg-gray-950 object-cover group-hover:block dark:bg-gray-900"
           />
-          <div className="absolute bottom-3 right-3 rounded-sm bg-gray-950/50 p-1 text-xs/3 font-semibold text-white">
+          {duration !== undefined && <div className="absolute bottom-3 right-3 rounded-sm bg-gray-950/50 p-1 text-xs/3 font-semibold text-white">
             {formatDuration(duration)}
-          </div>
+          </div>}
         </div>
       ) : (
-        <div className="relative">
+        <div className="showcase-card showcase-image-frame relative overflow-hidden rounded-lg">
           <Image
             src={thumbnailUrl}
             width={400}
             height={225}
             alt=""
-            className="aspect-video w-full rounded-lg bg-gray-950 object-cover group-hover:hidden dark:bg-gray-900"
+            className="showcase-image aspect-video w-full rounded-lg bg-gray-950 object-cover dark:bg-gray-900"
           />
-          <div className="absolute bottom-3 right-3 rounded-sm bg-gray-950/50 p-1 text-xs/3 font-semibold text-white">
+          {duration !== undefined && <div className="absolute bottom-3 right-3 rounded-sm bg-gray-950/50 p-1 text-xs/3 font-semibold text-white">
             {formatDuration(duration)}
-          </div>
+          </div>}
         </div>
       )}
       <p className="mt-4 text-sm/6 font-semibold text-text-primary">{title}</p>

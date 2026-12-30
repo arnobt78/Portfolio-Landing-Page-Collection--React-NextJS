@@ -29,7 +29,7 @@ export function CategoryBarChart({
   const maxCount = Math.max(...categories.map((c) => c.count), 1);
   const displayCategories = categories.slice(0, 6);
 
-  const cardClassName = "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border-primary bg-bg-primary p-6 transition-all duration-300 hover:border-indigo-400 hover:bg-white";
+  const cardClassName = "showcase-glow group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border-primary bg-bg-primary p-6 transition-all duration-300 hover:border-indigo-400 hover:bg-white";
 
   // Mobile: Plain div (zero animation overhead)
   if (shouldReduceAnimations) {

@@ -58,7 +58,7 @@ export function MostViewedArticleCard({
   // Use actual value immediately if animations are reduced to prevent flash from 0
   const effectiveDisplayCount = shouldReduceAnimations ? viewCount : displayCount;
 
-  const cardClassName = "group relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-2xl border border-border-primary bg-bg-primary transition-all duration-300 hover:border-indigo-400 hover:bg-white";
+  const cardClassName = "showcase-glow group relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-2xl border border-border-primary bg-bg-primary transition-all duration-300 hover:border-indigo-400 hover:bg-white";
 
   // Mobile: Plain div (zero animation overhead)
   if (shouldReduceAnimations) {
