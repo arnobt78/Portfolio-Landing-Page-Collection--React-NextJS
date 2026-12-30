@@ -27,7 +27,7 @@ export function AnimatedText({
     // The server-rendered heading remains visible even if JavaScript never runs.
     const animation = node.animate(
       [{ translate: "0px 10px" }, { translate: "0px 0px" }],
-      { duration: duration * 1000, delay: delay * 1000, easing: "cubic-bezier(.22, 1, .36, 1)" },
+      { duration: duration * 1000, delay: delay * 1000, fill: "backwards", easing: "cubic-bezier(.22, 1, .36, 1)" },
     );
     const stopForReducedMotion = () => { if (preference?.matches) animation.cancel(); };
     preference?.addEventListener?.("change", stopForReducedMotion);

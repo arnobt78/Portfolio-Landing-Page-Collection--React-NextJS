@@ -89,7 +89,7 @@ export default function RootLayout({
       >
         <main
           className={cx(
-            "relative flex flex-1 flex-col overflow-x-hidden border-x border-border-primary/50",
+            "site-shell relative flex flex-1 flex-col overflow-x-hidden border-x border-border-primary/50",
           )}
         >
           <ViewportMotion />

@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useLiveReducedMotion } from "../hooks/useLiveReducedMotion";
 import { ShadowBox } from "./ShadowBox";
 
 interface AnimatedMobilePhotosProps {
@@ -9,7 +10,7 @@ interface AnimatedMobilePhotosProps {
 }
 
 export function AnimatedMobilePhotos({ delay, images = ["/c3_speaker_head.png", "/braydon_speaking_photo.jpeg", "/braydon_headshot_4.jpg"] }: AnimatedMobilePhotosProps) {
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useLiveReducedMotion();
   return (
     <div className="relative -mx-12 lg:hidden">
       <div className="relative w-full overflow-hidden py-12">

@@ -2,7 +2,8 @@
 
 import { Ref, forwardRef } from "react";
 import Image, { ImageProps } from "next/image";
-import { motion, useMotionValue, useReducedMotion } from "framer-motion";
+import { motion, useMotionValue } from "framer-motion";
+import { useLiveReducedMotion } from "../hooks/useLiveReducedMotion";
 
 import { cn } from "../lib/utils";
 
@@ -38,7 +39,7 @@ export const Photo = ({
     * (direction === "left" ? -1 : 1);
   const x = useMotionValue(200);
   const y = useMotionValue(200);
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useLiveReducedMotion();
 
   function handleMouse(event) {
     const rect = event.currentTarget.getBoundingClientRect();

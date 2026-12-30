@@ -1,13 +1,14 @@
 "use client";
 
 import { BentoCard } from "./BentoCard";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useLiveReducedMotion } from "../hooks/useLiveReducedMotion";
 import React from "react";
 
 export function SpeakingBento() {
   const [isHovered, setIsHovered] = React.useState(false);
   const [isFocused, setIsFocused] = React.useState(false);
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useLiveReducedMotion();
   const isActive = (isHovered || isFocused) && !reducedMotion;
 
   return (

@@ -44,7 +44,7 @@ export function ViewportMotion() {
                 { opacity: 0.88, translate: `${direction}px 14px` },
                 { opacity: 1, translate: "0px 0px" },
               ],
-              { duration: 650, delay: Math.min(index - 1, 4) * 70, easing: "cubic-bezier(.22, 1, .36, 1)" },
+              { duration: 650, delay: Math.min(index - 1, 4) * 70, fill: "backwards", easing: "cubic-bezier(.22, 1, .36, 1)" },
             );
             animations.add(animation);
             animation.onfinish = animation.oncancel = () => animations.delete(animation);

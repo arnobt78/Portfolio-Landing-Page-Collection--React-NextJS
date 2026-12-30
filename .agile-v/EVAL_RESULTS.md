@@ -163,3 +163,7 @@ Project 04, 2026-12-21: **PASS WITH WARNINGS** (gate PASS). Independent reviewer
 ## Project 06 testimonial refinement — 2026-12-22
 
 **PASS WITH LIMITATIONS** for scoped local verification. Independent source and security reviewers found no blocker; see VALIDATION_SUMMARY.md for Chromium and Node 26 checks. The user-requested absence of a persistent autoplay pause control remains a potential accessibility limitation. Safari, physical devices, external delivery and deployment of this revision remain unverified; PR checks are separate.
+
+## Project 12 PR review follow-up — 2026-12-31
+
+**PASS WITH LIMITATIONS** for targeted local verification after the motion and focus fixes. See VALIDATION_SUMMARY.md. Production deployment and configured provider behavior require separate verification.

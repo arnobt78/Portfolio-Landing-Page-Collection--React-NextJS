@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useLiveReducedMotion } from "../hooks/useLiveReducedMotion";
 
 const PROFILE_IMAGES = [
   "/braydon_headshot_1.jpeg",
@@ -13,7 +14,7 @@ const PROFILE_IMAGES = [
 export function ProfilePicture() {
   const [imageSrc, setImageSrc] = useState("/braydon_headshot_1.jpeg");
   const [isChanging, setIsChanging] = useState(false);
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useLiveReducedMotion();
 
   const changeImage = useCallback(() => {
     setIsChanging(true);

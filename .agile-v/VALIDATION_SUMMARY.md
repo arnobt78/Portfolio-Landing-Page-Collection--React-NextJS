@@ -280,6 +280,8 @@ Collection final local evaluation (2026-12-06): clean, isolated Node 26 installs
 
 - PR #42 review follow-up: raised contact field font size to at least 16px to prevent small-input zoom on iOS. Node 26.14 clean install, lint, build and fresh lockfile audit passed with zero findings; Chromium at 320px measured all three controls at 16px, validated completed form inputs and found no horizontal overflow or page errors. Physical iOS Safari was not tested.
 
+- Project 12 PR #55 review follow-up (2026-12-31): Node 26 lint, eight tests and isolated production build passed. An independent Chromium recheck confirmed scroll-driven parallax, keyboard focus glow, live reduced-motion changes and no horizontal overflow across 11 routes at 320px. Reduced-motion transitions settled within 500ms in the tested scenarios. Safari, physical devices, screen readers and live integrations remain unverified.
+
 
 ## Project 07 hero badge follow-up — 2026-12-22
 
