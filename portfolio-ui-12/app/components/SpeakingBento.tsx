@@ -1,30 +1,33 @@
 "use client";
 
 import { BentoCard } from "./BentoCard";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import React from "react";
 
 export function SpeakingBento() {
   const [isHovered, setIsHovered] = React.useState(false);
+  const [isFocused, setIsFocused] = React.useState(false);
+  const reducedMotion = useReducedMotion();
+  const isActive = (isHovered || isFocused) && !reducedMotion;
 
   return (
-    <BentoCard linkTo="/speaking" height="h-[276px]">
+    <BentoCard linkTo="/speaking" height="h-[276px]" onFocus={() => setIsFocused(true)} onBlur={() => setIsFocused(false)}>
       <div
         className="group h-full"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
         <span className="absolute left-1/2 -translate-x-1/2">
-          <CirclePattern isHovered={isHovered} />
+          <CirclePattern isHovered={isActive} />
         </span>
         <span className="absolute bottom-16 left-1/2 z-20 -translate-x-1/2">
-          <AudioIndicator isHovered={isHovered} />
+          <AudioIndicator isHovered={isActive} />
         </span>
-        <div className="flex justify-around">
+        <div className="relative z-10 flex justify-around">
           <motion.span
             className="mt-16"
             initial={{ y: 0 }}
-            animate={{ y: isHovered ? -6 : 0 }}
+            animate={{ y: isActive ? -6 : 0 }}
             transition={{
               duration: 0.6,
               ease: "easeOut",
@@ -33,13 +36,13 @@ export function SpeakingBento() {
               stiffness: 150,
             }}
           >
-            <SecondaryPhoto imgSrc="/c3_speaker_head.png" />
+            <SecondaryPhoto imgSrc="/showcase/speaker-one.webp" />
           </motion.span>
 
           <motion.span
             className="z-20 mt-4"
             initial={{ y: 0 }}
-            animate={{ y: isHovered ? -8 : 0 }}
+            animate={{ y: isActive ? -8 : 0 }}
             transition={{
               duration: 0.6,
               ease: "easeOut",
@@ -53,7 +56,7 @@ export function SpeakingBento() {
           <motion.span
             className="mt-16"
             initial={{ y: 0 }}
-            animate={{ y: isHovered ? -6 : 0 }}
+            animate={{ y: isActive ? -6 : 0 }}
             transition={{
               duration: 0.6,
               ease: "easeOut",
@@ -62,11 +65,11 @@ export function SpeakingBento() {
               stiffness: 150,
             }}
           >
-            <SecondaryPhoto imgSrc="/braydon_speaking_head_3.jpeg" />
+            <SecondaryPhoto imgSrc="/showcase/speaker-three.webp" />
           </motion.span>
         </div>
         {/* Gradient overlay */}
-        <div className="absolute inset-0 h-full w-full bg-gradient-to-t from-white"></div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-white to-transparent"></div>
         <div className="absolute bottom-6 left-6 z-50 grid h-full grid-cols-2 grid-rows-2 items-end gap-8">
           <div className="col-1 row-start-2 text-balance">
             <h2 className="mb-2 font-medium">Speaking</h2>
@@ -249,7 +252,7 @@ function AudioIndicator({ isHovered }: { isHovered: boolean }) {
 
 function PrimaryPhoto() {
   return (
-    <span className="relative">
+    <span className="relative inline-block">
       <svg
         width="117"
         height="116"
@@ -311,7 +314,7 @@ function PrimaryPhoto() {
 
       <img
         className="absolute left-1/2 top-1/2 h-[100px] w-[100px] -translate-x-1/2 -translate-y-1/2 transform rounded-full object-cover"
-        src="/braydon_speaking_photo.jpeg"
+        src="/showcase/speaker-two.webp"
         alt=""
       />
     </span>
@@ -320,7 +323,7 @@ function PrimaryPhoto() {
 
 function SecondaryPhoto({ imgSrc }: { imgSrc: string }) {
   return (
-    <span className="relative">
+    <span className="relative inline-block">
       <svg
         width="76"
         height="76"

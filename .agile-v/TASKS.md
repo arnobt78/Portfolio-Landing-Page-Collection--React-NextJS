@@ -1,5 +1,11 @@
 # Prioritized tasks
 
+## Project 12 polish — REQ-0041–0042
+
+1. Implemented scoped motion, artwork, showcase links and responsive fixes; independent browser review passed with limitations.
+2. Compatible dependency update and audit completed; scoped security review recorded existing provider and resource-abuse risks.
+3. Complete authorized preview-branch PR, CI and deployment checks without changing firewall settings; the earlier URL migration remains separate.
+
 ## Project renumbering — REQ-0040
 
 1. Local paths, documentation and CI renamed; independent mapping review and representative builds passed.

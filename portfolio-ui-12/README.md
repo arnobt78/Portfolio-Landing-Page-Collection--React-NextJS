@@ -1,8 +1,8 @@
 # Portfolio UI 12 - Next.js, TypeScript, TailwindCSS Frontend Project
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Next.js](https://img.shields.io/badge/Next.js-15-black)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-18.3.1-blue)](https://react.dev/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-blue)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9.3-blue)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC)](https://tailwindcss.com/)
 
@@ -50,12 +50,14 @@ A full-featured **developer portfolio and blog** built with Next.js 16 (App Rout
 - **Links** – Link-in-bio style page with profile and featured articles
 - **Toolbox** – Hardware/software stack
 - **Speaking** – Talks, videos, and “invite me to speak” CTA
-- **Projects** – Showcase grid with images and links
+- **Projects** – Three illustrative event concepts with locally generated artwork and links to the portfolio
 - **Stats** – Aggregated metrics: blog stats, engagement, GitHub, optional Lighthouse scores
 - **Community Wall** – User-generated messages (Supabase)
 - **Connections** – Network/people grid (static or API-backed)
 
 The app is **demo-friendly**: it runs and builds without any environment variables. Optional env vars unlock Supabase (auth, community wall, article views/reactions), Spotify “Now Playing,” GitHub stats, newsletter (Loops), and PageSpeed (Lighthouse) insights.
+
+Showcase artwork and speaker portraits are illustrations for this demo. Viewport reveals and hover effects respect reduced-motion preferences, and core page content is server-rendered.
 
 ---
 

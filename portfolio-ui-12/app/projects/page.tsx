@@ -3,84 +3,62 @@ import { GridWrapper } from "@/app/components/GridWrapper";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "A collection of John Doe's favorite works and projects.",
+  description: "Concept projects exploring creative events and digital experiences.",
 };
 
-interface Project {
-  title: string;
-  description: string;
-  image: string;
-  url: string;
-}
-
-const projects: Project[] = [
+// Illustrative concepts demonstrate presentation and interaction, not past client work.
+const projects = [
   {
-    title: "Commit Your Code Conference Website",
-    description:
-      "A web development conference for charity, the Commit Your Code Conference website was designed and built by me using Figma, Next.js and Tailwind CSS.",
-    image: "/projects/commit_your_code_project.jpeg",
-    url: "https://www.commityourcode.com/",
+    title: "Interface Assembly",
+    description: "A concept event bringing interface craft, thoughtful interaction, and frontend ideas together.",
+    image: "/showcase/event-one.webp",
+    alt: "Illustrated concept artwork for an interface design event",
   },
   {
-    title: "Pomegradient",
-    description:
-      "Pomegradient is a web-based gradient solution that allows you to find, save and craft gradients with a creative community!",
-    image: "/projects/pomegradient_project.jpeg",
-    url: "https://www.pomegradient.com/",
+    title: "Creative Code Sessions",
+    description: "A fictional gathering for sharing experiments in motion, creative coding, and the open web.",
+    image: "/showcase/event-two.webp",
+    alt: "Illustrated concept artwork for a creative coding event",
+  },
+  {
+    title: "Design in Motion",
+    description: "A sample showcase exploring the space between visual design, accessible interfaces, and animation.",
+    image: "/showcase/event-three.webp",
+    alt: "Illustrated concept artwork for a design and motion event",
   },
 ];
-
-function ProjectImage(props) {
-  return (
-    <img src={props.src} alt={props.alt} className="drama-shadow rounded-xl" />
-  );
-}
 
 export default function ProjectPage() {
   return (
     <div className="relative space-y-16">
       <GridWrapper>
         <h1 className="mx-auto mt-16 max-w-2xl text-balance text-center text-4xl font-medium leading-tight tracking-tighter text-text-primary md:text-6xl md:leading-[64px]">
-          A collection of my favorite works.
+          A collection of creative ideas.
         </h1>
+        <p className="mx-auto mt-5 max-w-xl text-center leading-7 text-text-secondary">
+          A few concept studies exploring how design and technology can bring people together.
+        </p>
       </GridWrapper>
 
       <GridWrapper className="space-y-12">
         {projects.map((project) => (
-          <div key={project.title} className="space-y-12">
-            <GridWrapper className="px-10">
-              <ProjectImage src={project.image} alt={project.title} />
+          <article key={project.title} className="space-y-6">
+            <GridWrapper className="px-4 md:px-10">
+              <a href="https://www.arnobmahmud.com/" className="showcase-card showcase-image-frame group block overflow-hidden rounded-xl border border-border-primary shadow-sm transition-shadow duration-300 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600" aria-label={`${project.title} concept; visit Arnob Mahmud's website`}>
+                <img src={project.image} alt={project.alt} width={1200} height={750} loading="lazy" className="showcase-image aspect-[8/5] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none" />
+              </a>
             </GridWrapper>
-            <GridWrapper className="px-10">
+            <GridWrapper className="px-4 md:px-10">
               <div className="max-w-2xl text-balance">
-                <h2 className="mb-3 text-2xl font-medium leading-6 tracking-tight text-slate-900 md:leading-none">
-                  {project.title}
-                </h2>
-                <p className="mb-3 flex-grow text-base leading-6 text-text-secondary">
-                  {project.description}
-                </p>
-                <a
-                  className="inline-flex items-center text-sm font-medium text-indigo-600"
-                  href={project.url}
-                >
-                  Visit {project.title}
-                  <svg
-                    className="relative ml-2.5 mt-px overflow-visible"
-                    width="3"
-                    height="6"
-                    viewBox="0 0 3 6"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M0 0L3 3L0 6"></path>
-                  </svg>
+                <span className="mb-2 inline-flex rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">Concept project</span>
+                <h2 className="mb-3 text-2xl font-medium leading-7 tracking-tight text-slate-900">{project.title}</h2>
+                <p className="mb-3 text-base leading-6 text-text-secondary">{project.description}</p>
+                <a className="inline-flex items-center text-sm font-medium text-indigo-600 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600" href="https://www.arnobmahmud.com/">
+                  Visit my website <span aria-hidden="true" className="ml-2">↗</span>
                 </a>
               </div>
             </GridWrapper>
-          </div>
+          </article>
         ))}
       </GridWrapper>
     </div>

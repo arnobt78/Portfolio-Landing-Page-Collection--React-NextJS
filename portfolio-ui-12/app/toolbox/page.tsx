@@ -20,7 +20,7 @@ export default function ToolboxPage() {
         <div className="mx-auto text-balance pt-14 md:pt-16">
           <GridWrapper>
             <h1 className="mx-auto max-w-2xl text-center text-4xl font-medium leading-tight tracking-tighter text-text-primary md:text-6xl md:leading-[64px]">
-              Hardware &amp;&amp; software I keep in my toolbox.
+              Hardware &amp; software I keep in my toolbox.
             </h1>
           </GridWrapper>
         </div>
@@ -45,10 +45,10 @@ export default function ToolboxPage() {
                 href={item.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group no-underline transition-all duration-500 group-hover:-translate-y-3"
+                className="group no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600"
               >
                 <div className="group inline-block text-center">
-                  <div className="h-28 w-28 rounded-[20px] border border-border-primary bg-bg-primary p-2 transition-all duration-300 group-hover:-translate-y-3 group-hover:border-indigo-400">
+                  <div className="showcase-card h-24 w-24 rounded-[20px] border border-border-primary bg-bg-primary p-2 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-indigo-400 motion-reduce:transform-none sm:h-28 sm:w-28">
                     <div
                       className="grid h-full place-items-center rounded-xl border-2 border-[#A5AEB81F]/10 bg-[#EDEEF0]"
                       style={{ boxShadow: "0px 2px 1.5px 0px #A5AEB852 inset" }}
@@ -80,14 +80,17 @@ export default function ToolboxPage() {
         <div>
           <GridWrapper>
             <div className="grid grid-cols-1 grid-rows-2 gap-2 md:grid-cols-3">
-              {hardwareData.map((item) => (
+              {hardwareData.map((item, index) => (
                 <a
-                  href={item.link}
+                  href="https://www.arnobmahmud.com/"
                   className="group block h-full"
                   key={item.title}
                 >
                   <BorderCard>
                     <div className="flex flex-col space-y-3">
+                      <div className="showcase-image-frame overflow-hidden rounded-xl border border-border-primary bg-white">
+                        <img src="/showcase/hardware.webp" alt="" width={600} height={400} loading="lazy" style={{ objectPosition: ["left center", "center", "right center"][index % 3] }} className="showcase-image aspect-[3/2] w-full object-cover" />
+                      </div>
                       <p className="text-base font-semibold leading-5 text-text-primary">
                         {item.title}
                       </p>

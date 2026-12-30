@@ -69,7 +69,7 @@ export function Footer(): JSX.Element {
       <div className="relative max-w-7xl border-border-primary/50">
         <GridWrapper>
           <div className="max-w-6xl divide-y px-4 lg:mx-auto lg:flex lg:divide-x lg:px-4 xl:px-0">
-            <div className="flex w-full py-6 text-sm">
+            <div className="flex w-full flex-col gap-6 py-6 text-sm sm:flex-row sm:items-end">
               <div>
                 <div className="flex-grow space-y-6">
                   <Link className="inline-block" href="/">
@@ -88,7 +88,7 @@ export function Footer(): JSX.Element {
                   © {new Date().getFullYear()}. All rights reserved.
                 </p>
               </div>
-              <div className="flex w-full items-end justify-end pr-16">
+              <div className="flex items-end justify-start sm:ml-auto sm:justify-end sm:pr-4">
                 <SocialPill />
               </div>
             </div>

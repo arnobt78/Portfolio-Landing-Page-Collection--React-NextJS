@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 const PROFILE_IMAGES = [
   "/braydon_headshot_1.jpeg",
@@ -13,6 +13,7 @@ const PROFILE_IMAGES = [
 export function ProfilePicture() {
   const [imageSrc, setImageSrc] = useState("/braydon_headshot_1.jpeg");
   const [isChanging, setIsChanging] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   const changeImage = useCallback(() => {
     setIsChanging(true);
@@ -39,8 +40,8 @@ export function ProfilePicture() {
           viewBox="0 0 148 148"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          animate={isChanging ? { scale: 0.95 } : { scale: 1 }}
-          transition={{
+          animate={isChanging && !reducedMotion ? { scale: 0.95 } : { scale: 1 }}
+          transition={reducedMotion ? { duration: 0 } : {
             type: "spring",
             stiffness: 300,
             damping: 10,
@@ -118,23 +119,24 @@ export function ProfilePicture() {
           </defs>
         </motion.svg>
         <div className="absolute inset-0 flex items-center justify-center">
+          <button type="button" onClick={changeImage} aria-label="Change profile image" className="rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">
           <AnimatePresence mode="wait">
             <motion.img
               key={imageSrc}
               className="h-[100px] w-[100px] cursor-pointer rounded-full transition-opacity hover:opacity-90"
               src={imageSrc}
               alt=""
-              onClick={changeImage}
-              initial={{ scale: 0.8, opacity: 0 }}
+              initial={reducedMotion || imageSrc === "/braydon_headshot_1.jpeg" ? false : { scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
-              transition={{
+              exit={reducedMotion ? { opacity: 1 } : { scale: 0.8, opacity: 0 }}
+              transition={reducedMotion ? { duration: 0 } : {
                 type: "spring",
                 stiffness: 300,
                 damping: 20,
               }}
             />
           </AnimatePresence>
+          </button>
         </div>
       </div>
     </div>

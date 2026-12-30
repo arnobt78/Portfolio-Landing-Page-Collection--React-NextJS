@@ -93,7 +93,7 @@ export default function SpeakingPage() {
       <div className="relative space-y-16">
         <GridWrapper>
           <h1 className="max-w-3/5 mx-auto mt-16 text-balance text-center text-4xl font-medium leading-tight tracking-tighter text-text-primary md:text-6xl md:leading-[64px]">
-            My conference talks, podcast && video appearances.
+            Ideas shared through talks, podcasts & video.
           </h1>
         </GridWrapper>
 
@@ -101,7 +101,7 @@ export default function SpeakingPage() {
           <GridWrapper className="py-4">
             <Button
               variant="primary"
-              href="https://forms.gle/hyhqN12A2BGForzq6"
+              href="https://www.arnobmahmud.com/"
             >
               Invite me to speak
             </Button>
@@ -117,8 +117,8 @@ export default function SpeakingPage() {
                 <Photo
                   width={270}
                   height={270}
-                  src="/c3_speaker_head.png"
-                  alt="DoorDash hitting it's millionth total order back in 2015."
+                  src="/showcase/speaker-one.webp"
+                  alt="Illustrated speaker portrait"
                   direction="right"
                 />
               </span>
@@ -130,8 +130,8 @@ export default function SpeakingPage() {
                 <Photo
                   width={404}
                   height={270}
-                  src="/braydon_commit_your_code.jpeg"
-                  alt="DoorDash hitting it's millionth total order back in 2015."
+                  src="/showcase/speaker-two.webp"
+                  alt="Illustrated speaker portrait"
                   direction="left"
                 />
               </span>
@@ -143,23 +143,22 @@ export default function SpeakingPage() {
                 <Photo
                   width={180}
                   height={270}
-                  src="/braydon_stir_trek.jpeg"
-                  alt="DoorDash hitting it's millionth total order back in 2015."
+                  src="/showcase/speaker-three.webp"
+                  alt="Illustrated speaker portrait"
                   direction="right"
                 />
               </span>
             </div>
           </div>
           {/* Mobile Photos */}
-          <AnimatedMobilePhotos delay={0.1} />
+          <AnimatedMobilePhotos delay={0.1} images={["/showcase/speaker-one.webp", "/showcase/speaker-two.webp", "/showcase/speaker-three.webp"]} />
         </div>
 
         <div className="relative space-y-32">
           <div className="space-y-16">
-            <PageSection title={<h2>Talks && Presentations</h2>}>
+            <PageSection title={<h2>Talks & Presentations</h2>}>
               <p className="text-sm/8 text-text-primary">
-                An arrangement of live and virtual conference and meetup
-                presentations.
+                Illustrative topics for talks and presentations in this portfolio demo.
               </p>
               <div className="mt-8 max-w-2xl space-y-10 text-balance">
                 {talksAndPresentations.map((talk) => (
@@ -167,32 +166,30 @@ export default function SpeakingPage() {
                     key={talk.title}
                     title={talk.title}
                     description={talk.description}
-                    href={talk.url}
+                    href={talk.url ? "https://www.arnobmahmud.com/" : undefined}
                   />
                 ))}
               </div>
             </PageSection>
 
-            <PageSection title={<h2>Videos && Podcasts</h2>}>
+            <PageSection title={<h2>Videos & Podcasts</h2>}>
               <p className="text-sm/8 text-text-primary">
-                A combination of podcast recordings and educational videos.
+                Illustrative podcast and video concepts from this portfolio demo.
               </p>
               <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-3">
                 <VideoCard
-                  title="Build a Devious Web Video Player in 4 Hours"
-                  subtitle="Web Dev Challenge"
-                  url="https://youtu.be/bF32laUxoK0?si=UW3OGEQ4dYVSzhBV"
+                  title="Designing for the curious web"
+                  subtitle="Video concept"
+                  url="https://www.arnobmahmud.com/"
                   target="_blank"
-                  thumbnailUrl="/web_dev_challenge.jpeg"
-                  duration={2108}
+                  thumbnailUrl="/showcase/podcast-one.webp"
                 />
                 <VideoCard
-                  title="Homeless to Software Developer! TailwindCSS Usage and Best Practices!"
-                  subtitle="Commit Your Code: Ep9"
-                  url="https://youtu.be/eQsedvVk9sE?si=11dVYMIoHl-R85o4"
+                  title="Conversations about creative code"
+                  subtitle="Podcast concept"
+                  url="https://www.arnobmahmud.com/"
                   target="_blank"
-                  thumbnailUrl="/commit_your_code_ep_9.jpeg"
-                  duration={2731}
+                  thumbnailUrl="/showcase/podcast-two.webp"
                 />
               </div>
             </PageSection>
@@ -202,7 +199,7 @@ export default function SpeakingPage() {
           <GridWrapper>
             <section className="relative px-4">
               <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-                <div className="relative col-span-7 flex flex-col space-y-8">
+                <div className="relative flex flex-col space-y-8 lg:col-span-7">
                   {/* Title */}
                   <div className="col-span-5 flex w-3/4 flex-col items-start space-y-3 text-balance">
                     <div className="text-left text-sm font-medium text-indigo-600">
@@ -244,7 +241,7 @@ export default function SpeakingPage() {
                     </TabPanels>
                   </Tabs>
                 </div>
-                <div className="col-span-5 flex flex-col items-start space-y-8">
+                <div className="flex flex-col items-start space-y-8 lg:col-span-5">
                   <div className="flex flex-col items-start space-y-4">
                     <div className="text-left text-sm font-medium text-indigo-600">
                       <span>Headshots</span>
@@ -253,12 +250,12 @@ export default function SpeakingPage() {
                       A variety of photos great for speaker headshots
                     </h2>
                   </div>
-                  <div className="mt-12 flex w-full space-x-4">
+                  <div className="mt-12 flex w-full flex-wrap gap-4">
                     <div className="relative">
                       <ShadowBox width={200} height={200}></ShadowBox>
                       <img
                         className="absolute left-1 top-2 h-[186px] w-[186px] rotate-[9deg] rounded-lg object-cover shadow"
-                        src="/braydon_headshot_3.jpg"
+                        src="/showcase/speaker-one.webp"
                         alt=""
                       />
                     </div>
@@ -267,7 +264,7 @@ export default function SpeakingPage() {
                       <ShadowBox width={200} height={200}></ShadowBox>
                       <img
                         className="absolute left-1 top-2 h-[186px] w-[186px] rotate-[-8deg] rounded-lg object-cover shadow"
-                        src="/braydon_speaking_photo_square.jpg"
+                        src="/showcase/speaker-three.webp"
                         alt=""
                       />
                     </div>

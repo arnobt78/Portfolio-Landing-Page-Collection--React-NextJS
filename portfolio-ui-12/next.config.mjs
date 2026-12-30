@@ -14,6 +14,7 @@ const config = {
     qualities: [75],
     localPatterns: [
       { pathname: "/blog/*.{jpg,jpeg,png,webp}", search: "" },
+      { pathname: "/showcase/*.webp", search: "" },
       ...[
         "/braydon_headshot_3.jpg",
         "/braydon_speaking_photo.jpeg",

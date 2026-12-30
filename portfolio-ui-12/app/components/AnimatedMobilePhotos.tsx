@@ -1,21 +1,23 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ShadowBox } from "./ShadowBox";
 
 interface AnimatedMobilePhotosProps {
   delay: number;
+  images?: [string, string, string];
 }
 
-export function AnimatedMobilePhotos({ delay }: AnimatedMobilePhotosProps) {
+export function AnimatedMobilePhotos({ delay, images = ["/c3_speaker_head.png", "/braydon_speaking_photo.jpeg", "/braydon_headshot_4.jpg"] }: AnimatedMobilePhotosProps) {
+  const reducedMotion = useReducedMotion();
   return (
     <div className="relative -mx-12 lg:hidden">
       <div className="relative w-full overflow-hidden py-12">
         <div className="flex items-center justify-center space-x-14">
           <motion.div
             className="relative w-fit"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 1, y: 0 }}
+            animate={{ y: reducedMotion ? 0 : [0, -5, 0] }}
             transition={{
               duration: 0.4,
               ease: "easeOut",
@@ -25,14 +27,14 @@ export function AnimatedMobilePhotos({ delay }: AnimatedMobilePhotosProps) {
             <ShadowBox width={170} height={252}></ShadowBox>
             <img
               className="absolute left-0 top-2 h-[245px] w-[163px] rotate-[-5deg] rounded-lg object-cover"
-              src="/c3_speaker_head.png"
+              src={images[0]}
               alt="A headshot"
             />
           </motion.div>
           <motion.div
             className="relative w-fit"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 1, y: 0 }}
+            animate={{ y: reducedMotion ? 0 : [0, -5, 0] }}
             transition={{
               duration: 0.4,
               ease: "easeOut",
@@ -42,14 +44,14 @@ export function AnimatedMobilePhotos({ delay }: AnimatedMobilePhotosProps) {
             <ShadowBox width={188} height={278}></ShadowBox>
             <img
               className="absolute left-0 top-0 h-[280px] w-[190px] rotate-[-8deg] rounded-lg object-cover shadow-lg shadow-black/20"
-              src="/braydon_speaking_photo.jpeg"
+              src={images[1]}
               alt="A headshot"
             />
           </motion.div>
           <motion.div
             className="relative w-fit"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 1, y: 0 }}
+            animate={{ y: reducedMotion ? 0 : [0, -5, 0] }}
             transition={{
               duration: 0.4,
               ease: "easeOut",
@@ -59,7 +61,7 @@ export function AnimatedMobilePhotos({ delay }: AnimatedMobilePhotosProps) {
             <ShadowBox width={170} height={252}></ShadowBox>
             <img
               className="absolute left-0 top-0 h-[245px] w-[163px] rotate-[10deg] rounded-lg object-cover shadow-lg shadow-black/20"
-              src="/braydon_headshot_4.jpg"
+              src={images[2]}
               alt="A headshot"
             />
           </motion.div>

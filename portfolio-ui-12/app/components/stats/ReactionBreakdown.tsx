@@ -139,7 +139,7 @@ export function ReactionBreakdown({
   const [hoveredReaction, setHoveredReaction] = useState<ReactionType | null>(null);
   const total = Object.values(reactions).reduce((sum, count) => sum + count, 0);
 
-  const cardClassName = "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border-primary bg-bg-primary p-6 transition-all duration-300 hover:border-indigo-400 hover:bg-white";
+  const cardClassName = "showcase-glow group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border-primary bg-bg-primary p-6 transition-all duration-300 hover:border-indigo-400 hover:bg-white";
 
   // Mobile: Plain divs (zero animation overhead)
   if (shouldReduceAnimations) {

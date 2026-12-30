@@ -119,7 +119,7 @@ export default function Home() {
             </GridWrapper>
             <GridWrapper>
               <h2 className="mx-auto max-w-lg text-center text-3xl font-medium leading-10 tracking-tighter text-text-primary md:text-4xl">
-                I like sharing my experiments && knowledge with others
+                I like sharing my experiments &amp; knowledge with others
               </h2>
             </GridWrapper>
           </div>
@@ -162,7 +162,7 @@ export default function Home() {
             </GridWrapper>
             <GridWrapper>
               <h2 className="text-center text-3xl font-medium leading-10 tracking-tighter text-text-primary md:mx-auto md:max-w-lg md:text-4xl">
-                My site is a playful sandbox. Explore, experiment, && say hello
+                My site is a playful sandbox. Explore, experiment, &amp; say hello
               </h2>
             </GridWrapper>
           </div>

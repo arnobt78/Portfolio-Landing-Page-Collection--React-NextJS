@@ -97,3 +97,5 @@ The user approved the listed Git metadata cleanup and execution of the complete 
 # User decision — Project 11 frontend-only and deferred comparison (2026-12-28)
 
 Approval reference `C1-P11-FRONTEND-20261228`: user specified frontend-only showcases for the collection, requested Project 11's forms not use real SMTP/backend, and explicitly deferred the all-21 visual comparison. Other existing projects are not represented as already converted. The user authorized verification, security review, push, PR update and squash merge after verification. This decision does not assert that external checks passed or override repository protections.
+
+- 2026-12-30: User approved C1-P12-POLISH-20261230, REQ-0041–0042 and the existing preview-branch workflow.
