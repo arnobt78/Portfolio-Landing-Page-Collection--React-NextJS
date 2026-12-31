@@ -1,3 +1,4 @@
+import { WaveText } from "@/app/components/WaveText";
 import type { Metadata } from "next";
 import { BorderCard } from "@/app/components/BorderCard";
 import { NewsletterSignUp } from "@/app/components/NewsletterSignUp";
@@ -20,8 +21,9 @@ export default function ToolboxPage() {
         <div className="mx-auto text-balance pt-14 md:pt-16">
           <GridWrapper>
             <h1 className="mx-auto max-w-2xl text-center text-4xl font-medium leading-tight tracking-tighter text-text-primary md:text-6xl md:leading-[64px]">
-              Hardware &amp; software I keep in my toolbox.
+              <WaveText text="Hardware & software I keep in my toolbox." />
             </h1>
+              <p className="mx-auto mt-4 max-w-xl text-center leading-7 text-text-secondary">A selection of tools and equipment for a creative workflow.</p>
           </GridWrapper>
         </div>
         <span className="absolute left-1/2 top-40 -translate-y-1/2 translate-x-1/2">
@@ -42,7 +44,7 @@ export default function ToolboxPage() {
             {softwareData.map((item) => (
               <a
                 key={item.title}
-                href={item.link}
+                href="https://www.arnobmahmud.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600"
@@ -80,16 +82,17 @@ export default function ToolboxPage() {
         <div>
           <GridWrapper>
             <div className="grid grid-cols-1 grid-rows-2 gap-2 md:grid-cols-3">
-              {hardwareData.map((item, index) => (
+              {hardwareData.slice(0, 6).map((item, index) => (
                 <a
                   href="https://www.arnobmahmud.com/"
+                  target="_blank" rel="noopener noreferrer"
                   className="group block h-full"
                   key={item.title}
                 >
                   <BorderCard>
                     <div className="flex flex-col space-y-3">
                       <div className="showcase-image-frame overflow-hidden rounded-xl border border-border-primary bg-white">
-                        <img src="/showcase/hardware.webp" alt="" width={600} height={400} loading="lazy" style={{ objectPosition: ["left center", "center", "right center"][index % 3] }} className="showcase-image aspect-[3/2] w-full object-cover" />
+                        <img src={`/showcase/hardware-${index + 1}.webp`} alt={`Illustration of ${item.title}`} width={600} height={400} loading="lazy" className="showcase-image aspect-[3/2] w-full object-cover" />
                       </div>
                       <p className="text-base font-semibold leading-5 text-text-primary">
                         {item.title}

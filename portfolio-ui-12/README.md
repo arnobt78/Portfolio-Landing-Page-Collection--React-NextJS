@@ -59,6 +59,8 @@ The app is **demo-friendly**: it runs and builds without any environment variabl
 
 Showcase artwork and speaker portraits are illustrations for this demo. Viewport reveals and hover effects respect reduced-motion preferences, and core page content is server-rendered.
 
+The demo blog contains three articles in each of five categories; the connections grid uses fictional illustrated profiles. The changelog and hardware views show three and six entries respectively. Customize these examples before presenting the site as a personal portfolio.
+
 ---
 
 ## Tech Stack & Keywords

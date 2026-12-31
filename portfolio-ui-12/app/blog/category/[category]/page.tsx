@@ -29,6 +29,8 @@ export default async function CategoryPage({
   const categories = Array.from(
     extractUniqueBlogCategories(allPublishedBlogPosts),
   );
+  const counts = Object.fromEntries(categories.map((cat) => [cat.toLowerCase(), allPublishedBlogPosts.filter((post) => post.categories?.some((value) => value.toLowerCase() === cat.toLowerCase())).length]));
+  counts.all = allPublishedBlogPosts.length;
 
   const category = (await params).category
     ? (await params).category.toLowerCase()
@@ -49,7 +51,7 @@ export default async function CategoryPage({
         {`Articles about ${category || "Unknown Category"}`}
       </h1>
 
-      <CategorySelect categories={categories} currentCategory={category} />
+      <CategorySelect categories={categories} currentCategory={category} counts={counts} />
 
       <BlogPostList posts={categoryPosts} />
       <NewsletterSignUp

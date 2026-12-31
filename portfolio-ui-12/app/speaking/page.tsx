@@ -1,3 +1,4 @@
+import { WaveText } from "@/app/components/WaveText";
 import type { Metadata } from "next";
 import { ShadowBox } from "@/app/components/ShadowBox";
 import { NewsletterSignUp } from "@/app/components/NewsletterSignUp";
@@ -93,15 +94,16 @@ export default function SpeakingPage() {
       <div className="relative space-y-16">
         <GridWrapper>
           <h1 className="max-w-3/5 mx-auto mt-16 text-balance text-center text-4xl font-medium leading-tight tracking-tighter text-text-primary md:text-6xl md:leading-[64px]">
-            Ideas shared through talks, podcasts & video.
+            <WaveText text="Ideas shared through talks, podcasts & video." />
           </h1>
+              <p className="mx-auto mt-4 max-w-xl text-center leading-7 text-text-secondary">A collection of demo talks and conversations about building for the web.</p>
         </GridWrapper>
 
         <div className="text-center">
           <GridWrapper className="py-4">
             <Button
               variant="primary"
-              href="https://www.arnobmahmud.com/"
+              href="https://www.arnobmahmud.com/" target="_blank" rel="noopener noreferrer"
             >
               Invite me to speak
             </Button>
@@ -156,7 +158,7 @@ export default function SpeakingPage() {
 
         <div className="relative space-y-32">
           <div className="space-y-16">
-            <PageSection title={<h2>Talks & Presentations</h2>}>
+            <PageSection title={<h2><WaveText text="Talks & Presentations" /></h2>}>
               <p className="text-sm/8 text-text-primary">
                 Illustrative topics for talks and presentations in this portfolio demo.
               </p>
@@ -172,7 +174,7 @@ export default function SpeakingPage() {
               </div>
             </PageSection>
 
-            <PageSection title={<h2>Videos & Podcasts</h2>}>
+            <PageSection title={<h2><WaveText text="Videos & Podcasts" /></h2>}>
               <p className="text-sm/8 text-text-primary">
                 Illustrative podcast and video concepts from this portfolio demo.
               </p>
@@ -205,9 +207,7 @@ export default function SpeakingPage() {
                     <div className="text-left text-sm font-medium text-indigo-600">
                       <span>Biography</span>
                     </div>
-                    <h2 className="text-3xl font-semibold text-text-primary">
-                      Here are a few options for speaker bios
-                    </h2>
+                    <h2 className="text-3xl font-semibold text-text-primary"><WaveText text="Here are a few options for speaker bios" /></h2>
                   </div>
 
                   <Tabs defaultTab="first-person">
@@ -246,9 +246,7 @@ export default function SpeakingPage() {
                     <div className="text-left text-sm font-medium text-indigo-600">
                       <span>Headshots</span>
                     </div>
-                    <h2 className="text-3xl font-semibold text-text-primary">
-                      A variety of photos great for speaker headshots
-                    </h2>
+                    <h2 className="text-3xl font-semibold text-text-primary"><WaveText text="A variety of photos great for speaker headshots" /></h2>
                   </div>
                   <div className="mt-12 flex w-full flex-wrap gap-4">
                     <div className="relative">

@@ -13,7 +13,7 @@ export function GridWrapper({
       data-viewport-reveal=""
       className={clsx(
         className,
-        "relative w-full",
+        "relative w-full py-3 md:py-4",
         "before:pointer-events-none before:absolute before:top-0 before:h-px before:bg-border-primary/30",
         "before:-left-4 before:right-[-1rem] md:before:-left-8 md:before:right-[-2rem] lg:before:inset-x-0",
         "after:-left-4 after:right-[-1rem] md:after:-left-8 md:after:right-[-2rem] lg:after:inset-x-0",

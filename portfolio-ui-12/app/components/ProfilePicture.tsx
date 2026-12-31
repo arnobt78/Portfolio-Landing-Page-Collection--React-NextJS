@@ -33,7 +33,7 @@ export function ProfilePicture() {
 
   return (
     <div className="relative my-5 md:mt-9">
-      <div className="relative">
+      <div className="profile-glow relative mx-auto w-fit rounded-full">
         <motion.svg
           className="mx-auto"
           width="148"

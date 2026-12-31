@@ -1,3 +1,4 @@
+import { WaveText } from "@/app/components/WaveText";
 import type { Metadata } from "next";
 import { NewsletterSignUp } from "@/app/components/NewsletterSignUp";
 import { HorizontalLine } from "@/app/components/HorizontalLine";
@@ -35,8 +36,9 @@ export default function AboutPage() {
                 <span>{timeOfDayGreeting}</span>
               </div>
               <h1 className="mx-auto max-w-2xl text-balance text-center text-4xl font-medium leading-tight tracking-tighter text-text-primary md:text-5xl lg:text-left lg:text-6xl lg:leading-[64px]">
-                I&apos;m John Doe, a creative frontend engineer.
+                <WaveText text="I'm John Doe, a creative frontend engineer." />
               </h1>
+              <p className="mt-4 max-w-xl text-center leading-7 text-text-secondary lg:text-left">A closer look at the ideas, experiences and tools behind this creative practice.</p>
             </div>
             <div className="order-1 my-12 flex-shrink-0 lg:order-2 lg:my-0">
               <div className="relative mx-auto w-full max-w-[400px]">
@@ -87,9 +89,7 @@ export default function AboutPage() {
               </div>
             </GridWrapper>
             <GridWrapper>
-              <h2 className="mx-auto max-w-xl text-balance text-3xl font-medium leading-[40px] tracking-tighter text-text-primary">
-                Here&apos;s a quick intro about me and what I love to do
-              </h2>
+              <h2 className="mx-auto max-w-xl text-balance text-3xl font-medium leading-[40px] tracking-tighter text-text-primary"><WaveText text="Here's a quick intro about me and what I love to do" /></h2>
             </GridWrapper>
           </div>
           <div className="relative h-fit w-full overflow-hidden">
@@ -101,7 +101,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 gap-8 py-12 pr-12 lg:grid-cols-2 lg:items-center lg:justify-between lg:py-32 lg:pb-20 xl:py-32">
               <div className="flex flex-col items-center text-left lg:order-2 lg:items-start">
                 <div className="mb-8 lg:hidden">
-                  <div className="relative mx-auto w-fit">
+                  <div className="group relative mx-auto w-fit">
                     <ShadowBox width={188} height={278}></ShadowBox>
                     <img
                       className="absolute left-0 top-0 h-[270px] w-[180px] rotate-[-8deg] rounded-lg object-cover shadow"
@@ -110,9 +110,7 @@ export default function AboutPage() {
                     />
                   </div>
                 </div>
-                <h2 className="mb-6 w-full text-balance text-3xl font-medium leading-[40px] tracking-tighter text-text-primary">
-                  My programming origins
-                </h2>
+                <h2 className="mb-6 w-full text-balance text-3xl font-medium leading-[40px] tracking-tighter text-text-primary"><WaveText text="My programming origins" /></h2>
                 <p className="mb-6 text-base leading-8 text-text-secondary">
                   When Apple unveiled the first iPad with its beautiful 1024x768
                   display, I knew I had to create for it. I taught myself mobile
@@ -123,7 +121,7 @@ export default function AboutPage() {
                 </p>
               </div>
               <div className="hidden lg:order-1 lg:block">
-                <div className="relative mx-auto w-fit">
+                <div className="group relative mx-auto w-fit">
                   <ShadowBox width={188} height={278}></ShadowBox>
                   <img
                     className="absolute left-0 top-0 h-[270px] w-[180px] rotate-[-8deg] rounded-lg object-cover shadow"
@@ -138,7 +136,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 gap-8 py-24 lg:grid-cols-2 lg:items-center lg:justify-between lg:pl-12">
               <div className="flex flex-col items-center text-left lg:items-start">
                 <div className="mb-8 lg:hidden">
-                  <div className="relative mx-auto w-fit">
+                  <div className="group relative mx-auto w-fit">
                     <ShadowBox width={188} height={278}></ShadowBox>
                     <img
                       className="absolute left-0 top-0 h-[270px] w-[180px] rotate-[8deg] rounded-lg object-cover shadow"
@@ -147,9 +145,7 @@ export default function AboutPage() {
                     />
                   </div>
                 </div>
-                <h2 className="mb-6 w-full text-balance text-3xl font-medium leading-[40px] tracking-tighter text-text-primary">
-                  Finding My Way to Web
-                </h2>
+                <h2 className="mb-6 w-full text-balance text-3xl font-medium leading-[40px] tracking-tighter text-text-primary"><WaveText text="Finding My Way to Web" /></h2>
                 <p className="mb-6 text-base leading-8 text-text-secondary">
                   Despite my love for mobile development, the web kept calling
                   my name. With my eye for design, frontend felt like the
@@ -160,7 +156,7 @@ export default function AboutPage() {
                 </p>
               </div>
               <div className="hidden lg:block">
-                <div className="relative mx-auto w-fit">
+                <div className="group relative mx-auto w-fit">
                   <ShadowBox width={188} height={278}></ShadowBox>
                   <img
                     className="absolute left-0 top-0 h-[270px] w-[180px] rotate-[8deg] rounded-lg object-cover shadow"
@@ -175,7 +171,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 gap-8 pr-12 lg:grid-cols-2 lg:items-center lg:justify-between xl:py-24">
               <div className="flex flex-col items-center text-left lg:order-2 lg:items-start">
                 <div className="mb-8 lg:hidden">
-                  <div className="relative mx-auto w-fit">
+                  <div className="group relative mx-auto w-fit">
                     <ShadowBox width={188} height={278}></ShadowBox>
                     <img
                       className="absolute left-0 top-0 h-[270px] w-[180px] rotate-[-8deg] rounded-lg object-cover shadow"
@@ -184,9 +180,7 @@ export default function AboutPage() {
                     />
                   </div>
                 </div>
-                <h2 className="mb-6 w-full text-balance text-3xl font-medium leading-[40px] tracking-tighter text-text-primary">
-                  Life Beyond Code
-                </h2>
+                <h2 className="mb-6 w-full text-balance text-3xl font-medium leading-[40px] tracking-tighter text-text-primary"><WaveText text="Life Beyond Code" /></h2>
                 <p className="mb-6 text-base leading-8 text-text-secondary">
                   When I met PeggyJean, I knew pretty quickly she was the one.
                   After proposing, we had grand wedding plans – until COVID
@@ -202,7 +196,7 @@ export default function AboutPage() {
                 </p>
               </div>
               <div className="hidden lg:block">
-                <div className="relative mx-auto w-fit">
+                <div className="group relative mx-auto w-fit">
                   <ShadowBox width={188} height={278}></ShadowBox>
                   <img
                     className="absolute left-0 top-0 h-[270px] w-[180px] rotate-[-8deg] rounded-lg object-cover shadow"
@@ -217,7 +211,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-center lg:justify-between lg:py-32 lg:pl-12 xl:py-24">
               <div className="flex flex-col items-center text-left lg:items-start">
                 <div className="mb-8 lg:hidden">
-                  <div className="relative mx-auto w-fit">
+                  <div className="group relative mx-auto w-fit">
                     <ShadowBox width={188} height={278}></ShadowBox>
                     <img
                       className="absolute left-0 top-0 h-[270px] w-[180px] rotate-[8deg] rounded-lg object-cover shadow"
@@ -226,9 +220,7 @@ export default function AboutPage() {
                     />
                   </div>
                 </div>
-                <h2 className="mb-6 w-full text-balance text-3xl font-medium leading-[40px] tracking-tighter text-text-primary">
-                  These Days
-                </h2>
+                <h2 className="mb-6 w-full text-balance text-3xl font-medium leading-[40px] tracking-tighter text-text-primary"><WaveText text="These Days" /></h2>
                 <p className="mb-6 text-base leading-8 text-text-secondary">
                   Currently, I&apos;m leading teams at LogicGate as a Senior
                   Frontend Engineer where we&apos;re building some pretty
@@ -244,7 +236,7 @@ export default function AboutPage() {
                 </p>
               </div>
               <div className="hidden lg:block">
-                <div className="relative mx-auto w-fit">
+                <div className="group relative mx-auto w-fit">
                   <ShadowBox width={188} height={278}></ShadowBox>
                   <img
                     className="absolute left-0 top-0 h-[270px] w-[180px] rotate-[8deg] rounded-lg object-cover shadow"
@@ -266,9 +258,7 @@ export default function AboutPage() {
               </div>
             </GridWrapper>
             <GridWrapper>
-              <h2 className="mx-auto max-w-lg text-balance text-3xl font-medium leading-[40px] tracking-tighter text-text-primary">
-                My work history and achievements timeline.
-              </h2>
+              <h2 className="mx-auto max-w-lg text-balance text-3xl font-medium leading-[40px] tracking-tighter text-text-primary"><WaveText text="My work history and achievements timeline." /></h2>
             </GridWrapper>
           </div>
         </div>
@@ -290,9 +280,7 @@ export default function AboutPage() {
             </GridWrapper>
 
             <GridWrapper>
-              <h2 className="mx-auto max-w-lg text-balance text-center text-3xl font-medium leading-10 tracking-tight text-text-primary">
-                Here&apos;s what sets me apart and makes me unique
-              </h2>
+              <h2 className="mx-auto max-w-lg text-balance text-center text-3xl font-medium leading-10 tracking-tight text-text-primary"><WaveText text="Here's what sets me apart and makes me unique" /></h2>
             </GridWrapper>
           </div>
 

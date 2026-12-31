@@ -1,9 +1,8 @@
-import { siteMetadata } from "app/data/siteMetadata";
 
 export function SocialPill() {
   return (
     <div className="z-30 flex place-items-center space-x-1 rounded-full bg-dark-primary px-3 py-1.5">
-      <a href={siteMetadata.twitter}>
+      <a href="https://www.arnobmahmud.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Arnob Mahmud website">
         <svg
           className="h-6 w-6 text-gray-400 hover:text-gray-300"
           viewBox="0 0 24 24"
@@ -20,7 +19,7 @@ export function SocialPill() {
         </svg>
         <span className="sr-only">Twitter</span>
       </a>
-      <a href={siteMetadata.linkedin}>
+      <a href="https://www.arnobmahmud.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Arnob Mahmud website">
         <svg
           className="h-6 w-6 text-gray-400 hover:text-gray-300"
           viewBox="0 0 24 24"
@@ -65,7 +64,7 @@ export function SocialPill() {
         </svg>
         <span className="sr-only">LinkedIn</span>
       </a>
-      <a href={siteMetadata.github}>
+      <a href="https://www.arnobmahmud.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Arnob Mahmud website">
         <svg
           className="h-6 w-6 text-gray-400 hover:text-gray-300"
           viewBox="0 0 24 24"

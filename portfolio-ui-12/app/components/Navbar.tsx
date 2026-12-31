@@ -8,7 +8,7 @@ import Link from "next/link";
 import { SocialPill } from "./SocialPill";
 import { usePathname } from "next/navigation";
 import { CloseButton, Dialog, DialogPanel } from "@headlessui/react";
-import { useState, type JSX } from "react";
+import { useEffect, useState, type JSX } from "react";
 
 type NavigationLink = {
   name: string;
@@ -26,8 +26,20 @@ const navigationLinks: readonly NavigationLink[] = [
 
 const Navbar: React.FC = () => {
   const path = usePathname();
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let previous = window.scrollY;
+    const onScroll = () => {
+      const current = window.scrollY;
+      if (Math.abs(current - previous) < 6) return;
+      setHidden(current > 100 && current > previous);
+      previous = current;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   return (
-    <header role="banner">
+    <header role="banner" onFocusCapture={() => setHidden(false)} className={`site-navbar ${hidden ? "site-navbar-hidden" : ""}`}>
       <DesktopNav />
       <MobileNav key={path} />
     </header>

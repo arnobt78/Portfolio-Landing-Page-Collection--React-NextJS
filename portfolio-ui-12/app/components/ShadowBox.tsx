@@ -8,7 +8,7 @@ export function ShadowBox({ children, label, width, height }: ShadowBoxProps) {
   return (
     <div className="group inline-block text-center">
       <div
-        className="rounded-[20px] border border-border-primary p-2"
+        className="showcase-glow rounded-[20px] border border-border-primary p-2"
         style={{ width, height }}
       >
         <div

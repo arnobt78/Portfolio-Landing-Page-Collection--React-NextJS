@@ -135,3 +135,8 @@
 3. REQ-0005: Retry dependency installs and checks for projects 1, 2, 8, 10, 12–18, 20, and 21 when registry access is stable. Run the new workflow in GitHub after a repository exists; it has not been exercised remotely.
 4. REQ-0005: Review the existing dependency advisories recorded in SECURITY_REVIEW.md in a separate remediation scope; retry the seven timed-out audits.
 5. REQ-0006: Complete independent verification and the eval gate once missing checks are available. No commit, push, or deployment without explicit approval.
+
+## Project 12 refinement — REQ-0043
+
+1. Implement approved visual, motion, content and navigation changes.
+2. Verify routes, accessibility, security, CI and deployment; complete authorized release.

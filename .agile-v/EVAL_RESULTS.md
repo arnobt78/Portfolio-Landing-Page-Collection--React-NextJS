@@ -167,3 +167,7 @@ Project 04, 2026-12-21: **PASS WITH WARNINGS** (gate PASS). Independent reviewer
 ## Project 12 PR review follow-up — 2026-12-31
 
 **PASS WITH LIMITATIONS** for targeted local verification after the motion and focus fixes. See VALIDATION_SUMMARY.md. Production deployment and configured provider behavior require separate verification.
+
+## Project 12 refinement — REQ-0043
+
+**PASS WITH LIMITATIONS** for scoped independent browser and source verification. See VALIDATION_SUMMARY.md; CI and deployment are separate gates.

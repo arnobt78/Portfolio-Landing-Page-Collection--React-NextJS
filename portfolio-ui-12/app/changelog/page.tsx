@@ -1,3 +1,4 @@
+import { WaveText } from "@/app/components/WaveText";
 import type { Metadata } from "next";
 import { MDXContent } from "@/app/components/mdx";
 import { NewsletterSignUp } from "@/app/components/NewsletterSignUp";
@@ -17,15 +18,16 @@ export default async function ChangelogPage() {
       <div className="mx-auto text-balance pt-14 md:pt-16">
         <GridWrapper>
           <h1 className="mx-auto max-w-2xl text-center text-4xl font-medium leading-tight tracking-tighter text-text-primary md:text-6xl md:leading-[64px]">
-            Here&apos;s what&apos;s new &amp; exciting on my site.
+            <WaveText text="Here's what's new & exciting on my site." />
           </h1>
+              <p className="mx-auto mt-4 max-w-xl text-center leading-7 text-text-secondary">A few highlights from this evolving portfolio demo.</p>
         </GridWrapper>
       </div>
 
       <ul className="flex flex-col">
         {allChangelogItems.length > 0 ? (
           <>
-            {allChangelogItems.map((post) => {
+            {allChangelogItems.slice(0, 3).map((post, index) => {
               return (
                 <li key={post.slug}>
                   <div
@@ -63,13 +65,13 @@ export default async function ChangelogPage() {
                       <h2 className="mb-8 text-balance text-2xl font-medium leading-none tracking-tight text-text-primary">
                         {post.title}
                       </h2>
-                      {post.imageName ? (
+                      <a href="https://www.arnobmahmud.com/" target="_blank" rel="noopener noreferrer" aria-label={`Visit Arnob Mahmud's website: ${post.title}`}>
                         <img
-                          className="drama-shadow mb-12 aspect-video rounded-xl object-cover"
-                          src={`/${post.imageName}`}
+                          className="showcase-glow mb-12 aspect-video rounded-xl object-cover"
+                          src={`/showcase/update-${index + 1}.webp`}
                           alt=""
                         />
-                      ) : null}
+                      </a>
                       <MDXContent code={post.code} />
                     </div>
                   </div>
