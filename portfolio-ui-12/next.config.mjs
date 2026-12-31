@@ -56,13 +56,13 @@ const config = {
       // Fix apostrophe encoding in URL
       {
         source: "/blog/you-don't-need-a-cs-degree-to-land-a-web-development-job",
-        destination: "/blog/you-dont-need-a-cs-degree-to-land-a-web-development-job",
+        destination: "/blog",
         permanent: true,
       },
       // Fix truncated Gatsby URL
       {
         source: "/blog/gatsbyconf-2021-gatsby-v3-and-the",
-        destination: "/blog/gatsbyconf-2021-gatsby-v3-and-the-new-gatsby-image",
+        destination: "/blog",
         permanent: true,
       },
       {

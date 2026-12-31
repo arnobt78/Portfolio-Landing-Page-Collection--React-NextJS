@@ -9,7 +9,7 @@ export function UnconfiguredCommunityDialog() {
   const close = () => router.replace("/community-wall", { scroll: false });
 
   return (
-    <Dialog open onClose={close} className="relative z-50">
+    <Dialog open onClose={close} className="relative z-[80]">
       <div className="fixed inset-0 bg-slate-900/70" aria-hidden="true" />
       <div className="fixed inset-0 flex items-center justify-center p-4">
         <DialogPanel className="rounded-lg bg-bg-primary p-8 text-text-primary">

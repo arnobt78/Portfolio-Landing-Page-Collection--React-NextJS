@@ -546,14 +546,18 @@ blockquote p {
 
 /* Shared card treatment keeps the existing light palette while adding depth. */
 .showcase-card,
-.showcase-glow {
-  box-shadow: 0 2px 8px rgb(39 46 78 / 0.045);
+.showcase-glow,
+.profile-glow {
+  box-shadow: 0 8px 26px rgb(99 102 241 / 0.13), 0 2px 8px rgb(39 46 78 / 0.08);
   transition: box-shadow 380ms ease, border-color 380ms ease, transform 380ms ease;
 }
 
 .showcase-card {
   position: relative;
 }
+.showcase-glow { transition: box-shadow 380ms ease, border-color 380ms ease; }
+/* Framer's drag style must not prevent vertical page scrolling on touch devices. */
+.draggable-photo { touch-action: pan-y !important; }
 
 .showcase-card::after {
   content: "";
@@ -578,9 +582,24 @@ a:focus-visible .showcase-card::after {
 a:focus-visible .showcase-card,
 .showcase-glow:hover,
 .showcase-glow:focus-within,
+.group:hover .showcase-glow,
+.profile-glow:hover,
+.profile-glow:focus-within,
 a:focus-visible .showcase-glow {
   border-color: rgb(129 140 248 / 0.65);
   box-shadow: 0 12px 30px rgb(79 70 229 / 0.12), 0 2px 10px rgb(39 46 78 / 0.07);
+}
+
+.site-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  background: rgb(247 247 249 / 0.96);
+  transition: transform 280ms ease;
+}
+.site-navbar-hidden:not(:has(:focus-visible)) { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) {
+  .site-navbar { transition: none; }
 }
 
 .showcase-image-frame {
@@ -618,7 +637,7 @@ a:focus-visible .showcase-glow {
 }
 
 @keyframes hero-gallery-arrive {
-  from { translate: 0 12px; }
+  from { translate: calc(-1 * var(--hero-x, 0px)) calc(-1 * var(--hero-y, 0px) + 12px); }
   to { translate: 0 0; }
 }
 

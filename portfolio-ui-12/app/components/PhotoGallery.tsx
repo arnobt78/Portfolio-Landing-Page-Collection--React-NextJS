@@ -56,7 +56,7 @@ export const PhotoGallery = ({
       y: "15px",
       zIndex: 50, // Highest z-index (on top)
       direction: "left" as Direction,
-      src: "/braydon_headshot_3.jpg",
+      src: "/showcase/hero-1.webp",
     },
     {
       id: 2,
@@ -65,7 +65,7 @@ export const PhotoGallery = ({
       y: "32px",
       zIndex: 40,
       direction: "left" as Direction,
-      src: "/braydon_speaking_photo.jpeg",
+      src: "/showcase/hero-2.webp",
     },
     {
       id: 3,
@@ -74,7 +74,7 @@ export const PhotoGallery = ({
       y: "8px",
       zIndex: 30,
       direction: "right" as Direction,
-      src: "/braydon_headshot_1.jpeg",
+      src: "/showcase/hero-3.webp",
     },
     {
       id: 4,
@@ -83,7 +83,7 @@ export const PhotoGallery = ({
       y: "22px",
       zIndex: 20,
       direction: "right" as Direction,
-      src: "/c3_speaker_head.png",
+      src: "/showcase/hero-4.webp",
     },
     {
       id: 5,
@@ -92,7 +92,7 @@ export const PhotoGallery = ({
       y: "44px",
       zIndex: 10, // Lowest z-index (at bottom)
       direction: "left" as Direction,
-      src: "/braydon_headshot_4.jpg",
+      src: "/showcase/hero-5.webp",
     },
   ];
 
@@ -114,7 +114,7 @@ export const PhotoGallery = ({
               <motion.div
                 key={photo.id}
                 className="hero-gallery-photo absolute left-0 top-0"
-                style={{ zIndex: photo.zIndex, animationDelay: `${animationDelay + photo.order * 0.08}s` }}
+                style={{ zIndex: photo.zIndex, animationDelay: `${animationDelay + photo.order * 0.08}s`, "--hero-x": photo.x, "--hero-y": photo.y } as React.CSSProperties}
                 variants={photoVariants}
                 custom={{
                   x: photo.x,
@@ -126,7 +126,7 @@ export const PhotoGallery = ({
                   width={220}
                   height={220}
                   src={photo.src}
-                  alt="Family photo"
+                  alt="Illustration of a creative workspace"
                   direction={photo.direction}
                 />
               </motion.div>

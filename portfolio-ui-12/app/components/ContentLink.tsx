@@ -40,6 +40,7 @@ export function ContentLink({
         <a
           className="mt-2 flex items-center text-sm font-medium text-indigo-600"
           href={href}
+          target="_blank" rel="noopener noreferrer"
         >
           View
           <svg

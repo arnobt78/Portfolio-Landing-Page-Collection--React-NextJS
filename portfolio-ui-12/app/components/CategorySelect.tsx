@@ -6,11 +6,13 @@ import { useRouter } from "next/navigation";
 interface CategorySelectProps {
   categories: string[];
   currentCategory: string;
+  counts?: Record<string, number>;
 }
 
 export function CategorySelect({
   categories,
   currentCategory,
+  counts = {},
 }: CategorySelectProps) {
   const router = useRouter();
 
@@ -41,10 +43,10 @@ export function CategorySelect({
             aria-label="Select a Category"
             className="col-start-1 row-start-1 w-full appearance-none rounded-md bg-white py-2 pl-3 pr-8 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-slate-600"
           >
-            <option value="">ALL</option>
+            <option value="">ALL ({counts.all ?? 0})</option>
             {categories.map((cat) => (
               <option key={cat} value={cat.toLowerCase()}>
-                {cat.toUpperCase()}
+                {cat.toUpperCase()} ({counts[cat.toLowerCase()] ?? 0})
               </option>
             ))}
           </select>
@@ -61,7 +63,7 @@ export function CategorySelect({
                 "whitespace-nowrap border-b-2 pb-4 text-sm uppercase",
               )}
             >
-              All
+              All <span className="ml-1 rounded-full bg-indigo-100 px-2 py-0.5 text-xs text-indigo-700">{counts.all ?? 0}</span>
             </Link>
             {categories.map((cat) => (
               <Link
@@ -78,7 +80,7 @@ export function CategorySelect({
                   "whitespace-nowrap border-b-2 pb-4 text-sm uppercase",
                 )}
               >
-                {cat}
+                {cat} <span className="ml-1 rounded-full bg-indigo-100 px-2 py-0.5 text-xs text-indigo-700">{counts[cat.toLowerCase()] ?? 0}</span>
               </Link>
             ))}
           </nav>

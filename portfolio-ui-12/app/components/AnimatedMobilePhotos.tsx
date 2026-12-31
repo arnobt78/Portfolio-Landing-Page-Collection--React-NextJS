@@ -9,7 +9,7 @@ interface AnimatedMobilePhotosProps {
   images?: [string, string, string];
 }
 
-export function AnimatedMobilePhotos({ delay, images = ["/c3_speaker_head.png", "/braydon_speaking_photo.jpeg", "/braydon_headshot_4.jpg"] }: AnimatedMobilePhotosProps) {
+export function AnimatedMobilePhotos({ delay, images = ["/showcase/hero-1.webp", "/showcase/hero-2.webp", "/showcase/hero-3.webp"] }: AnimatedMobilePhotosProps) {
   const reducedMotion = useLiveReducedMotion();
   return (
     <div className="relative -mx-12 lg:hidden">

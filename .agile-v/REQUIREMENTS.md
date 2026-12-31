@@ -46,3 +46,5 @@
 
 | REQ-0037 | Polish Project 14 with accessible, coordinated viewport motion and a continuous full-width work reel with original local cartoon concept art, retaining existing 3D and identity. | Verify looping, hover/focus/touch pauses, reduced motion, navigation and 3D fallback on desktop and mobile. |
 | REQ-0038 | Apply Project 14 Vercel guardrails appropriate to a static Vite site, validate a patched Node 26 and review compatible dependency updates without changing firewall settings. | Run audit, lint, tests and build; assess applicable hosting and document residual risks. |
+
+| REQ-0043 | Refine Project 12 motion, spacing, glow, original artwork and curated demo content according to the approved plan. | Verify routes, accessibility, responsive layouts, category counts, preserved integrations, CI and Vercel deployment. |

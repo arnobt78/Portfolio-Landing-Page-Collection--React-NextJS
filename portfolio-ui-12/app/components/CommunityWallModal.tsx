@@ -52,7 +52,7 @@ export async function CommunityWallModal() {
   } = await supabase.auth.getUser();
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/70">
+    <div className="fixed inset-0 z-[80] overflow-y-auto bg-slate-900/70">
       <div className="flex min-h-screen items-center justify-center">
         {!user ? (
           <SignInWithGitHub />

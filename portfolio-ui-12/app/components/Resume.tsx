@@ -1,5 +1,6 @@
 import { ResumeData } from "../lib/resume/types";
 import { Timeline } from "./Timeline";
+import { WaveText } from "./WaveText";
 
 const resumeData: ResumeData = {
   experiences: [
@@ -78,7 +79,7 @@ export function Resume() {
                 className="grid grid-cols-[1fr,5fr] gap-6 py-12 first:pt-0 last:pb-0 md:grid-cols-[2fr,1fr,4fr]"
               >
                 <div className="hidden md:block">
-                  <h3 className="text-xl font-bold">{experience.company}</h3>
+                  <h3 className="text-xl font-bold"><WaveText text={experience.company} /></h3>
                   <p className="text-sm text-gray-600">{experience.period}</p>
                 </div>
 
@@ -90,13 +91,13 @@ export function Resume() {
                       key={`${experience.company}-${index}`}
                       className="space-y-4"
                     >
-                      <h4 className="text-lg font-semibold">
-                        {position.title}
+                      <h4 data-viewport-reveal="" className="text-lg font-semibold">
+                        <WaveText text={position.title} />
                       </h4>
                       <div className="space-y-3">
                         {position.description.map((desc, i) => (
                           <p key={i} className="text-gray-600">
-                            {desc}
+                            <WaveText text={desc} />
                           </p>
                         ))}
                       </div>

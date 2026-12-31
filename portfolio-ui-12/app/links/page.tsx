@@ -4,7 +4,6 @@ import { NewsletterSignUp } from "@/app/components/NewsletterSignUp";
 import { GridWrapper } from "@/app/components/GridWrapper";
 import { ProfilePicture } from "@/app/components/ProfilePicture";
 import { Button } from "@/app/components/Button";
-import { siteMetadata } from "@/app/data/siteMetadata";
 import { fetchAndSortBlogPosts } from "@/app/lib/utils";
 import { FeaturedBlogCard } from "@/app/components/FeaturedBlogCard";
 import clsx from "clsx";
@@ -38,7 +37,7 @@ export default function LinksPage() {
         </GridWrapper>
         <GridWrapper>
           <div className="flex justify-center space-x-4 py-4">
-            <Button href="/" variant="primary">
+            <Button href="https://www.arnobmahmud.com/" target="_blank" rel="noopener noreferrer" variant="primary">
               View my full website
             </Button>
             <Button href="mailto:contact@arnobmahmud.com" variant="secondary">
@@ -54,7 +53,7 @@ export default function LinksPage() {
         <GridWrapper>
           <div className="relative mx-auto grid max-w-2xl grid-cols-3 place-items-center justify-items-center">
             <a
-              href={siteMetadata.twitter}
+              href="https://www.arnobmahmud.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="group no-underline transition-all duration-500 group-hover:-translate-y-3"
@@ -85,7 +84,7 @@ export default function LinksPage() {
               </div>
             </a>
             <a
-              href={siteMetadata.linkedin}
+              href="https://www.arnobmahmud.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="group no-underline transition-all duration-500 group-hover:-translate-y-3"
@@ -144,7 +143,7 @@ export default function LinksPage() {
               </div>
             </a>
             <a
-              href={siteMetadata.github}
+              href="https://www.arnobmahmud.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="group no-underline transition-all duration-500 group-hover:-translate-y-3"

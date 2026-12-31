@@ -117,3 +117,7 @@
 - Project 17 follow-up (2026-12-05): the 22 existing React compiler lint warnings were corrected without disabling rules. Node 26 lint, eight tests and build passed; independent review and Chromium, Firefox and WebKit checks are recorded in VALIDATION_SUMMARY.md. Those two previously open findings were subsequently addressed as described in the collection gate recheck.
 
 - Collection gate recheck (2026-12-06): the user authorized removal of the remaining causes. Project 01 no longer bundles the local Vercel CLI or `npm run deploy`; the documented Git-based deployment path is retained. The Studio `workExperience` schema is an embedded object, retaining embedded data but not standalone Studio editing. Fresh full lockfile audits reported zero for all 21 frontends and the separate Studio. All 21 clean-install validation jobs passed locally; the separate Studio and Project 01 also passed independent checks. No commit or PR has yet been created for this work.
+
+- Project 12 refinement (REQ-0043): Approved plan for replaying motion, navbar, glow/spacing, artwork and curated demo content; implementation and independent review completed on preview-branch. Preserve internal navigation and optional integrations.
+
+- REQ-0043 verification: Project 12 refinement implemented on preview-branch. Node 26 lint, nine tests, isolated production build and lockfile audit passed; independent Chromium and security reviews passed with limitations. Preview CI and production deployment remain separate.
