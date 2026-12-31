@@ -18,10 +18,14 @@ export function ViewportMotion() {
     let mutations: MutationObserver | undefined;
     let seen = new WeakSet<Element>();
     let initiallyVisible = new WeakSet<Element>();
+    let suppressed = new WeakSet<Element>();
+    let stopped = false;
     const animations = new Set<Animation>();
 
     const stop = () => {
+      stopped = true;
       observer?.disconnect();
+      observer = undefined;
       mutations?.disconnect();
       animations.forEach((animation) => animation.cancel());
       animations.clear();
@@ -30,32 +34,48 @@ export function ViewportMotion() {
     const start = () => {
       stop();
       if (preference?.matches) return;
+      stopped = false;
       seen = new WeakSet<Element>();
       initiallyVisible = new WeakSet<Element>();
+      suppressed = new WeakSet<Element>();
       observer = new IntersectionObserver(
         (entries) => {
           let index = 0;
           for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
             const element = entry.target as HTMLElement;
             if (initiallyVisible.has(element)) {
               initiallyVisible.delete(element);
+              if (entry.isIntersecting) continue;
+            }
+            if (suppressed.has(element)) {
+              suppressed.delete(element);
               continue;
             }
+            if (!entry.isIntersecting) continue;
             if (element.contains(document.activeElement) || typeof element.animate !== "function") continue;
             const direction = index++ % 2 === 0 ? -8 : 8;
             const words = Array.from(element.querySelectorAll<HTMLElement>("[data-wave-word]"));
             const targets = words.length ? words : [element];
+            let pending = targets.length;
+            // Moving an observed element can cross the threshold; rearm only once the animation settles.
+            const revealObserver = observer;
+            revealObserver?.unobserve(element);
             targets.forEach((target, wordIndex) => {
-            const animation = target.animate(
-              [
-                { opacity: 0.88, translate: `${direction}px 14px` },
-                { opacity: 1, translate: "0px 0px" },
-              ],
-              { duration: 650, delay: Math.min(index - 1, 4) * 70 + Math.min(wordIndex * 35, 420), fill: "backwards", easing: "cubic-bezier(.22, 1, .36, 1)" },
-            );
-            animations.add(animation);
-            animation.onfinish = animation.oncancel = () => animations.delete(animation);
+              const animation = target.animate(
+                [
+                  { opacity: 0.88, translate: `${direction}px 14px` },
+                  { opacity: 1, translate: "0px 0px" },
+                ],
+                { duration: 650, delay: Math.min(index - 1, 4) * 70 + Math.min(wordIndex * 35, 420), fill: "backwards", easing: "cubic-bezier(.22, 1, .36, 1)" },
+              );
+              animations.add(animation);
+              animation.onfinish = animation.oncancel = () => {
+                animations.delete(animation);
+                if (--pending === 0 && !stopped && observer === revealObserver) {
+                  suppressed.add(element);
+                  revealObserver?.observe(element);
+                }
+              };
             });
           }
         },

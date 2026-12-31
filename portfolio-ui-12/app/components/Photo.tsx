@@ -82,7 +82,7 @@ export const Photo = ({
       }}
       className={cn(
         className,
-        "showcase-glow relative mx-auto shrink-0 cursor-grab rounded-lg active:cursor-grabbing",
+        "showcase-glow draggable-photo relative mx-auto shrink-0 cursor-grab rounded-lg active:cursor-grabbing",
       )}
       onMouseMove={handleMouse}
       onMouseLeave={resetMouse}

@@ -108,7 +108,7 @@ function MobileNav() {
       <Dialog
         open={isOpen}
         onClose={() => setIsOpen(false)}
-        className="fixed inset-0 z-50 bg-bg-primary py-1 focus:outline-none md:hidden"
+        className="fixed inset-0 z-[80] bg-bg-primary py-1 focus:outline-none md:hidden"
       >
         <DialogPanel id="mobile-menu" className="size-full overflow-y-auto">
           <div className="flex h-14 items-center justify-between px-3">

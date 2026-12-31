@@ -3,7 +3,6 @@
 import useSWR from "swr";
 
 import { type CurrentlyPlaying } from "app/db/spotify";
-import Link from "next/link";
 import { BentoCard } from "./BentoCard";
 import { CirclePattern } from "./SpeakingBento";
 import { getCurrentlyPlaying } from "@/app/db/actions";
@@ -54,25 +53,14 @@ export function CurrentlyPlayingBento() {
             <p className="max-h-[150px] overflow-hidden text-base text-text-secondary">
               <span className="line-clamp-4 text-ellipsis">
                 I&apos;m listening to{" "}
-                <a className="font-semibold" href="https://www.arnobmahmud.com/" target="_blank" rel="noopener noreferrer">
-                  {currentTrack.title}
-                </a>{" "}
+                <span className="font-semibold">{currentTrack.title}</span>{" "}
                 by{" "}
-                <a
-                  className="font-semibold"
-                  href="https://www.arnobmahmud.com/" target="_blank" rel="noopener noreferrer"
-                >
-                  {currentTrack.artist}
-                </a>{" "}
+                <span className="font-semibold">{currentTrack.artist}</span>{" "}
                 from the album{" "}
-                <a
-                  className="font-semibold"
-                  href="https://www.arnobmahmud.com/" target="_blank" rel="noopener noreferrer"
-                >
-                  {currentTrack.albumName}
-                </a>
+                <span className="font-semibold">{currentTrack.albumName}</span>
               </span>
             </p>
+            <a className="mt-2 text-sm font-medium text-indigo-600 hover:underline" href="https://www.arnobmahmud.com/" target="_blank" rel="noopener noreferrer">Visit my website ↗</a>
           </div>
           <div className="user-select-none pointer-events-none absolute -bottom-8 left-1/2 -translate-x-1/2 transition-all duration-300 group-hover:-bottom-1">
             <Record
@@ -244,20 +232,6 @@ function Record({
         </linearGradient>
       </defs>
     </svg>
-  );
-}
-
-function TrackLink({
-  track,
-}: {
-  track: Pick<CurrentlyPlaying, "title" | "songUrl">;
-}) {
-  return (
-    <Link href="https://www.arnobmahmud.com/" target="_blank" rel="noopener noreferrer">
-      <h3 className="text-base font-medium text-purple-primary/75 hover:text-purple-primary">
-        {track.title}
-      </h3>
-    </Link>
   );
 }
 
