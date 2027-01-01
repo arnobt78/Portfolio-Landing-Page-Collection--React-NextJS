@@ -48,3 +48,5 @@
 | REQ-0038 | Apply Project 14 Vercel guardrails appropriate to a static Vite site, validate a patched Node 26 and review compatible dependency updates without changing firewall settings. | Run audit, lint, tests and build; assess applicable hosting and document residual risks. |
 
 | REQ-0043 | Refine Project 12 motion, spacing, glow, original artwork and curated demo content according to the approved plan. | Verify routes, accessibility, responsive layouts, category counts, preserved integrations, CI and Vercel deployment. |
+
+| REQ-0044 | Polish Project 13 motion and demo statistics, retain opt-in live GitHub integration, and assess compatible runtime, dependencies and Vercel guardrails. | Verify routes, accessible motion, local demo data, opt-in network behavior, contact, Node 26, audit, CI and Vercel. |

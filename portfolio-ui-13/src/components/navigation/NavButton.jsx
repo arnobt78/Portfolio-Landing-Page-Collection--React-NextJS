@@ -47,6 +47,7 @@ const NavLink = motion.create(Link);
 const NavButton = ({
   x,
   y,
+  index = 0,
   size,
   label,
   link,
@@ -68,7 +69,8 @@ const NavButton = ({
               href={link}
               target={newTab ? "_blank" : "_self"}
               rel={newTab ? "noopener noreferrer" : undefined}
-              className="text-foreground  rounded-full flex items-center justify-center
+              style={{ animationDelay: `${index * 90}ms` }}
+              className="nav-arrive text-foreground  rounded-full flex items-center justify-center
         custom-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
         "
               aria-label={label}
@@ -94,7 +96,8 @@ const NavButton = ({
               href={link}
               target={newTab ? "_blank" : "_self"}
               rel={newTab ? "noopener noreferrer" : undefined}
-              className="text-foreground  rounded-full flex items-center justify-center
+              style={{ animationDelay: `${index * 90}ms` }}
+              className="nav-arrive text-foreground  rounded-full flex items-center justify-center
         custom-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
         "
               aria-label={label}

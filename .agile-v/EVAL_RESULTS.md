@@ -171,3 +171,7 @@ Project 04, 2026-12-21: **PASS WITH WARNINGS** (gate PASS). Independent reviewer
 ## Project 12 refinement — REQ-0043
 
 **PASS WITH LIMITATIONS** for scoped independent browser and source verification. See VALIDATION_SUMMARY.md; CI and deployment are separate gates.
+
+## Project 13 fantasy polish — REQ-0044
+
+**PASS WITH LIMITATIONS** for scoped independent browser and source verification. See VALIDATION_SUMMARY.md; CI and deployment are separate gates.

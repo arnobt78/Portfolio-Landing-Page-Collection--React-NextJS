@@ -1,5 +1,4 @@
 "use client";
-import { motion } from "framer-motion";
 import { Volume2, VolumeX } from "lucide-react";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -37,11 +36,11 @@ const Modal = ({ onDecline, onAccept }) => {
   return createPortal(
     <div className="fixed inset-0 z-[100] bg-background/60 backdrop-blur-sm flex items-center justify-center">
       <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="music-consent-title"
-        className="bg-background/20 border border-accent/30 border-solid backdrop-blur-[6px] py-8 px-6 xs:px-10 sm:px-16 rounded shadow-glass-inset text-center space-y-8">
+        className="sound-dialog bg-background/80 border border-accent/40 border-solid backdrop-blur-[6px] py-8 px-6 xs:px-10 sm:px-16 rounded-xl text-center space-y-8">
         <p id="music-consent-title" className="font-light">Do you like to play the background music?</p>
         <div className="flex items-center justify-center space-x-4">
-          <button type="button" onClick={onAccept} className="px-4 py-2 border border-accent/30 border-solid hover:shadow-glass-sm rounded mr-2">Yes</button>
-          <button type="button" onClick={onDecline} className="px-4 py-2 border border-accent/30 border-solid hover:shadow-glass-sm rounded">No</button>
+          <button type="button" onClick={onAccept} className="sound-choice px-4 py-2 border border-accent/30 border-solid rounded mr-2">Yes</button>
+          <button type="button" onClick={onDecline} className="sound-choice px-4 py-2 border border-accent/30 border-solid rounded">No</button>
         </div>
       </div>
     </div>,
@@ -138,19 +137,16 @@ const Sound = () => {
         <source src="/audio/birds39-forest-20772.mp3" type="audio/mpeg" />
         Your browser does not support the audio element.
       </audio>
-      <motion.button
+      <button
         ref={soundButtonRef}
         type="button"
         onClick={toggle}
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        transition={{ delay: 1 }}
-        className="w-10 h-10 xs:w-14 xs:h-14 text-foreground rounded-full flex items-center justify-center cursor-pointer z-50 p-2.5 xs:p-4 custom-bg"
+        className="sound-control w-10 h-10 xs:w-14 xs:h-14 text-foreground rounded-full flex items-center justify-center cursor-pointer z-50 p-2.5 xs:p-4 custom-bg"
         aria-label={isPlaying ? "Pause background music" : "Play background music"}
         aria-pressed={isPlaying}
       >
         {isPlaying ? <Volume2 className="w-full h-full text-foreground group-hover:text-accent" strokeWidth={1.5} /> : <VolumeX className="w-full h-full text-foreground group-hover:text-accent" strokeWidth={1.5} />}
-      </motion.button>
+      </button>
     </div>
   );
 };

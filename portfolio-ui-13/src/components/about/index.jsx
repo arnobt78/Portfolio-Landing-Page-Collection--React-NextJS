@@ -1,110 +1,21 @@
-import React from "react";
 import ItemLayout from "./ItemLayout";
-import Link from "next/link";
-import StatsImage from "./StatsImage";
+import StatsDashboard, { Counter } from "./StatsDashboard";
+import { demoStats } from "./demoStats";
 
-// Optional .env override; when unset we use these public URLs (no API key). StatsImage shows placeholder on 503/fail.
-const githubStatsBaseUrl =
-  process.env.NEXT_PUBLIC_GITHUB_STATS_URL ||
-  "https://github-readme-stats.vercel.app";
-const githubStreakBaseUrl =
-  process.env.NEXT_PUBLIC_GITHUB_STREAK_STATS_URL ||
-  "https://github-readme-streak-stats.herokuapp.com";
+// Existing public providers remain available only when the visitor selects live mode.
+const statsBase = process.env.NEXT_PUBLIC_GITHUB_STATS_URL || "https://github-readme-stats.vercel.app";
+const streakBase = process.env.NEXT_PUBLIC_GITHUB_STREAK_STATS_URL || "https://github-readme-streak-stats.herokuapp.com";
+const intro = "My journey in web development is powered by curiosity and a love of thoughtful interfaces. I work with JavaScript, React and Next.js to turn ideas into accessible, responsive experiences. From first sketches to the final details, I enjoy bringing design and technology together.";
 
-// GitHub profile used for readme-stats and streak-stats (https://github.com/arnobt78)
-const GITHUB_USERNAME = "arnobt78";
-// Pinned repo for the pin card; use a repo that exists on your profile
-const GITHUB_PINNED_REPO = "portfolio-ui-19";
+function WaveText({ text }) {
+  return <><span className="sr-only">{text}</span><span aria-hidden="true">{text.split(/(\s+)/).map((part, index) => /^\s+$/.test(part) ? part : <span key={index} data-wave-word className="inline-block">{part}</span>)}</span></>;
+}
 
-// About section (Server Component): bio, stats, GitHub cards; StatsImage is client-only for fallback
-const AboutDetails = () => {
-  return (
-    <section className="py-20 w-full">
-      <div className="grid grid-cols-12 gap-4 xs:gap-6  md:gap-8 w-full">
-        <ItemLayout
-          className={
-            " col-span-full lg:col-span-8 row-span-2 flex-col items-start"
-          }
-        >
-          <h2 className="  text-xl md:text-2xl text-left w-full capitalize">
-            Architect of Enchantment
-          </h2>
-          <p className="font-light  text-xs sm:text-sm md:text-base   ">
-            My journey in web development is powered by an array of mystical
-            tools and languages, with JavaScript casting the core of my
-            enchantments. I wield frameworks like React.js and Next.js with
-            precision, crafting seamless portals (websites) that connect realms
-            (users) across the digital universe. The ancient arts of the
-            Jamstack empower me to create fast, secure, and dynamic experiences,
-            while my design skills ensure every creation is not only functional
-            but visually captivating. Join me as I continue to explore new
-            spells and technologies to shape the future of the web.
-          </p>
-        </ItemLayout>
-
-        <ItemLayout
-          className={" col-span-full xs:col-span-6 lg:col-span-4 text-accent"}
-        >
-          <p className="font-semibold w-full text-left text-2xl sm:text-5xl">
-            25+ <sub className="font-semibold text-base">clients</sub>
-          </p>
-        </ItemLayout>
-
-        <ItemLayout
-          className={"col-span-full xs:col-span-6 lg:col-span-4 text-accent"}
-        >
-          <p className="font-semibold w-full text-left text-2xl sm:text-5xl">
-            4+{" "}
-            <sub className="font-semibold text-base">years of experience</sub>
-          </p>
-        </ItemLayout>
-
-        <ItemLayout
-          className={"col-span-full sm:col-span-6 md:col-span-4 !p-0"}
-        >
-          <StatsImage
-            src={`${githubStatsBaseUrl}/api/top-langs?username=${GITHUB_USERNAME}&theme=transparent&hide_border=true&title_color=FEFE5B&text_color=FFFFFF&icon_color=FEFE5B&text_bold=false`}
-            alt="GitHub top languages"
-          />
-        </ItemLayout>
-
-        <ItemLayout className={"col-span-full md:col-span-8 !p-0"}>
-          <StatsImage
-            src={`${githubStatsBaseUrl}/api?username=${GITHUB_USERNAME}&theme=transparent&hide_border=true&title_color=FEFE5B&text_color=FFFFFF&icon_color=FEFE5B&text_bold=false`}
-            alt="GitHub stats"
-          />
-        </ItemLayout>
-
-        <ItemLayout className={"col-span-full"}>
-          <StatsImage
-            src={`https://skillicons.dev/icons?i=appwrite,aws,babel,bootstrap,cloudflare,css,d3,docker,figma,firebase,gatsby,git,github,graphql,html,ipfs,js,jquery,kubernetes,linux,mongodb,mysql,netlify,nextjs,nodejs,npm,postgres,react,redux,replit,sass,supabase,tailwind,threejs,vercel,vite,vscode,yarn`}
-            alt="Skills"
-          />
-        </ItemLayout>
-
-        <ItemLayout className={"col-span-full md:col-span-6 !p-0"}>
-          <StatsImage
-            src={`${githubStreakBaseUrl}?user=${GITHUB_USERNAME}&theme=dark&hide_border=true&type=svg&background=EB545400&ring=FEFE5B&currStreakLabel=FEFE5B`}
-            alt="GitHub streak"
-          />
-        </ItemLayout>
-
-        <ItemLayout className={"col-span-full md:col-span-6 !p-0"}>
-          <Link
-            href={`https://github.com/${GITHUB_USERNAME}/${GITHUB_PINNED_REPO}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full"
-          >
-            <StatsImage
-              src={`${githubStatsBaseUrl}/api/pin/?username=${GITHUB_USERNAME}&repo=${GITHUB_PINNED_REPO}&theme=transparent&hide_border=true&title_color=FEFE5B&text_color=FFFFFF&icon_color=FEFE5B&text_bold=false&description_lines_count=2`}
-              alt="Pinned repo"
-            />
-          </Link>
-        </ItemLayout>
-      </div>
-    </section>
-  );
-};
-
-export default AboutDetails;
+export default function AboutDetails() {
+  return <section className="w-full py-20"><div className="grid w-full grid-cols-12 gap-4 xs:gap-6 md:gap-8">
+    <ItemLayout className="col-span-full flex-col items-start lg:col-span-8 lg:row-span-2"><h2 className="w-full text-left text-xl capitalize md:text-2xl">Architect of Enchantment</h2><p className="text-sm font-light leading-7 md:text-base"><WaveText text={intro} /></p></ItemLayout>
+    <ItemLayout delay={100} className="col-span-full xs:col-span-6 lg:col-span-4"><Counter value={demoStats.clients} label="clients" /></ItemLayout>
+    <ItemLayout delay={200} className="col-span-full xs:col-span-6 lg:col-span-4"><Counter value={demoStats.years} label="years of experience" /></ItemLayout>
+    <StatsDashboard statsBase={statsBase} streakBase={streakBase} />
+  </div></section>;
+}

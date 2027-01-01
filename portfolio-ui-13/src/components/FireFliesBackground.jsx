@@ -15,7 +15,8 @@ const FireFliesBackground = () => {
 
   // Add one firefly per second; keep only the last 14 to limit DOM nodes
   useEffect(() => {
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    if (!motionPreference) return;
     let interval;
     const addFireflyPeriodically = () => {
       const newFirefly = createFirefly();
@@ -35,11 +36,11 @@ const FireFliesBackground = () => {
       }
     };
     syncMotionPreference();
-    motionPreference.addEventListener("change", syncMotionPreference);
+    motionPreference.addEventListener?.("change", syncMotionPreference);
 
     return () => {
       clearInterval(interval);
-      motionPreference.removeEventListener("change", syncMotionPreference);
+      motionPreference.removeEventListener?.("change", syncMotionPreference);
     };
   }, []);
 
