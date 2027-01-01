@@ -55,3 +55,5 @@
   .sound-control { animation: soft-arrive .6s .6s cubic-bezier(.22, 1, .36, 1) both; }
 }
 @keyframes soft-arrive { from { opacity: 0; transform: translateY(14px) scale(.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
+/* A keyboard target must be visible immediately, even during its stagger delay. */
+.nav-arrive:focus-visible, .sound-control:focus-visible { animation: none; }
