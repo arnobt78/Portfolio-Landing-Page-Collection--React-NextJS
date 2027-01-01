@@ -2,13 +2,16 @@
 import { motion } from "framer-motion";
 import { Home } from "lucide-react";
 import Link from "next/link";
+import useRouteEntrance from "./hooks/useRouteEntrance";
 
 // Motion-wrapped Link for entrance animation
 const NavLink = motion.create(Link);
 // Fixed home button used on About, Projects, Contact; links back to /
 const HomeBtn = () => {
+  const ref = useRouteEntrance();
   return (
     <NavLink
+      ref={ref}
       initial={false}
       animate={{ scale: 1 }}
       transition={{ delay: 1 }}

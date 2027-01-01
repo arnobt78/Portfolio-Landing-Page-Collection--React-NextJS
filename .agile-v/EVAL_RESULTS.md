@@ -175,3 +175,7 @@ Project 04, 2026-12-21: **PASS WITH WARNINGS** (gate PASS). Independent reviewer
 ## Project 13 fantasy polish — REQ-0044
 
 **PASS WITH LIMITATIONS** for scoped independent browser and source verification. See VALIDATION_SUMMARY.md; CI and deployment are separate gates.
+
+- REQ-0045 independent source review: reviewed viewport replay, navigation centering, focus and reduced-motion behavior; identified issues were corrected. No remaining source-review blocker; independent end-to-end browser testing was not performed.
+
+- REQ-0045: PASS WITH LIMITATIONS for independent scoped browser and source verification. CI and production deployment remain separate; physical devices, Safari and screen readers were not tested.

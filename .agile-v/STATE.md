@@ -125,3 +125,7 @@
 - Project 13 fantasy polish (REQ-0044): User approved the wizard rotation, staggered UI, demo-first stats, opt-in live GitHub images, targeted external links, Node 26 and compatible dependency/security work. Implementation and independent verification complete on preview-branch; CI and deployment remain separate.
 
 - REQ-0044 verification: Project 13 fantasy polish implemented on preview-branch. Node 26 lint, ten tests, isolated production build and audit passed; independent Chromium and security reviews passed with limitations. Preview CI and production deployment remain separate.
+
+- Project 13 motion refinement (REQ-0045): Approved plan implemented on preview-branch. Existing ring geometry was independently checked and retained. Node 26 lint, 13 tests and production build passed; browser smoke covered four routes at 320px and 1440px. Independent code review completed; release and deployment remain separate.
+
+- REQ-0045 deep verification: user authorized PR and squash merge. Independent Chromium verified routes and replay; focused Home and Sound controls retain focus through route changes after the shared entrance fix. Node 26 lint, 14 tests, build and audit passed. CI and production deployment remain separate.
