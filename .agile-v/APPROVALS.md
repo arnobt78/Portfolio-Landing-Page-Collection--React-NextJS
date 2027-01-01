@@ -103,3 +103,5 @@ Approval reference `C1-P11-FRONTEND-20261228`: user specified frontend-only show
 - User approved the Project 12 refinement plan, including curated removal of extra demo articles, new illustrations and preview-branch release workflow.
 
 - User approved Project 13 fantasy polish (REQ-0044), including demo-first statistics, optional live GitHub mode, existing wizard and preview-branch release workflow.
+
+- REQ-0045: User approved the Project 13 motion refinement plan and recreation of preview-branch by requesting implementation.

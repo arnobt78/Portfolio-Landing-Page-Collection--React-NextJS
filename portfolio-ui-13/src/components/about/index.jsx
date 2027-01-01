@@ -8,7 +8,7 @@ const streakBase = process.env.NEXT_PUBLIC_GITHUB_STREAK_STATS_URL || "https://g
 const intro = "My journey in web development is powered by curiosity and a love of thoughtful interfaces. I work with JavaScript, React and Next.js to turn ideas into accessible, responsive experiences. From first sketches to the final details, I enjoy bringing design and technology together.";
 
 function WaveText({ text }) {
-  return <><span className="sr-only">{text}</span><span aria-hidden="true">{text.split(/(\s+)/).map((part, index) => /^\s+$/.test(part) ? part : <span key={index} data-wave-word className="inline-block">{part}</span>)}</span></>;
+  return <><span className="sr-only">{text}</span><span aria-hidden="true">{text.split(/(\s+)/).map((part, index) => /^\s+$/.test(part) ? part : <span key={index} className="inline-block">{Array.from(part, (letter, i) => <span key={i} data-wave-letter className="inline-block">{letter}</span>)}</span>)}</span></>;
 }
 
 export default function AboutDetails() {

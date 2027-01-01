@@ -1,12 +1,6 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 
-// Slide-up + fade on enter
-const item = {
-  hidden: { opacity: 0, y: 100 },
-  show: { opacity: 1, y: 0 },
-};
-
 const ProjectLink = motion.create(Link);
 // Project dates are calendar dates; format in UTC to match the server and every visitor.
 const formatDate = (value) => {
@@ -19,7 +13,6 @@ const formatDate = (value) => {
 const ProjectLayout = ({ name, description, date, demoLink }) => {
   return (
     <ProjectLink
-      variants={item}
       href={demoLink}
       target={"_blank"}
       rel="noopener noreferrer"

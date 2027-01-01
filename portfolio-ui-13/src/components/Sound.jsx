@@ -2,6 +2,7 @@
 import { Volume2, VolumeX } from "lucide-react";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import useRouteEntrance from "./hooks/useRouteEntrance";
 
 // Keep keyboard focus inside the consent dialog and return it when dismissed.
 const Modal = ({ onDecline, onAccept }) => {
@@ -60,7 +61,7 @@ function rememberConsent(value) {
 
 const Sound = () => {
   const audioRef = useRef(null);
-  const soundButtonRef = useRef(null);
+  const soundButtonRef = useRouteEntrance();
   const resumeCleanupRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [showModal, setShowModal] = useState(false);
@@ -105,7 +106,7 @@ const Sound = () => {
       cleanup();
       resumeCleanupRef.current = null;
     };
-  }, [play]);
+  }, [play, soundButtonRef]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   const decline = useCallback(() => {

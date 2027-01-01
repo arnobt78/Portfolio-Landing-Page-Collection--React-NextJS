@@ -50,3 +50,4 @@
 | REQ-0043 | Refine Project 12 motion, spacing, glow, original artwork and curated demo content according to the approved plan. | Verify routes, accessibility, responsive layouts, category counts, preserved integrations, CI and Vercel deployment. |
 
 | REQ-0044 | Polish Project 13 motion and demo statistics, retain opt-in live GitHub integration, and assess compatible runtime, dependencies and Vercel guardrails. | Verify routes, accessible motion, local demo data, opt-in network behavior, contact, Node 26, audit, CI and Vercel. |
+| REQ-0045 | Refine Project 13 viewport motion, replaying project and About reveals, animate the staff and persistent controls, and check home navigation alignment while retaining accessible fallbacks. | Verify replay, focus, reduced motion, responsive routes, lint, tests and build. |
