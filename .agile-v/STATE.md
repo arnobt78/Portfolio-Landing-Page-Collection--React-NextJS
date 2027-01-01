@@ -121,3 +121,7 @@
 - Project 12 refinement (REQ-0043): Approved plan for replaying motion, navbar, glow/spacing, artwork and curated demo content; implementation and independent review completed on preview-branch. Preserve internal navigation and optional integrations.
 
 - REQ-0043 verification: Project 12 refinement implemented on preview-branch. Node 26 lint, nine tests, isolated production build and lockfile audit passed; independent Chromium and security reviews passed with limitations. Preview CI and production deployment remain separate.
+
+- Project 13 fantasy polish (REQ-0044): User approved the wizard rotation, staggered UI, demo-first stats, opt-in live GitHub images, targeted external links, Node 26 and compatible dependency/security work. Implementation and independent verification complete on preview-branch; CI and deployment remain separate.
+
+- REQ-0044 verification: Project 13 fantasy polish implemented on preview-branch. Node 26 lint, ten tests, isolated production build and audit passed; independent Chromium and security reviews passed with limitations. Preview CI and production deployment remain separate.

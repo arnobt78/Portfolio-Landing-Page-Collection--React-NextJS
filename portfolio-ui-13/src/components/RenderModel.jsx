@@ -30,11 +30,12 @@ const RenderModel = ({ model, className }) => {
   const Model = models[model];
 
   useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const preference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    if (!preference) return;
     const update = () => setReducedMotion(preference.matches);
     update();
-    preference.addEventListener("change", update);
-    return () => preference.removeEventListener("change", update);
+    preference.addEventListener?.("change", update);
+    return () => preference.removeEventListener?.("change", update);
   }, []);
 
   if (!Model) return null;

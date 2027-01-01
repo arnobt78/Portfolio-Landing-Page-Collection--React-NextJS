@@ -13,8 +13,10 @@ const Wizard = React.memo(function Wizard(props) {
 
   const modelRef = useRef();
 
-  // Subtle bounce each frame using sine of elapsed time
-  useFrame((state) => {
+  // Rotate the existing unrigged model gently while keeping its familiar bob.
+  useFrame((state, delta) => {
+    if (!modelRef.current || document.hidden) return;
+    modelRef.current.rotation.y += Math.min(delta, 0.05) * 0.14;
     modelRef.current.position.y =
       -1.5 + Math.sin(state.clock.elapsedTime) * 0.15;
   });

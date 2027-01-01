@@ -57,7 +57,7 @@ The site showcases a single-page-style flow with a circular nav (Home, About, Pr
 | **Lucide React**                 | Icons (Home, User, Phone, Github, etc.)                        |
 | **Contact form**                  | Demo validation and feedback; no messages are sent             |
 
-There is **no custom backend or API** in this repo. The app is static frontend; the only external integrations are GitHub Readme Stats and Skill Icons for About section widgets.
+There is **no custom backend or API** in this repo. The app is a static frontend; optional live About widgets use GitHub Readme Stats and GitHub Streak Stats.
 
 ---
 
@@ -170,7 +170,7 @@ The form is demo-only and does not use these values. Real delivery requires impl
 
 ### Optional – GitHub / stats URLs
 
-The About page can use custom endpoints for GitHub stats and streak. Defaults are used if not set:
+The About page shows labeled illustrative data by default. Selecting live mode loads GitHub stats and streak images in the visitor’s browser; failures fall back to demo data. Custom public endpoints are optional:
 
 ```env
 NEXT_PUBLIC_GITHUB_STATS_URL=https://github-readme-stats.vercel.app
@@ -219,7 +219,7 @@ There are no API routes. The contact form does not send messages.
 ### Pages and sections
 
 - **Home (`page.js`)** – Background image, `Navigation`, and `RenderModel` with the `Wizard` model (dynamic import, `ssr: false`).
-- **About** – Background image, `HatModel` in `RenderModel`, headline, and `AboutDetails` (grid of `ItemLayout`: bio, stats, GitHub top langs, GitHub stats card, Skill Icons, streak, pinned repo).
+- **About** – Background image, `HatModel` in `RenderModel`, headline, and `AboutDetails` (grid of `ItemLayout`: bio, stats, illustrative charts, local skill icons, optional live GitHub stats and streak).
 - **Projects** – Background image, `ProjectList` fed by `projectsData` from `data.js`, and `Staff` model in `RenderModel`.
 - **Contact** – Background image and `Form` (react-hook-form + Sonner demo feedback).
 
@@ -242,7 +242,7 @@ There are no API routes. The contact form does not send messages.
 2. **3D models** – Wizard (home), Hat (about), Staff (projects) loaded from `public/models/*.glb`, with simple animations (e.g. rotation, gentle bounce) via `useFrame`.
 3. **Background music** – Optional; first visit shows a consent modal; choice stored in localStorage with a 3-day expiry.
 4. **Contact form** – Validated with react-hook-form (name, email, message); shows a demo toast and does not send messages.
-5. **About widgets** – GitHub Readme Stats (top langs, main card, pinned repo), GitHub Streak Stats, and Skill Icons; URLs configurable via env or use built-in defaults.
+5. **About widgets** – Local illustrative charts, counters and skills by default; optional live GitHub Readme Stats and Streak images use configurable or built-in endpoints.
 6. **SEO** – Root `layout.js` exports metadata (title template, description, authors, keywords, Open Graph, Twitter, icons, robots). Subpages export their own `metadata.title` (e.g. "About", "Projects", "Contact").
 7. **Theming** – Tailwind theme extended in `tailwind.config.js` and CSS variables in `globals.css` (e.g. `--accent`, `--background`). Utility class `custom-bg` used for glass-style cards.
 

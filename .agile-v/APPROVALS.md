@@ -101,3 +101,5 @@ Approval reference `C1-P11-FRONTEND-20261228`: user specified frontend-only show
 - 2026-12-30: User approved C1-P12-POLISH-20261230, REQ-0041–0042 and the existing preview-branch workflow.
 
 - User approved the Project 12 refinement plan, including curated removal of extra demo articles, new illustrations and preview-branch release workflow.
+
+- User approved Project 13 fantasy polish (REQ-0044), including demo-first statistics, optional live GitHub mode, existing wizard and preview-branch release workflow.

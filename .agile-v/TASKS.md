@@ -140,3 +140,8 @@
 
 1. Implement approved visual, motion, content and navigation changes.
 2. Verify routes, accessibility, security, CI and deployment; complete authorized release.
+
+## Project 13 fantasy polish — REQ-0044
+
+1. Implement wizard, navigation, dialog, About statistics and contact motion; preserve optional integrations.
+2. Verify browser behavior, accessibility, security, dependencies and deployment before the authorized release.

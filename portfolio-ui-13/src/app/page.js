@@ -18,7 +18,7 @@ export default function Home() {
 
       <div className="w-full h-screen">
         <Navigation />
-        <RenderModel model="wizard" />
+        <RenderModel model="wizard" className="hero-model" />
       </div>
     </main>
   );

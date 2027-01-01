@@ -144,3 +144,5 @@ Project 06 badge and carousel follow-up (2026-12-22): independent source review 
 Project 06 testimonial refinement (2026-12-22): independent review found no new security issue; a fresh Node 26 lockfile audit reported zero advisories. External avatar and email providers were not reviewed live.
 
 - Project 12 refinement (REQ-0043): Independent review found no new blocking security issue; fresh lockfile audit found zero vulnerabilities. Existing optional Loops, Supabase counter and public image/OG resource-abuse risks remain. Provider settings, RLS, firewall and real delivery were not tested.
+
+- Project 13 fantasy polish (REQ-0044): Independent review found no new blocking issue. Fresh lockfile audit found zero vulnerabilities; contact remains demo-only. Optional live image providers receive normal browser request metadata. Existing image-optimization resource-abuse risk remains; production firewall and provider settings were not tested or changed.
